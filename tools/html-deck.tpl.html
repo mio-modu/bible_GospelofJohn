@@ -20,11 +20,19 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 #wrap{position:fixed;inset:0;display:grid;place-items:center}
 #stage{width:1280px;height:720px;transform-origin:center center;position:relative;
        box-shadow:0 22px 70px rgba(0,0,0,.6)}
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#stage>.slide{animation:slidein .34s cubic-bezier(.2,.7,.3,1) both}
 
 .slide{width:1280px;height:720px;display:flex;flex-direction:column;position:relative;
        padding:44px 80px 54px;background:var(--paper);color:var(--ink);overflow:hidden}
 .slide.dark{background:var(--dark);color:#fff}
 .slide.share{background:var(--share);color:#fff}
+
+/* 단계별 등장 */
+.st{opacity:0;transform:translateY(12px);
+    transition:opacity .38s cubic-bezier(.2,.7,.3,1),transform .38s cubic-bezier(.2,.7,.3,1)}
+.st.on{opacity:1;transform:none}
+.mini .st,.thumb .st{opacity:1!important;transform:none!important;transition:none!important}
 
 /* 머리 */
 .eyebrow{font-size:17px;font-weight:700;letter-spacing:.17em;color:var(--gold);margin-bottom:9px}
@@ -37,6 +45,7 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 /* 몸 */
 .body{flex:1 1 auto;min-height:0;overflow:hidden;margin-top:22px;display:flex}
 .bodyinner{width:100%;height:100%;display:flex;flex-direction:column;gap:18px}
+.bodyinner>*{flex:0 0 auto}
 .body.mid .bodyinner{justify-content:center}
 .push{margin-top:auto}
 
@@ -46,6 +55,11 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
       font-size:13px;letter-spacing:.05em;color:var(--faint)}
 .slide.dark .foot,.slide.share .foot{border-top-color:rgba(255,255,255,.09);color:#6E767E}
 .foot .pg{font-variant-numeric:tabular-nums}
+
+/* 핵심 낱말 */
+.hl{font-style:normal;color:var(--gold);font-weight:inherit}
+.slide.dark .hl,.slide.share .hl{color:var(--gold2)}
+.keyline .hl{color:var(--gold2)}
 
 /* ── 표지 ──────────────────────────────────────────── */
 .slide.cover{background:var(--dark);justify-content:center;padding:0 110px}
@@ -104,7 +118,7 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .slide.dark .r-body{color:#A8B0B6}
 
 /* ── 좌우 비교 ─────────────────────────────────────── */
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;min-height:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px;min-height:0}
 .cmp .side{border-radius:14px;padding:25px 29px;display:flex;flex-direction:column;gap:15px}
 .cmp .side.a{background:var(--panel);color:var(--ink)}
 .cmp .side.b{background:var(--dark);color:#fff}
@@ -121,7 +135,7 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
                 border-radius:50%;background:var(--gold2)}
 
 /* ── 카드 ──────────────────────────────────────────── */
-.cards{display:grid;gap:22px;flex:1;min-height:0}
+.cards{display:grid;gap:22px;min-height:0}
 .card{background:var(--panel);border-radius:14px;padding:23px 25px 20px;
       display:flex;flex-direction:column;gap:11px}
 .slide.dark .card{background:rgba(255,255,255,.07)}
@@ -133,6 +147,12 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .c-foot{border-top:1px solid #DFE1E0;padding-top:11px;font-weight:700;color:var(--gold);
         font-size:17px;line-height:1.4}
 .slide.dark .c-foot{border-top-color:rgba(255,255,255,.12);color:var(--gold2)}
+.card .ico{height:34px;margin-bottom:-2px}
+.card .ico svg{height:34px}
+.ir{fill:none;stroke:var(--gold);stroke-width:2.2}
+.if{fill:var(--gold)}
+.ia{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.slide.dark .ir,.slide.dark .ia{stroke:var(--gold2)} .slide.dark .if{fill:var(--gold2)}
 
 /* ── 가로 흐름도 ───────────────────────────────────── */
 .flow{display:flex;align-items:stretch}
@@ -163,7 +183,70 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .free-q2::before{content:"";position:absolute;top:0;left:0;width:120px;height:2px;background:var(--gold2)}
 .free-ref{font-size:17px!important;color:#8E979E}
 .free-guide{font-weight:700;color:var(--gold2);letter-spacing:.04em;margin-top:4px}
-.free-legacy{font-weight:700;color:var(--gold);letter-spacing:-.01em}
+.free-legacy{font-weight:700;color:var(--gold);letter-spacing:-.01em;font-size:27px!important}
+
+/* ══ 다이어그램 ═══════════════════════════════════════ */
+
+/* 두 번의 일어남 */
+.journey{display:flex;flex-direction:column;gap:18px;min-height:0}
+.jtrack{display:flex;align-items:center;gap:14px;padding:0 6px}
+.jdot{width:13px;height:13px;border-radius:50%;background:var(--gold2);flex:0 0 auto;
+      box-shadow:0 0 0 5px rgba(195,167,101,.17)}
+.jline{flex:1;height:2px;background:linear-gradient(90deg,var(--gold2),rgba(150,124,66,.28))}
+.jline:last-of-type{background:linear-gradient(90deg,rgba(150,124,66,.28),var(--gold2))}
+.jmid{font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--gold);white-space:nowrap}
+.slide.dark .jmid{color:var(--gold2)}
+.jcols{display:grid;grid-template-columns:1fr 1fr;gap:26px;min-height:0}
+.jcol{border-radius:14px;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.jcol.a{background:var(--panel)}
+.jcol.b{background:var(--dark);color:#fff}
+.jcol .jhead{font-size:24px;font-weight:700;letter-spacing:-.012em}
+.jcol.b .jhead{color:var(--gold2)}
+.jcol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.jcol li{line-height:1.44;padding-left:19px;position:relative}
+.jcol.a li{color:#333A3F} .jcol.b li{color:#DCE1E4}
+.jcol li::before{content:"";position:absolute;left:1px;top:.6em;width:6px;height:6px;
+                 border-radius:50%;background:var(--gold2)}
+
+/* 죄의 세 걸음 — 계단 */
+.esc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.esc .estep{border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.esc .estep.s0{background:#EFF0EF;margin-top:0}
+.esc .estep.s1{background:#C9CDCF;margin-top:34px}
+.esc .estep.s2{background:var(--dark);color:#fff;margin-top:68px}
+.slide.dark .esc .estep.s0{background:rgba(255,255,255,.13);color:#fff}
+.slide.dark .esc .estep.s1{background:rgba(255,255,255,.07);color:#fff}
+.slide.dark .esc .estep.s2{background:rgba(0,0,0,.42);color:#fff}
+.esc .enum{font-size:15px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+.esc .estep.s2 .enum{color:var(--gold2)}
+.esc h3{font-size:24px;font-weight:700;letter-spacing:-.012em}
+.esc .ebody{font-size:20px;line-height:1.46;color:#4A5257}
+.esc .estep.s2 .ebody{color:#C8CFD4}
+.slide.dark .esc .ebody{color:#C8CFD4}
+
+/* 사랑과 순종 — 순환 */
+.cyc{display:grid;grid-template-columns:252px 1fr;gap:36px;align-items:center;min-height:0}
+.cycart{display:grid;place-items:center}
+.cycart svg{width:230px;height:230px;color:currentColor}
+.cycrows .row{border-top-color:var(--hair)}
+
+/* 남기신 것 — 타일 */
+.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:0}
+.bodyinner>.leg{flex:1 1 auto}
+.ltile{background:var(--panel);border-radius:14px;padding:17px 20px;
+       display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--gold)}
+.slide.dark .ltile{background:rgba(255,255,255,.07);border-left-color:var(--gold2)}
+.lkey{font-size:25px;font-weight:800;color:var(--gold);letter-spacing:-.01em}
+.slide.dark .lkey{color:var(--gold2)}
+.lq{font-size:18.5px;line-height:1.42;font-weight:700;flex:1}
+.lref{font-size:15px;letter-spacing:.08em;color:var(--faint)}
+
+/* 목욕과 발 씻음 — 점 */
+.bath{display:flex;align-items:center;gap:9px;height:18px;margin-bottom:2px}
+.bd{width:9px;height:9px;border-radius:50%;background:rgba(150,124,66,.45)}
+.bd.big{width:19px;height:19px;background:var(--gold)}
+.cmp .side.b .bd{background:rgba(195,167,101,.55)}
+.cmp .side.b .bd.big{background:var(--gold2)}
 
 /* ── 둘레 장치 ─────────────────────────────────────── */
 #bar{position:fixed;left:0;top:0;height:2px;background:var(--gold2);width:0;
@@ -172,11 +255,15 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
       font-size:12.5px;letter-spacing:.03em;background:rgba(0,0,0,.5);padding:7px 14px;
       border-radius:20px;transition:opacity .5s}
 #hint.hide{opacity:0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;z-index:31;color:#E9E4D8;
+       font-size:14px;background:rgba(20,24,27,.92);border:1px solid #333B42;padding:9px 18px;
+       border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
 #help{position:fixed;inset:0;background:rgba(10,12,14,.95);z-index:50;display:none;
       place-items:center;color:var(--cream)}
 #help.on{display:grid}
 #help h2{font-size:25px;margin-bottom:16px;color:#fff;text-align:center;letter-spacing:-.01em}
-#help table{font-size:18px;border-spacing:20px 10px}
+#help table{font-size:18px;border-spacing:20px 9px}
 #help td:first-child{color:var(--gold2);font-weight:700;text-align:right;white-space:nowrap}
 #grid{position:fixed;inset:0;background:#101316;z-index:40;display:none;overflow:auto;padding:30px 34px 54px}
 #grid.on{display:block}
@@ -199,17 +286,19 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 <body>
 <div id="wrap"><div id="stage"></div></div>
 <div id="bar"></div>
-<div id="hint">F 전체화면 · P 발표자 보기 · O 한눈에 · H 도움말</div>
+<div id="hint">→ 한 단계씩 · F 전체화면 · P 발표자 보기 · O 한눈에 · B 단계 끄기 · H 도움말</div>
+<div id="toast"></div>
 <div id="help"><div><h2>단축키</h2><table>
-<tr><td>→ · Space · 클릭</td><td>다음 슬라이드</td></tr>
-<tr><td>← · 오른쪽 클릭</td><td>이전 슬라이드</td></tr>
+<tr><td>→ · Space · 클릭</td><td>다음 단계, 끝나면 다음 슬라이드</td></tr>
+<tr><td>← · 오른쪽 클릭</td><td>이전 단계 / 이전 슬라이드</td></tr>
+<tr><td>Shift + →</td><td>단계 건너뛰고 다음 슬라이드</td></tr>
+<tr><td>B</td><td>단계별 등장 켜기 / 끄기</td></tr>
 <tr><td>숫자 + Enter</td><td>그 번호로 이동</td></tr>
 <tr><td>Home · End</td><td>처음 · 마지막</td></tr>
 <tr><td>F</td><td>전체 화면 (TV 로 보낼 창)</td></tr>
 <tr><td>P</td><td>발표자 보기 창 열기 / 닫기</td></tr>
 <tr><td>O</td><td>한눈에 보기</td></tr>
-<tr><td>N</td><td>이 창에도 노트 보기 (혼자 준비할 때)</td></tr>
-<tr><td>H · ?</td><td>이 도움말</td></tr>
+<tr><td>N</td><td>이 창에도 노트 보기</td></tr>
 <tr><td>Esc</td><td>닫기</td></tr>
 </table></div></div>
 <div id="grid"></div>
@@ -219,13 +308,22 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 const SLIDES = __SLIDES__;
 const FOOTER = "__FOOTER__";
 const N = SLIDES.length;
-let cur = 0, pwin = null, jump = "";
+let cur = 0, rev = 0, maxStep = 0, pwin = null, jump = "";
+let build = localStorage.getItem("obc_build") !== "0";
 
 const pt = v => v * 4 / 3;
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const br = a => a.map(esc).join("<br>");
 const CJK = /[ᄀ-ᇿ㄰-㆏가-힯一-鿿]/;
 const cw = t => [...t].reduce((a, c) => a + (CJK.test(c) ? 1 : 0.55), 0);
+
+/* 핵심 낱말에 금색을 입힌다 */
+const HLWORDS = ["끝까지 사랑하시니라","길이요 진리요 생명","또 다른 보혜사","나와 상관이 없느니라",
+  "본을 보였노라","서로 사랑하라","여기를 떠나자","새 계명","일어나라","밤이러라","보혜사",
+  "끝까지","영광","평안"].sort((a, b) => b.length - a.length);
+const HLRE = new RegExp("(" + HLWORDS.join("|") + ")", "g");
+const hl = s => esc(s).replace(HLRE, '<em class="hl">$1</em>');
+const hlbr = a => a.map(hl).join("<br>");
 
 /* ── 블록 하나 ────────────────────────────────────── */
 function blockHTML(b, push){
@@ -235,20 +333,19 @@ function blockHTML(b, push){
       return `<div class="verse${k}">
         ${b.ref ? `<div class="v-ref">${esc(b.ref)}</div>` : ""}
         ${b.lead ? `<div class="v-lead">${esc(b.lead)}</div>` : ""}
-        <div class="v-text" style="font-size:${pt(b.size)}px">${br(b.text)}</div>
-        ${b.notes.length ? `<ul class="v-notes">${b.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+        <div class="v-text" style="font-size:${pt(b.size)}px">${hlbr(b.text)}</div>
+        ${b.notes.length ? `<ul class="v-notes">${b.notes.map(n => `<li class="st">${esc(n)}</li>`).join("")}</ul>` : ""}
       </div>`;
     case "stmt":
       return `<div class="stmt${k}">
-        <div class="s-text" style="font-size:${pt(b.size)}px">${br(b.text)}</div>
-        ${b.sub.length ? `<div class="s-sub" style="font-size:${pt(b.size * 0.53)}px">${br(b.sub)}</div>` : ""}
-        ${b.ref ? `<div class="s-ref" style="font-size:${pt(b.size * 0.46)}px">${esc(b.ref)}</div>` : ""}
+        <div class="s-text" style="font-size:${pt(b.size)}px">${hlbr(b.text)}</div>
+        ${b.sub.length ? `<div class="s-sub st" style="font-size:${pt(b.size * 0.53)}px">${br(b.sub)}</div>` : ""}
+        ${b.ref ? `<div class="s-ref st" style="font-size:${pt(b.size * 0.46)}px">${esc(b.ref)}</div>` : ""}
       </div>`;
     case "rows": {
-      const tw = Math.round(Math.max(...b.items.map(i => cw(i.tag))) * pt(b.headSize) * 0.86 + 20);
       const tight = b.items.length >= 5 ? " tight" : "";
-      return `<div class="rows${k}${tight}" style="--tagw:${tw}px">` + b.items.map(i => `
-        <div class="row">
+      return `<div class="rows${k}${tight}" style="--tagw:${tagW(b)}px">` + b.items.map(i => `
+        <div class="row st">
           <div class="r-tag" style="font-size:${(pt(b.headSize) * 0.84).toFixed(1)}px">${esc(i.tag)}</div>
           <div><div class="r-head" style="font-size:${pt(b.headSize)}px">${esc(i.head)}</div>
           ${i.body ? `<div class="r-body" style="font-size:${pt(b.bodySize)}px">${esc(i.body)}</div>` : ""}</div>
@@ -256,13 +353,14 @@ function blockHTML(b, push){
     }
     case "cmp":
       return `<div class="cmp${k}">` + b.sides.map((s, i) => `
-        <div class="side ${i ? "b" : "a"}">
+        <div class="side st ${i ? "b" : "a"}">
           <h3>${esc(s.head)}</h3>
           <ul style="font-size:${pt(s.size)}px">${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         </div>`).join("") + `</div>`;
     case "cards":
       return `<div class="cards${k}" style="grid-template-columns:repeat(${b.items.length},1fr)">` +
-        b.items.map(c => `<div class="card">
+        b.items.map((c, i) => `<div class="card st">
+          ${b.icons ? `<div class="ico">${b.icons[i] || ""}</div>` : ""}
           ${c.tag ? `<div class="num">${esc(c.tag)}</div>` : ""}
           <h3 style="font-size:${pt(b.headSize)}px">${esc(c.head)}</h3>
           <div class="c-body" style="font-size:${pt(b.bodySize)}px">${br(c.body)}</div>
@@ -270,19 +368,99 @@ function blockHTML(b, push){
         </div>`).join("") + `</div>`;
     case "flow":
       return `<div class="flow${k}">` + b.items.map((s, i) =>
-        (i ? `<div class="arrow">●</div>` : "") +
-        `<div class="step"><h3>${esc(s.head)}</h3><div class="st-body">${br(s.body)}</div></div>`
+        (i ? `<div class="arrow st">●</div>` : "") +
+        `<div class="step st"><h3>${esc(s.head)}</h3><div class="st-body">${br(s.body)}</div></div>`
       ).join("") + `</div>`;
     case "scripture":
-      return `<div class="scripture${k}"><p>${esc(b.text)}</p>
+      return `<div class="scripture${k} st"><p>${esc(b.text)}</p>
         <div class="sc-ref">${esc(b.ref)}</div></div>`;
     case "keyline":
-      return `<div class="keyline${k}" style="font-size:${pt(b.size)}px">${br(b.lines)}</div>`;
+      return `<div class="keyline st${k}" style="font-size:${pt(b.size)}px">${hlbr(b.lines)}</div>`;
     case "free":
-      return `<div class="free free-${esc(b.name)}${k}" style="font-size:${pt(b.size)}px">${br(b.lines)}</div>`;
+      return `<div class="free st free-${esc(b.name)}${k}" style="font-size:${pt(b.size)}px">${br(b.lines)}</div>`;
   }
   return "";
 }
+const tagW = b => Math.round(Math.max(...b.items.map(i => cw(i.tag))) * pt(b.headSize) * 0.86 + 20);
+
+/* ── 특정 장을 다이어그램으로 ─────────────────────── */
+const ICONS = [
+  '<svg viewBox="0 0 60 38"><circle cx="30" cy="19" r="14" class="ir"/><circle cx="30" cy="19" r="5" class="if"/></svg>',
+  '<svg viewBox="0 0 60 38"><circle cx="38" cy="19" r="14" class="ir"/><circle cx="38" cy="19" r="5" class="if"/><path d="M2 19h15M13 14l5 5-5 5" class="ia"/></svg>',
+  '<svg viewBox="0 0 60 38"><circle cx="38" cy="19" r="14" class="ir"/><path d="M2 19h15M13 14l5 5-5 5" class="ia"/></svg>'
+];
+const CYCSVG = `<svg viewBox="0 0 230 230" aria-hidden="true">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto">
+    <path d="M0 0 L9 4.5 L0 9 Z" fill="#C3A765"/></marker></defs>
+  <path d="M115 44 A71 71 0 0 1 115 186" fill="none" stroke="#C3A765" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M115 186 A71 71 0 0 1 115 44" fill="none" stroke="#C3A765" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="115" y="30" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor"
+        font-family="Malgun Gothic, sans-serif">사랑</text>
+  <text x="115" y="215" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor"
+        font-family="Malgun Gothic, sans-serif">순종</text></svg>`;
+
+const pick = (s, t) => s.blocks.find(b => b.type === t);
+const rest = (s, b, p) => s.blocks.filter(x => x !== b).map(x => blockHTML(x, p || x.type === "keyline")).join("");
+
+const ENHANCE = {
+  // 오늘의 지도 — 두 걸음을 길로 그린다
+  "오늘의 지도 — 두 번의 일어남"(s){
+    const c = pick(s, "cmp");
+    return `<div class="journey">
+      <div class="jtrack st"><span class="jdot"></span><span class="jline"></span>
+        <span class="jmid">일 어 나 심</span><span class="jline"></span><span class="jdot"></span></div>
+      <div class="jcols">${c.sides.map((sd, i) => `
+        <div class="jcol st ${i ? "b" : "a"}">
+          <div class="jhead">${esc(sd.head)}</div>
+          <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>`).join("")}</div>
+    </div>` + rest(s, c);
+  },
+  // 죄가 깊어지는 계단
+  "배반은 그 밤에 시작된 것이 아닙니다"(s){
+    const f = pick(s, "flow");
+    return `<div class="esc">${f.items.map((it, i) => `
+      <div class="estep s${i} st"><div class="enum">${i + 1}단계</div>
+        <h3>${esc(it.head)}</h3><div class="ebody">${br(it.body)}</div></div>`).join("")}</div>`
+      + rest(s, f);
+  },
+  // 사랑과 순종은 한 바퀴를 돈다
+  "한 장 안에서 세 번 반복하십니다"(s){
+    const r = pick(s, "rows");
+    return `<div class="cyc">
+      <div class="cycart st">${CYCSVG}</div>
+      <div class="rows cycrows" style="--tagw:${tagW(r)}px">${r.items.map(i => `
+        <div class="row st"><div class="r-tag" style="font-size:${(pt(r.headSize) * 0.84).toFixed(1)}px">${esc(i.tag)}</div>
+        <div><div class="r-head" style="font-size:${pt(r.headSize)}px">${esc(i.head)}</div>
+        <div class="r-body" style="font-size:${pt(r.bodySize)}px">${esc(i.body)}</div></div></div>`).join("")}
+      </div></div>` + rest(s, r);
+  },
+  // 남기신 여섯 가지를 타일로
+  "떠나시는 분이 남기신 것"(s){
+    const r = pick(s, "rows");
+    return `<div class="leg">${r.items.map(i => `
+      <div class="ltile st"><div class="lkey">${esc(i.tag)}</div>
+      <div class="lq">${esc(i.head)}</div><div class="lref">${esc(i.body)}</div></div>`).join("")}</div>`
+      + rest(s, r, true);
+  },
+  // 한 번과 매일을 점으로
+  "목욕한 자는 발밖에 씻을 필요가 없다"(s){
+    const c = pick(s, "cmp");
+    const dots = ['<span class="bd big"></span>',
+                  Array.from({ length: 9 }, () => '<span class="bd"></span>').join("")];
+    return `<div class="cmp">${c.sides.map((sd, i) => `
+      <div class="side st ${i ? "b" : "a"}">
+        <div class="bath">${dots[i]}</div>
+        <h3>${esc(sd.head)}</h3>
+        <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>` + rest(s, c);
+  },
+  // 세 가지 싸움에 그림을 붙인다
+  "세 가지 경우, 세 가지 싸움"(s){
+    const c = pick(s, "cards");
+    return blockHTML({ ...c, icons: ICONS }, false) + rest(s, c);
+  },
+};
 
 /* ── 한 장 ────────────────────────────────────────── */
 function slideHTML(i){
@@ -306,6 +484,9 @@ function slideHTML(i){
   const eyebrow = s.ptag || (L === "SHARE" ? s.kicker : "");
   const mid = s.blocks.length > 0 && s.blocks.every(b => b.type === "verse" || b.type === "stmt");
   const kIdx = s.blocks.findIndex(b => b.type === "keyline");
+  const inner = ENHANCE[s.title]
+    ? ENHANCE[s.title](s)
+    : s.blocks.map((b, n) => blockHTML(b, !mid && kIdx > 0 && n === kIdx)).join("");
 
   return `<div class="slide ${cls}">
     <div class="head">
@@ -313,9 +494,7 @@ function slideHTML(i){
       <h1>${esc(s.title)}</h1>
       <div class="hrule"></div>
     </div>
-    <div class="body${mid ? " mid" : ""}"><div class="bodyinner">
-      ${s.blocks.map((b, n) => blockHTML(b, !mid && kIdx > 0 && n === kIdx)).join("")}
-    </div></div>
+    <div class="body${mid ? " mid" : ""}"><div class="bodyinner">${inner}</div></div>
     ${foot}
   </div>`;
 }
@@ -329,16 +508,28 @@ function fit(root){
   if (h > avail + 1) inner.style.zoom = Math.max(0.6, avail / h);
 }
 
+/* ── 단계 ─────────────────────────────────────────── */
+function paintSteps(){
+  const st = document.getElementById("stage");
+  st.querySelectorAll(".st").forEach(e =>
+    e.classList.toggle("on", !build || Number(e.dataset.r) <= rev));
+}
+
 function resize(){
   document.getElementById("stage").style.transform =
     `scale(${Math.min(innerWidth / 1280, innerHeight / 720)})`;
 }
 addEventListener("resize", resize);
 
-function show(i){
+function show(i, revealAll){
   cur = Math.max(0, Math.min(N - 1, i));
   const st = document.getElementById("stage");
   st.innerHTML = slideHTML(cur);
+  const els = [...st.querySelectorAll(".st")];
+  els.forEach((e, n) => e.dataset.r = n);
+  maxStep = Math.max(0, els.length - 1);
+  rev = revealAll ? maxStep : 0;
+  paintSteps();
   fit(st);
   document.getElementById("bar").style.width = ((cur + 1) / N * 100) + "%";
   const il = document.getElementById("inlinenotes");
@@ -346,8 +537,20 @@ function show(i){
   document.querySelectorAll("#grid .thumb").forEach(t => t.classList.toggle("cur", Number(t.dataset.i) === cur));
   updatePresenter();
 }
-const next = () => show(cur + 1);
-const prev = () => show(cur - 1);
+function advance(){
+  if (build && rev < maxStep){ rev++; paintSteps(); updatePresenter(); return; }
+  if (cur < N - 1) show(cur + 1);
+}
+function back(){
+  if (build && rev > 0){ rev--; paintSteps(); updatePresenter(); return; }
+  if (cur > 0) show(cur - 1, true);
+}
+let toastT = null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1400);
+}
 
 /* ── 발표자 보기 ──────────────────────────────────── */
 const PCSS = `
@@ -356,6 +559,7 @@ body{background:#101316;color:#E9E4D8;overflow:hidden;height:100vh;display:flex;
       border-bottom:1px solid #202529;flex:0 0 auto}
 .pbar .big{font-size:27px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 .pbar .lbl{font-size:12px;letter-spacing:.14em;color:#6E767C;margin-right:-12px}
+.pbar .stp{font-size:13px;letter-spacing:.1em;color:#C3A765;font-weight:700}
 .pbar button{background:#1C2226;color:#D8DDE0;border:1px solid #30383E;border-radius:8px;
              padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
 .pbar button:hover{background:#262E34}
@@ -370,9 +574,8 @@ body{background:#101316;color:#E9E4D8;overflow:hidden;height:100vh;display:flex;
 .pnotes:empty::after{content:"이 슬라이드에는 노트가 없습니다";color:#555C62}
 .psec{font-size:12px;letter-spacing:.13em;color:#7A8188;margin-top:10px}
 `;
-
 const PSHELL = `<div class="pbar">
-    <span class="big" id="pno"></span>
+    <span class="big" id="pno"></span><span class="stp" id="pstp"></span>
     <span class="lbl">경과</span><span class="big" id="ptime">00:00</span>
     <button id="pstart">시작</button><button id="preset">초기화</button>
     <span class="sp"></span>
@@ -406,10 +609,9 @@ function openPresenter(){
   st.textContent = document.getElementById("css").textContent + PCSS;
   d.head.appendChild(st);
   d.body.innerHTML = PSHELL;
-
   const q = id => d.getElementById(id);
-  q("pprev").onclick = prev;
-  q("pnext").onclick = next;
+  q("pprev").onclick = back;
+  q("pnext").onclick = advance;
   let sz = Number(localStorage.getItem("obc_notes_px") || 27);
   const applySz = () => { q("pnotes").style.fontSize = sz + "px"; localStorage.setItem("obc_notes_px", sz); };
   q("pplus").onclick  = () => { sz = Math.min(72, sz + 2); applySz(); };
@@ -431,6 +633,7 @@ function updatePresenter(){
   const d = pwin.document, q = id => d.getElementById(id);
   if (!q("pno")) return;
   q("pno").textContent = (cur + 1) + " / " + N;
+  q("pstp").textContent = (build && maxStep) ? `단계 ${rev + 1} / ${maxStep + 1}` : "";
   q("psec").textContent = SLIDES[cur].section || "";
   q("pcur").innerHTML = slideHTML(cur);
   q("pnx").innerHTML = cur + 1 < N ? slideHTML(cur + 1)
@@ -470,13 +673,20 @@ function keyHandler(e){
   if (k === "Enter" && jump){ show(Number(jump) - 1); jump = ""; return; }
   jump = "";
   const grid = document.getElementById("grid"), help = document.getElementById("help");
-  if (k === "ArrowRight" || k === " " || k === "PageDown"){ e.preventDefault(); next(); }
-  else if (k === "ArrowLeft" || k === "PageUp"){ e.preventDefault(); prev(); }
+  if (k === "ArrowRight" || k === " " || k === "PageDown"){
+    e.preventDefault(); e.shiftKey ? show(cur + 1) : advance();
+  }
+  else if (k === "ArrowLeft" || k === "PageUp"){ e.preventDefault(); e.shiftKey ? show(cur - 1, true) : back(); }
   else if (k === "Home") show(0);
-  else if (k === "End") show(N - 1);
+  else if (k === "End") show(N - 1, true);
   else if (k === "f" || k === "F"){
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen();
+  }
+  else if (k === "b" || k === "B"){
+    build = !build; localStorage.setItem("obc_build", build ? "1" : "0");
+    rev = build ? 0 : maxStep; paintSteps(); updatePresenter();
+    toast(build ? "단계별 등장 켬" : "단계별 등장 끔 — 한 번에 다 보입니다");
   }
   else if (k === "p" || k === "P") openPresenter();
   else if (k === "o" || k === "O"){ grid.classList.toggle("on"); if (grid.classList.contains("on")) buildGrid(); }
@@ -494,14 +704,14 @@ addEventListener("click", e => {
   if (e.target.closest(".thumb")) return;
   if (document.getElementById("grid").classList.contains("on")) return;
   if (document.getElementById("help").classList.contains("on")) return;
-  next();
+  advance();
 });
-addEventListener("contextmenu", e => { e.preventDefault(); prev(); });
+addEventListener("contextmenu", e => { e.preventDefault(); back(); });
 addEventListener("beforeunload", () => { if (pwin && !pwin.closed) pwin.close(); });
 
 resize();
 show(0);
-setTimeout(() => document.getElementById("hint").classList.add("hide"), 5500);
+setTimeout(() => document.getElementById("hint").classList.add("hide"), 6500);
 </script>
 </body>
 </html>
