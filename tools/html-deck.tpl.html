@@ -6,166 +6,194 @@
 <title>__TITLE__</title>
 <style id="css">
 :root{
-  --ink:#1E2226; --bg:#FBFBFA; --dark:#23282D; --panel:#EFF1F2;
-  --gold:#9A8046; --gold2:#C0A463; --share:#2B3740;
-  --slate:#6E767E; --mute:#B2B8BE; --cream:#E8E2D3;
-  --rule:#E4E7E9; --ruleDark:#3B444C;
+  --paper:#FAFAF9; --ink:#16191C; --soft:#5E666C; --faint:#9AA1A7; --hair:#E4E7E8;
+  --panel:#F1F2F1; --dark:#1B2024; --share:#28333B;
+  --gold:#967C42; --gold2:#C3A765; --cream:#E9E4D8;
   --kr:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Nanum Gothic",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:#111417;font-family:var(--kr);overflow:hidden;-webkit-font-smoothing:antialiased}
+body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoothing:antialiased;
+     text-rendering:optimizeLegibility;word-break:keep-all}
 
-/* ── 무대 : 1280 x 720 을 화면에 맞춰 줄인다 ───────────────── */
+/* ── 무대 ──────────────────────────────────────────── */
 #wrap{position:fixed;inset:0;display:grid;place-items:center}
 #stage{width:1280px;height:720px;transform-origin:center center;position:relative;
-       box-shadow:0 18px 60px rgba(0,0,0,.55)}
+       box-shadow:0 22px 70px rgba(0,0,0,.6)}
 
-.slide{width:1280px;height:720px;display:flex;flex-direction:column;
-       padding:44px 72px 54px;background:var(--bg);color:var(--ink);position:relative}
+.slide{width:1280px;height:720px;display:flex;flex-direction:column;position:relative;
+       padding:44px 80px 54px;background:var(--paper);color:var(--ink);overflow:hidden}
 .slide.dark{background:var(--dark);color:#fff}
 .slide.share{background:var(--share);color:#fff}
-.slide.cover{background:var(--dark);justify-content:center;padding:0 100px}
 
-.head{display:flex;align-items:flex-start;gap:20px;flex:0 0 auto}
-.head h1{font-size:50px;font-weight:800;line-height:1.2;letter-spacing:-.01em;flex:1}
-.slide.dark .head h1{color:#fff}
-.ptag{font-size:22px;font-weight:700;color:var(--gold);white-space:nowrap;padding-top:14px}
+/* 머리 */
+.eyebrow{font-size:17px;font-weight:700;letter-spacing:.17em;color:var(--gold);margin-bottom:9px}
+.slide.dark .eyebrow,.slide.share .eyebrow{color:var(--gold2)}
+.head h1{font-size:46px;font-weight:800;line-height:1.16;letter-spacing:-.02em}
+.slide.dark .head h1,.slide.share .head h1{color:#fff}
+.hrule{width:46px;height:3px;background:var(--gold);margin-top:14px;border-radius:2px}
+.slide.dark .hrule,.slide.share .hrule{background:var(--gold2)}
 
-.body{flex:1 1 auto;min-height:0;overflow:hidden;margin-top:26px;display:flex}
-.body.mid .bodyinner{justify-content:center;height:100%}
-.bodyinner{width:100%;display:flex;flex-direction:column;gap:22px}
+/* 몸 */
+.body{flex:1 1 auto;min-height:0;overflow:hidden;margin-top:22px;display:flex}
+.bodyinner{width:100%;height:100%;display:flex;flex-direction:column;gap:18px}
+.body.mid .bodyinner{justify-content:center}
+.push{margin-top:auto}
 
-.foot{position:absolute;left:72px;right:72px;bottom:18px;display:flex;
-      justify-content:space-between;font-size:14px;color:var(--mute)}
-.slide.dark .foot,.slide.share .foot{color:var(--slate)}
+/* 발 */
+.foot{position:absolute;left:80px;right:80px;bottom:18px;display:flex;justify-content:space-between;
+      align-items:center;padding-top:10px;border-top:1px solid var(--hair);
+      font-size:13px;letter-spacing:.05em;color:var(--faint)}
+.slide.dark .foot,.slide.share .foot{border-top-color:rgba(255,255,255,.09);color:#6E767E}
+.foot .pg{font-variant-numeric:tabular-nums}
 
-/* ── 표지 ──────────────────────────────────────────────── */
-.cover .kicker{font-size:22px;font-weight:700;letter-spacing:.34em;color:var(--gold);margin-bottom:26px}
-.cover h1{font-size:72px;font-weight:800;color:#fff;line-height:1.14;margin-bottom:34px}
-.cover .sub{font-size:26px;color:var(--cream);line-height:1.6}
-.cover .sub div:first-child{font-weight:700;font-size:28px;color:#fff}
+/* ── 표지 ──────────────────────────────────────────── */
+.slide.cover{background:var(--dark);justify-content:center;padding:0 110px}
+.cover .eyebrow{font-size:19px;letter-spacing:.36em;margin-bottom:28px}
+.cover h1{font-size:76px;font-weight:800;color:#fff;line-height:1.12;letter-spacing:-.025em}
+.cover .hrule{width:64px;margin:30px 0 32px;background:var(--gold2)}
+.cover .sub{font-size:23px;color:var(--cream);line-height:1.72}
+.cover .sub div:first-child{font-weight:700;font-size:27px;color:#fff;margin-bottom:6px}
 
-/* ── 구분 ──────────────────────────────────────────────── */
-.divider{background:var(--dark);justify-content:center;padding:0 100px}
-.divider .num{font-size:96px;font-weight:800;color:var(--gold2);line-height:1}
-.divider h1{font-size:62px;font-weight:800;color:#fff;margin:22px 0 24px}
-.divider .sub{font-size:25px;color:var(--cream)}
+/* ── 구분 ──────────────────────────────────────────── */
+.slide.divider{background:var(--dark);justify-content:center;padding:0 110px}
+.divider .wm{position:absolute;right:76px;top:40px;font-size:212px;font-weight:800;line-height:1;
+             color:rgba(195,167,101,.13);letter-spacing:-.04em;pointer-events:none}
+.divider h1{font-size:62px;font-weight:800;color:#fff;letter-spacing:-.025em}
+.divider .hrule{width:58px;margin:26px 0 28px;background:var(--gold2)}
+.divider .sub{font-size:22px;color:var(--cream);line-height:1.6;max-width:900px}
 
-/* ── 소그룹 나눔 ───────────────────────────────────────── */
-.share .kicker{font-size:21px;font-weight:700;letter-spacing:.22em;color:var(--cream)}
-.share .head h1{font-size:56px;margin-top:10px}
+/* ── 나눔 ──────────────────────────────────────────── */
+.share .head h1{font-size:54px}
+.share .bodyinner{justify-content:center;gap:26px}
 
-/* ── 말씀 ──────────────────────────────────────────────── */
-.v-ref{font-size:40px;font-weight:800;color:var(--gold);margin-bottom:14px}
-.v-lead{font-size:26px;color:var(--cream);margin-bottom:16px;line-height:1.4}
-.slide:not(.dark) .v-lead{color:var(--slate)}
-.v-text{font-weight:700;line-height:1.5;color:#fff}
-.slide:not(.dark) .v-text{color:var(--ink)}
-.v-notes{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:10px}
-.v-notes li{font-size:25px;color:var(--cream);line-height:1.38;padding-left:30px;position:relative}
-.slide:not(.dark) .v-notes li{color:var(--slate)}
-.v-notes li::before{content:"▸";position:absolute;left:0;top:.18em;color:var(--gold);font-size:18px}
+/* ── 말씀 ──────────────────────────────────────────── */
+.verse{border-left:3px solid var(--gold);padding-left:34px}
+.slide.dark .verse{border-left-color:var(--gold2)}
+.v-ref{font-size:19px;font-weight:700;letter-spacing:.14em;color:var(--gold);margin-bottom:13px}
+.slide.dark .v-ref{color:var(--gold2)}
+.v-lead{font-size:23px;color:var(--soft);line-height:1.5;margin-bottom:15px}
+.slide.dark .v-lead{color:#A8B0B6}
+.v-text{font-weight:700;line-height:1.52;letter-spacing:-.012em}
+.v-notes{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:9px}
+.v-notes li{font-size:22px;color:var(--soft);line-height:1.46;padding-left:19px;position:relative}
+.slide.dark .v-notes li{color:#A8B0B6}
+.v-notes li::before{content:"";position:absolute;left:0;top:.58em;width:6px;height:6px;
+                    border-radius:50%;background:var(--gold2)}
 
-/* ── 큰 한 문장 ────────────────────────────────────────── */
-.stmt{display:flex;flex-direction:column;gap:22px;justify-content:center;flex:1}
-.s-text{font-weight:800;line-height:1.36}
-.s-sub{font-size:1rem;color:var(--slate);line-height:1.45}
-.slide.dark .s-sub{color:var(--cream)}
-.s-ref{font-weight:700;color:var(--gold)}
+/* ── 큰 한 문장 ────────────────────────────────────── */
+.stmt{display:flex;flex-direction:column;gap:22px}
+.s-text{font-weight:800;line-height:1.34;letter-spacing:-.022em}
+.s-sub{color:var(--soft);line-height:1.56}
+.slide.dark .s-sub{color:#AEB5BA}
+.s-ref{font-weight:700;letter-spacing:.05em;color:var(--gold)}
+.slide.dark .s-ref{color:var(--gold2)}
 
-/* ── 가로줄 목록 ───────────────────────────────────────── */
+/* ── 가로줄 목록 ───────────────────────────────────── */
 .rows{display:flex;flex-direction:column}
-.rows .row{display:grid;grid-template-columns:var(--tagw,150px) 1fr;gap:14px;
-           padding:9px 0;border-bottom:1px solid var(--rule)}
-.slide.dark .rows .row{border-bottom-color:var(--ruleDark)}
-.rows .row:last-child{border-bottom:none}
-.r-tag{font-weight:700;color:var(--gold)}
-.r-head{font-weight:700;line-height:1.3}
-.r-body{color:var(--slate);line-height:1.38;margin-top:5px}
-.slide.dark .r-body{color:var(--cream)}
+.rows .row{display:grid;grid-template-columns:var(--tagw,150px) 1fr;gap:22px;
+           padding:11px 0;border-top:1px solid var(--hair)}
+.slide.dark .rows .row{border-top-color:rgba(255,255,255,.09)}
+.rows .row:first-child{border-top:none;padding-top:2px}
+.rows.tight .row{padding:8px 0}
+.rows.tight .r-body{margin-top:5px}
+.r-tag{font-weight:700;color:var(--gold);letter-spacing:.02em;padding-top:.18em}
+.slide.dark .r-tag{color:var(--gold2)}
+.r-head{font-weight:700;line-height:1.34;letter-spacing:-.012em}
+.r-body{color:var(--soft);line-height:1.46;margin-top:7px}
+.slide.dark .r-body{color:#A8B0B6}
 
-/* ── 좌우 비교 ─────────────────────────────────────────── */
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0}
-.cmp .side{border-radius:9px;padding:26px 30px;display:flex;flex-direction:column;gap:16px}
+/* ── 좌우 비교 ─────────────────────────────────────── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;min-height:0}
+.cmp .side{border-radius:14px;padding:25px 29px;display:flex;flex-direction:column;gap:15px}
 .cmp .side.a{background:var(--panel);color:var(--ink)}
 .cmp .side.b{background:var(--dark);color:#fff}
-.slide.dark .cmp .side.b{background:#111417}
-.cmp h3{font-size:26px;font-weight:700;line-height:1.26}
+.slide.dark .cmp .side.a{background:rgba(255,255,255,.07);color:#fff}
+.slide.dark .cmp .side.b{background:rgba(0,0,0,.3)}
+.cmp h3{font-size:24px;font-weight:700;line-height:1.32;letter-spacing:-.012em}
 .cmp .side.b h3{color:var(--gold2)}
 .cmp ul{list-style:none;display:flex;flex-direction:column;gap:11px}
-.cmp li{line-height:1.35;padding-left:19px;position:relative}
-.cmp li::before{content:"·";position:absolute;left:3px;color:var(--gold);font-weight:800}
+.cmp li{line-height:1.44;padding-left:19px;position:relative}
+.cmp .side.a li{color:#333A3F}
+.cmp .side.b li{color:#DCE1E4}
+.slide.dark .cmp .side.a li{color:#DCE1E4}
+.cmp li::before{content:"";position:absolute;left:1px;top:.6em;width:6px;height:6px;
+                border-radius:50%;background:var(--gold2)}
 
-/* ── 카드 ──────────────────────────────────────────────── */
-.cards{display:grid;gap:20px;flex:1;min-height:0}
-.card{background:var(--panel);border-radius:9px;padding:24px 26px;
-      display:flex;flex-direction:column;gap:12px}
-.slide.dark .card{background:#2E343A}
-.card .badge{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;
-             font-weight:800;font-size:18px;display:grid;place-items:center}
-.card h3{font-weight:700;line-height:1.26}
-.slide.dark .card h3{color:#fff}
-.c-body{color:var(--slate);line-height:1.42;white-space:pre-line;flex:1}
-.slide.dark .c-body{color:var(--cream)}
-.c-foot{font-weight:700;color:var(--gold);font-size:20px;line-height:1.3}
+/* ── 카드 ──────────────────────────────────────────── */
+.cards{display:grid;gap:22px;flex:1;min-height:0}
+.card{background:var(--panel);border-radius:14px;padding:23px 25px 20px;
+      display:flex;flex-direction:column;gap:11px}
+.slide.dark .card{background:rgba(255,255,255,.07)}
+.card .num{font-size:18px;font-weight:800;letter-spacing:.12em;color:var(--gold)}
+.slide.dark .card .num{color:var(--gold2)}
+.card h3{font-weight:700;line-height:1.3;letter-spacing:-.012em}
+.c-body{color:var(--soft);line-height:1.52;white-space:pre-line;flex:1}
+.slide.dark .c-body{color:#AEB5BA}
+.c-foot{border-top:1px solid #DFE1E0;padding-top:11px;font-weight:700;color:var(--gold);
+        font-size:17px;line-height:1.4}
+.slide.dark .c-foot{border-top-color:rgba(255,255,255,.12);color:var(--gold2)}
 
-/* ── 가로 흐름도 ───────────────────────────────────────── */
-.flow{display:flex;align-items:stretch;gap:10px}
-.flow .step{flex:1;background:var(--panel);border-radius:9px;padding:22px 18px;text-align:center;
-            display:flex;flex-direction:column;gap:12px;justify-content:flex-start}
-.slide.dark .flow .step{background:#2E343A}
-.flow h3{font-size:30px;font-weight:700}
-.slide.dark .flow h3{color:#fff}
-.flow .st-body{font-size:25px;color:var(--slate);line-height:1.3;white-space:pre-line}
-.slide.dark .flow .st-body{color:var(--cream)}
-.flow .arrow{display:grid;place-items:center;color:var(--gold);font-size:20px;padding:0 2px}
+/* ── 가로 흐름도 ───────────────────────────────────── */
+.flow{display:flex;align-items:stretch}
+.flow .step{flex:1;background:var(--panel);border-radius:14px;padding:24px 18px;text-align:center;
+            display:flex;flex-direction:column;gap:11px}
+.slide.dark .flow .step{background:rgba(255,255,255,.07)}
+.flow h3{font-size:27px;font-weight:700;letter-spacing:-.012em}
+.flow .st-body{font-size:22px;color:var(--soft);line-height:1.44;white-space:pre-line}
+.slide.dark .flow .st-body{color:#AEB5BA}
+.flow .arrow{width:36px;display:grid;place-items:center;color:var(--gold2);font-size:11px}
 
-/* ── 먹색 띠 ───────────────────────────────────────────── */
-.keyline{background:var(--dark);color:var(--cream);border-radius:11px;
-         padding:20px 28px;font-weight:700;line-height:1.36}
-.slide.dark .keyline{background:#111417}
+/* ── 핵심 띠 ───────────────────────────────────────── */
+.keyline{background:var(--dark);color:var(--cream);border-radius:14px;padding:21px 30px;
+         font-weight:700;line-height:1.42;letter-spacing:-.012em}
+.slide.dark .keyline{background:rgba(255,255,255,.07);color:#fff;
+                     border-left:3px solid var(--gold2);border-radius:0 14px 14px 0}
 
-/* ── 성경 인용 블록 ────────────────────────────────────── */
-.scripture p{font-size:30px;font-style:italic;line-height:1.5}
-.sc-ref{margin-top:14px;font-size:20px;font-weight:700;color:var(--gold)}
+/* ── 인용 블록 ─────────────────────────────────────── */
+.scripture{border-left:3px solid var(--gold);padding-left:30px}
+.scripture p{font-size:25px;line-height:1.56;color:#333A3F}
+.sc-ref{margin-top:13px;font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--gold)}
 
-/* ── 자유 글줄 ─────────────────────────────────────────── */
-.free{line-height:1.4}
-.free-q1{font-size:48px!important;font-weight:800;color:#fff;line-height:1.34}
-.free-q2{font-size:31px!important;color:var(--cream)}
-.free-ref{color:var(--slate)}
-.free-guide{font-weight:700;color:var(--gold)}
-.free-legacy{font-weight:700;color:var(--gold)}
-.free-rom8,.free-q13-7{font-style:italic;color:var(--slate)}
-.free-note{color:var(--slate)}
-.share .free-ref{color:var(--mute)}
-.slide.share .bodyinner{justify-content:center;height:100%;gap:30px}
-.share .free-q2{position:relative;padding-top:32px}
-.share .free-q2::before{content:"";position:absolute;top:0;left:0;width:150px;height:2px;background:var(--gold2)}
-.share .free-guide{margin-top:12px}
+/* ── 자유 글줄 ─────────────────────────────────────── */
+.free{line-height:1.5;color:var(--soft)}
+.slide.dark .free{color:#A8B0B6}
+.free-q1{font-size:46px!important;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-.022em}
+.free-q2{font-size:27px!important;color:var(--cream);position:relative;padding-top:34px}
+.free-q2::before{content:"";position:absolute;top:0;left:0;width:120px;height:2px;background:var(--gold2)}
+.free-ref{font-size:17px!important;color:#8E979E}
+.free-guide{font-weight:700;color:var(--gold2);letter-spacing:.04em;margin-top:4px}
+.free-legacy{font-weight:700;color:var(--gold);letter-spacing:-.01em}
 
-/* ── 진행 막대 / 도움말 / 한눈에 보기 ──────────────────── */
-#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--gold);width:0;
-     transition:width .18s ease;z-index:30}
-#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:13px;z-index:30;color:#6b7278;font-size:13px;
-      background:rgba(0,0,0,.45);padding:7px 12px;border-radius:7px;transition:opacity .4s}
+/* ── 둘레 장치 ─────────────────────────────────────── */
+#bar{position:fixed;left:0;top:0;height:2px;background:var(--gold2);width:0;
+     transition:width .2s ease;z-index:30}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:30;color:#7D858B;
+      font-size:12.5px;letter-spacing:.03em;background:rgba(0,0,0,.5);padding:7px 14px;
+      border-radius:20px;transition:opacity .5s}
 #hint.hide{opacity:0}
-#help{position:fixed;inset:0;background:rgba(10,12,14,.93);z-index:50;display:none;
-      place-items:center;color:#E8E2D3}
+#help{position:fixed;inset:0;background:rgba(10,12,14,.95);z-index:50;display:none;
+      place-items:center;color:var(--cream)}
 #help.on{display:grid}
-#help table{font-size:19px;border-spacing:18px 11px}
+#help h2{font-size:25px;margin-bottom:16px;color:#fff;text-align:center;letter-spacing:-.01em}
+#help table{font-size:18px;border-spacing:20px 10px}
 #help td:first-child{color:var(--gold2);font-weight:700;text-align:right;white-space:nowrap}
-#help h2{font-size:28px;margin-bottom:10px;color:#fff;text-align:center}
-#grid{position:fixed;inset:0;background:#15181b;z-index:40;display:none;
-      overflow:auto;padding:26px;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px;align-content:start}
-#grid.on{display:grid}
-.thumb{position:relative;cursor:pointer;border-radius:5px;overflow:hidden;
-       border:2px solid transparent;background:#000;height:131px}
-.thumb.cur{border-color:var(--gold)}
-.thumb .mini{position:absolute;top:0;left:0;transform:scale(.18);transform-origin:top left}
-.thumb .no{position:absolute;right:5px;bottom:4px;background:rgba(0,0,0,.6);color:#ddd;
-           font-size:12px;padding:1px 6px;border-radius:4px;z-index:2}
+#grid{position:fixed;inset:0;background:#101316;z-index:40;display:none;overflow:auto;padding:30px 34px 54px}
+#grid.on{display:block}
+#grid h3{color:var(--gold2);font-size:14px;letter-spacing:.16em;font-weight:700;
+         margin:28px 0 14px;padding-bottom:10px;border-bottom:1px solid #242A2E}
+#grid h3:first-child{margin-top:0}
+.gwrap{display:grid;grid-template-columns:repeat(auto-fill,222px);gap:15px;justify-content:start}
+.thumb{position:relative;cursor:pointer;border-radius:7px;overflow:hidden;background:#000;
+       height:125px;outline:1px solid #22282C;transition:outline-color .15s}
+.thumb:hover{outline-color:#4A545B}
+.thumb.cur{outline:2px solid var(--gold2)}
+.thumb .mini{position:absolute;top:0;left:0;transform:scale(.1734);transform-origin:top left}
+.thumb .no{position:absolute;right:6px;bottom:5px;background:rgba(0,0,0,.65);color:#CFD4D8;
+           font-size:11px;padding:1px 7px;border-radius:9px;z-index:2}
+#inlinenotes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;
+             background:#0C0E10;color:var(--cream);padding:20px 30px;font-size:21px;
+             line-height:1.6;white-space:pre-wrap;z-index:35;border-top:2px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -173,8 +201,8 @@ body{background:#111417;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 <div id="bar"></div>
 <div id="hint">F 전체화면 · P 발표자 보기 · O 한눈에 · H 도움말</div>
 <div id="help"><div><h2>단축키</h2><table>
-<tr><td>→ · Space · PageDown</td><td>다음 슬라이드</td></tr>
-<tr><td>← · PageUp</td><td>이전 슬라이드</td></tr>
+<tr><td>→ · Space · 클릭</td><td>다음 슬라이드</td></tr>
+<tr><td>← · 오른쪽 클릭</td><td>이전 슬라이드</td></tr>
 <tr><td>숫자 + Enter</td><td>그 번호로 이동</td></tr>
 <tr><td>Home · End</td><td>처음 · 마지막</td></tr>
 <tr><td>F</td><td>전체 화면 (TV 로 보낼 창)</td></tr>
@@ -185,9 +213,7 @@ body{background:#111417;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 <tr><td>Esc</td><td>닫기</td></tr>
 </table></div></div>
 <div id="grid"></div>
-<div id="inlinenotes" style="display:none;position:fixed;left:0;right:0;bottom:0;max-height:38vh;
-     overflow:auto;background:#0d0f11;color:#E8E2D3;padding:18px 26px;font-size:21px;
-     line-height:1.5;white-space:pre-wrap;z-index:35;border-top:2px solid #9A8046"></div>
+<div id="inlinenotes"></div>
 
 <script>
 const SLIDES = __SLIDES__;
@@ -195,107 +221,117 @@ const FOOTER = "__FOOTER__";
 const N = SLIDES.length;
 let cur = 0, pwin = null, jump = "";
 
-const pt = v => (v * 4 / 3);
+const pt = v => v * 4 / 3;
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const br = a => a.map(esc).join("<br>");
+const CJK = /[ᄀ-ᇿ㄰-㆏가-힯一-鿿]/;
+const cw = t => [...t].reduce((a, c) => a + (CJK.test(c) ? 1 : 0.55), 0);
 
-/* ── 슬라이드 한 장을 HTML 로 ─────────────────────────── */
-function blockHTML(b, dark){
+/* ── 블록 하나 ────────────────────────────────────── */
+function blockHTML(b, push){
+  const k = push ? " push" : "";
   switch(b.type){
     case "verse":
-      return `<div class="verse">
-        ${b.ref?`<div class="v-ref">${esc(b.ref)}</div>`:""}
-        ${b.lead?`<div class="v-lead">${esc(b.lead)}</div>`:""}
+      return `<div class="verse${k}">
+        ${b.ref ? `<div class="v-ref">${esc(b.ref)}</div>` : ""}
+        ${b.lead ? `<div class="v-lead">${esc(b.lead)}</div>` : ""}
         <div class="v-text" style="font-size:${pt(b.size)}px">${br(b.text)}</div>
-        ${b.notes.length?`<ul class="v-notes">${b.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}
+        ${b.notes.length ? `<ul class="v-notes">${b.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
       </div>`;
     case "stmt":
-      return `<div class="stmt">
+      return `<div class="stmt${k}">
         <div class="s-text" style="font-size:${pt(b.size)}px">${br(b.text)}</div>
-        ${b.sub.length?`<div class="s-sub" style="font-size:${pt(b.size*0.56)}px">${br(b.sub)}</div>`:""}
-        ${b.ref?`<div class="s-ref" style="font-size:${pt(b.size*0.5)}px">${esc(b.ref)}</div>`:""}
+        ${b.sub.length ? `<div class="s-sub" style="font-size:${pt(b.size * 0.53)}px">${br(b.sub)}</div>` : ""}
+        ${b.ref ? `<div class="s-ref" style="font-size:${pt(b.size * 0.46)}px">${esc(b.ref)}</div>` : ""}
       </div>`;
     case "rows": {
-      const cw = t => [...t].reduce((a,c) => a + (/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF\u4E00-\u9FFF]/.test(c) ? 1.0 : 0.55), 0);
-      const tw = Math.max(...b.items.map(i => cw(i.tag))) * pt(b.headSize) + 20;
-      return `<div class="rows" style="--tagw:${Math.round(tw)}px">` + b.items.map(i=>`
+      const tw = Math.round(Math.max(...b.items.map(i => cw(i.tag))) * pt(b.headSize) * 0.86 + 20);
+      const tight = b.items.length >= 5 ? " tight" : "";
+      return `<div class="rows${k}${tight}" style="--tagw:${tw}px">` + b.items.map(i => `
         <div class="row">
-          <div class="r-tag" style="font-size:${pt(b.headSize)}px">${esc(i.tag)}</div>
+          <div class="r-tag" style="font-size:${(pt(b.headSize) * 0.84).toFixed(1)}px">${esc(i.tag)}</div>
           <div><div class="r-head" style="font-size:${pt(b.headSize)}px">${esc(i.head)}</div>
-          ${i.body?`<div class="r-body" style="font-size:${pt(b.bodySize)}px">${esc(i.body)}</div>`:""}</div>
+          ${i.body ? `<div class="r-body" style="font-size:${pt(b.bodySize)}px">${esc(i.body)}</div>` : ""}</div>
         </div>`).join("") + `</div>`;
     }
     case "cmp":
-      return `<div class="cmp">` + b.sides.map((s,i)=>`
-        <div class="side ${i?'b':'a'}">
+      return `<div class="cmp${k}">` + b.sides.map((s, i) => `
+        <div class="side ${i ? "b" : "a"}">
           <h3>${esc(s.head)}</h3>
-          <ul style="font-size:${pt(s.size)}px">${s.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+          <ul style="font-size:${pt(s.size)}px">${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         </div>`).join("") + `</div>`;
     case "cards":
-      return `<div class="cards" style="grid-template-columns:repeat(${b.items.length},1fr)">` +
-        b.items.map(c=>`<div class="card">
-          ${c.tag?`<div class="badge">${esc(c.tag)}</div>`:""}
+      return `<div class="cards${k}" style="grid-template-columns:repeat(${b.items.length},1fr)">` +
+        b.items.map(c => `<div class="card">
+          ${c.tag ? `<div class="num">${esc(c.tag)}</div>` : ""}
           <h3 style="font-size:${pt(b.headSize)}px">${esc(c.head)}</h3>
           <div class="c-body" style="font-size:${pt(b.bodySize)}px">${br(c.body)}</div>
-          ${c.foot?`<div class="c-foot">${esc(c.foot)}</div>`:""}
+          ${c.foot ? `<div class="c-foot">${esc(c.foot)}</div>` : ""}
         </div>`).join("") + `</div>`;
     case "flow":
-      return `<div class="flow">` + b.items.map((s,i)=>
-        (i?`<div class="arrow">▸</div>`:"") +
-        `<div class="step"><h3>${esc(s.head)}</h3>
-         <div class="st-body">${br(s.body)}</div></div>`).join("") + `</div>`;
+      return `<div class="flow${k}">` + b.items.map((s, i) =>
+        (i ? `<div class="arrow">●</div>` : "") +
+        `<div class="step"><h3>${esc(s.head)}</h3><div class="st-body">${br(s.body)}</div></div>`
+      ).join("") + `</div>`;
     case "scripture":
-      return `<div class="scripture"><p>“${esc(b.text)}”</p>
+      return `<div class="scripture${k}"><p>${esc(b.text)}</p>
         <div class="sc-ref">${esc(b.ref)}</div></div>`;
     case "keyline":
-      return `<div class="keyline" style="font-size:${pt(b.size)}px">${br(b.lines)}</div>`;
+      return `<div class="keyline${k}" style="font-size:${pt(b.size)}px">${br(b.lines)}</div>`;
     case "free":
-      return `<div class="free free-${esc(b.name)}" style="font-size:${pt(b.size)}px">${br(b.lines)}</div>`;
+      return `<div class="free free-${esc(b.name)}${k}" style="font-size:${pt(b.size)}px">${br(b.lines)}</div>`;
   }
   return "";
 }
 
+/* ── 한 장 ────────────────────────────────────────── */
 function slideHTML(i){
   const s = SLIDES[i], L = s.layout;
-  const dark = L !== "CONTENT" && L !== "TABLE";
+  const foot = `<div class="foot"><span>${esc(s.section || FOOTER)}</span>
+                <span class="pg">${i + 1} / ${N}</span></div>`;
+
   if (L === "COVER")
     return `<div class="slide cover">
-      <div class="kicker">${esc(s.kicker)}</div><h1>${esc(s.title)}</h1>
-      <div class="sub">${s.sub.map(x=>`<div>${esc(x)}</div>`).join("")}</div></div>`;
+      <div class="eyebrow">${esc(s.kicker)}</div>
+      <h1>${esc(s.title)}</h1><div class="hrule"></div>
+      <div class="sub">${s.sub.map(x => `<div>${esc(x)}</div>`).join("")}</div></div>`;
+
   if (L === "DIVIDER")
     return `<div class="slide divider">
-      <div class="num">${esc(s.kicker)}</div><h1>${esc(s.title)}</h1>
+      <div class="wm">${esc(s.kicker)}</div>
+      <h1>${esc(s.title)}</h1><div class="hrule"></div>
       <div class="sub">${br(s.sub)}</div></div>`;
-  const cls = L === "SHARE" ? "share" : (dark ? "dark" : "");
-  const mid = s.blocks.length && s.blocks.every(b => b.type === "verse" || b.type === "stmt");
+
+  const cls = L === "SHARE" ? "share" : (L === "CONTENT" || L === "TABLE" ? "" : "dark");
+  const eyebrow = s.ptag || (L === "SHARE" ? s.kicker : "");
+  const mid = s.blocks.length > 0 && s.blocks.every(b => b.type === "verse" || b.type === "stmt");
+  const kIdx = s.blocks.findIndex(b => b.type === "keyline");
+
   return `<div class="slide ${cls}">
     <div class="head">
-      <div style="flex:1">
-        ${L==="SHARE"&&s.kicker?`<div class="kicker">${esc(s.kicker)}</div>`:""}
-        <h1>${esc(s.title)}</h1>
-      </div>
-      ${s.ptag?`<div class="ptag">${esc(s.ptag)}</div>`:""}
+      ${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ""}
+      <h1>${esc(s.title)}</h1>
+      <div class="hrule"></div>
     </div>
-    <div class="body${mid ? ' mid' : ''}"><div class="bodyinner">
-      ${s.blocks.map(b=>blockHTML(b,dark)).join("")}
+    <div class="body${mid ? " mid" : ""}"><div class="bodyinner">
+      ${s.blocks.map((b, n) => blockHTML(b, !mid && kIdx > 0 && n === kIdx)).join("")}
     </div></div>
-    <div class="foot"><span>${FOOTER}</span><span>${i+1}</span></div>
+    ${foot}
   </div>`;
 }
 
-/* 내용이 넘치면 그 장만 살짝 줄인다 */
+/* 넘치면 그 장만 살짝 줄인다 */
 function fit(root){
   const body = root.querySelector(".body"), inner = root.querySelector(".bodyinner");
   if (!body || !inner) return;
   inner.style.zoom = 1;
   const h = inner.scrollHeight, avail = body.clientHeight;
-  if (h > avail) inner.style.zoom = Math.max(0.62, avail / h);
+  if (h > avail + 1) inner.style.zoom = Math.max(0.6, avail / h);
 }
 
-/* ── 화면 맞춤 ────────────────────────────────────────── */
 function resize(){
-  const st = document.getElementById("stage");
-  st.style.transform = `scale(${Math.min(innerWidth/1280, innerHeight/720)})`;
+  document.getElementById("stage").style.transform =
+    `scale(${Math.min(innerWidth / 1280, innerHeight / 720)})`;
 }
 addEventListener("resize", resize);
 
@@ -306,61 +342,61 @@ function show(i){
   fit(st);
   document.getElementById("bar").style.width = ((cur + 1) / N * 100) + "%";
   const il = document.getElementById("inlinenotes");
-  if (il.style.display !== "none") il.textContent = SLIDES[cur].notes.join("\n");
-  document.querySelectorAll("#grid .thumb").forEach((t, k) => t.classList.toggle("cur", k === cur));
+  if (il.style.display === "block") il.textContent = SLIDES[cur].notes.join("\n");
+  document.querySelectorAll("#grid .thumb").forEach(t => t.classList.toggle("cur", Number(t.dataset.i) === cur));
   updatePresenter();
 }
 const next = () => show(cur + 1);
 const prev = () => show(cur - 1);
 
-/* ── 발표자 보기 창 ───────────────────────────────────── */
+/* ── 발표자 보기 ──────────────────────────────────── */
 const PCSS = `
-body{background:#15181b;color:#E8E2D3;overflow:hidden;height:100vh;display:flex;flex-direction:column}
-.pbar{display:flex;align-items:center;gap:22px;padding:12px 20px;background:#0d0f11;
-      border-bottom:1px solid #2a3036;flex:0 0 auto}
-.pbar .big{font-size:30px;font-weight:800;color:#fff}
-.pbar .lbl{font-size:13px;color:#6b7278;margin-right:-14px}
-.pbar button{background:#242a30;color:#E8E2D3;border:1px solid #39414a;border-radius:7px;
-             padding:7px 13px;font-size:15px;cursor:pointer;font-family:inherit}
-.pbar button:hover{background:#2f3741}
+body{background:#101316;color:#E9E4D8;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+.pbar{display:flex;align-items:center;gap:20px;padding:13px 22px;background:#0A0C0E;
+      border-bottom:1px solid #202529;flex:0 0 auto}
+.pbar .big{font-size:27px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.pbar .lbl{font-size:12px;letter-spacing:.14em;color:#6E767C;margin-right:-12px}
+.pbar button{background:#1C2226;color:#D8DDE0;border:1px solid #30383E;border-radius:8px;
+             padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.pbar button:hover{background:#262E34}
 .pbar .sp{flex:1}
-.pmain{flex:1;display:grid;grid-template-columns:420px 1fr;gap:0;min-height:0}
-.pleft{padding:16px;display:flex;flex-direction:column;gap:12px;border-right:1px solid #2a3036;overflow:auto}
-.pcap{font-size:13px;color:#6b7278;letter-spacing:.06em}
-.pview{width:388px;height:218px;position:relative;overflow:hidden;border-radius:6px;background:#000}
-.pview .mini{position:absolute;top:0;left:0;transform:scale(.303);transform-origin:top left}
-.pnotes{padding:22px 28px;overflow:auto;white-space:pre-wrap;line-height:1.52;color:#EDE7DA}
-.pnotes:empty::after{content:"이 슬라이드에는 노트가 없습니다";color:#5d646b}
+.pmain{flex:1;display:grid;grid-template-columns:404px 1fr;min-height:0}
+.pleft{padding:18px;display:flex;flex-direction:column;gap:9px;border-right:1px solid #202529;overflow:auto}
+.pcap{font-size:11.5px;letter-spacing:.15em;color:#646C72;font-weight:700}
+.pview{width:368px;height:207px;position:relative;overflow:hidden;border-radius:8px;background:#000;
+       outline:1px solid #23292D}
+.pview .mini{position:absolute;top:0;left:0;transform:scale(.2875);transform-origin:top left}
+.pnotes{padding:26px 34px 44px;overflow:auto;white-space:pre-wrap;line-height:1.58;color:#EEEAE0}
+.pnotes:empty::after{content:"이 슬라이드에는 노트가 없습니다";color:#555C62}
+.psec{font-size:12px;letter-spacing:.13em;color:#7A8188;margin-top:10px}
 `;
 
-function presenterShell(){
-  return `<div class="pbar">
+const PSHELL = `<div class="pbar">
     <span class="big" id="pno"></span>
     <span class="lbl">경과</span><span class="big" id="ptime">00:00</span>
     <button id="pstart">시작</button><button id="preset">초기화</button>
     <span class="sp"></span>
-    <span class="lbl">노트</span>
-    <button id="pminus">가 −</button><button id="pplus">가 +</button>
+    <span class="lbl">노트</span><button id="pminus">가 −</button><button id="pplus">가 +</button>
     <button id="pprev">◀ 이전</button><button id="pnext">다음 ▶</button>
   </div>
   <div class="pmain">
     <div class="pleft">
       <div class="pcap">지금 화면</div>
       <div class="pview"><div class="mini" id="pcur"></div></div>
-      <div class="pcap">다음 화면</div>
+      <div class="pcap" style="margin-top:8px">다음 화면</div>
       <div class="pview"><div class="mini" id="pnx"></div></div>
+      <div class="psec" id="psec"></div>
     </div>
     <div class="pnotes" id="pnotes"></div>
   </div>`;
-}
 
 let tStart = null, tAcc = 0, tTick = null;
-function fmt(ms){ const s = Math.floor(ms/1000);
-  return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+const fmt = ms => { const s = Math.floor(ms / 1000);
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
 
 function openPresenter(){
   if (pwin && !pwin.closed){ pwin.close(); pwin = null; return; }
-  pwin = window.open("", "obc_presenter", "width=1240,height=840");
+  pwin = window.open("", "obc_presenter", "width=1300,height=860");
   if (!pwin){ alert("팝업이 막혀 있습니다. 주소창 오른쪽의 팝업 허용을 눌러 주세요."); return; }
   const d = pwin.document;
   d.open();
@@ -369,28 +405,25 @@ function openPresenter(){
   const st = d.createElement("style");
   st.textContent = document.getElementById("css").textContent + PCSS;
   d.head.appendChild(st);
-  d.body.innerHTML = presenterShell();
+  d.body.innerHTML = PSHELL;
 
   const q = id => d.getElementById(id);
-  q("pprev").onclick = () => prev();
-  q("pnext").onclick = () => next();
+  q("pprev").onclick = prev;
+  q("pnext").onclick = next;
   let sz = Number(localStorage.getItem("obc_notes_px") || 27);
-  const applySz = () => { q("pnotes").style.fontSize = sz + "px";
-                          localStorage.setItem("obc_notes_px", sz); };
-  q("pplus").onclick  = () => { sz = Math.min(64, sz + 2); applySz(); };
+  const applySz = () => { q("pnotes").style.fontSize = sz + "px"; localStorage.setItem("obc_notes_px", sz); };
+  q("pplus").onclick  = () => { sz = Math.min(72, sz + 2); applySz(); };
   q("pminus").onclick = () => { sz = Math.max(14, sz - 2); applySz(); };
   q("pstart").onclick = () => {
     if (tTick){ clearInterval(tTick); tTick = null; tAcc += Date.now() - tStart; q("pstart").textContent = "시작"; }
     else { tStart = Date.now(); q("pstart").textContent = "정지";
-           tTick = setInterval(() => { const e = q("ptime"); if (e) e.textContent = fmt(tAcc + Date.now() - tStart); }, 250); }
+      tTick = setInterval(() => { const e = q("ptime"); if (e) e.textContent = fmt(tAcc + Date.now() - tStart); }, 250); }
   };
   q("preset").onclick = () => { clearInterval(tTick); tTick = null; tAcc = 0; tStart = null;
-                                q("ptime").textContent = "00:00"; q("pstart").textContent = "시작"; };
+    q("ptime").textContent = "00:00"; q("pstart").textContent = "시작"; };
   d.addEventListener("keydown", keyHandler);
   pwin.addEventListener("beforeunload", () => { pwin = null; });
-  applySz();
-  updatePresenter();
-  pwin.focus();
+  applySz(); updatePresenter(); pwin.focus();
 }
 
 function updatePresenter(){
@@ -398,27 +431,38 @@ function updatePresenter(){
   const d = pwin.document, q = id => d.getElementById(id);
   if (!q("pno")) return;
   q("pno").textContent = (cur + 1) + " / " + N;
+  q("psec").textContent = SLIDES[cur].section || "";
   q("pcur").innerHTML = slideHTML(cur);
   q("pnx").innerHTML = cur + 1 < N ? slideHTML(cur + 1)
-    : '<div class="slide" style="display:grid;place-items:center"><div style="font-size:40px;color:#B2B8BE">마지막 슬라이드</div></div>';
+    : '<div class="slide" style="display:grid;place-items:center;background:#1B2024">' +
+      '<div style="font-size:36px;color:#6E767C">마지막 슬라이드</div></div>';
   fit(q("pcur")); fit(q("pnx"));
   const n = q("pnotes");
   n.textContent = SLIDES[cur].notes.join("\n");
   n.scrollTop = 0;
 }
 
-/* ── 한눈에 보기 ──────────────────────────────────────── */
+/* ── 한눈에 보기 ──────────────────────────────────── */
 function buildGrid(){
   const g = document.getElementById("grid");
-  g.innerHTML = SLIDES.map((s, i) =>
-    `<div class="thumb" data-i="${i}"><div class="mini">${slideHTML(i)}</div><div class="no">${i+1}</div></div>`).join("");
+  let html = "", last = null, open = false;
+  SLIDES.forEach((s, i) => {
+    if (s.section !== last){
+      if (open) html += "</div>";
+      html += `<h3>${esc(s.section || "슬라이드")}</h3><div class="gwrap">`;
+      last = s.section; open = true;
+    }
+    html += `<div class="thumb" data-i="${i}"><div class="mini">${slideHTML(i)}</div><div class="no">${i + 1}</div></div>`;
+  });
+  g.innerHTML = html + (open ? "</div>" : "");
   g.querySelectorAll(".thumb").forEach(t => {
     fit(t);
+    t.classList.toggle("cur", Number(t.dataset.i) === cur);
     t.onclick = () => { g.classList.remove("on"); show(Number(t.dataset.i)); };
   });
 }
 
-/* ── 키 ───────────────────────────────────────────────── */
+/* ── 키 ───────────────────────────────────────────── */
 function keyHandler(e){
   document.getElementById("hint").classList.add("hide");
   const k = e.key;
@@ -439,7 +483,7 @@ function keyHandler(e){
   else if (k === "h" || k === "H" || k === "?") help.classList.toggle("on");
   else if (k === "n" || k === "N"){
     const il = document.getElementById("inlinenotes");
-    const on = il.style.display === "none";
+    const on = il.style.display !== "block";
     il.style.display = on ? "block" : "none";
     if (on) il.textContent = SLIDES[cur].notes.join("\n");
   }
@@ -457,7 +501,7 @@ addEventListener("beforeunload", () => { if (pwin && !pwin.closed) pwin.close();
 
 resize();
 show(0);
-setTimeout(() => document.getElementById("hint").classList.add("hide"), 5200);
+setTimeout(() => document.getElementById("hint").classList.add("hide"), 5500);
 </script>
 </body>
 </html>

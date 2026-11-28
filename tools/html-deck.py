@@ -224,11 +224,30 @@ def parse_slide(z, slide_part):
     return out
 
 
+def sections(z, count):
+    """presentation.xml 의 구역 정보를 슬라이드 번호별 구역 이름으로 편다."""
+    x = z.read("ppt/presentation.xml").decode("utf-8")
+    order = re.findall(r"<p:sldId\s+id=\"(\d+)\"", x)
+    secs = re.findall(r'<p14:section name="([^"]*)"[^>]*>(.*?)</p14:section>', x, re.S)
+    if not (order and secs):
+        return [""] * count
+    pos = {sid: i for i, sid in enumerate(order)}
+    out = [""] * count
+    for name, body in secs:
+        for sid in re.findall(r'id="(\d+)"', body):
+            if sid in pos and pos[sid] < count:
+                out[pos[sid]] = name
+    return out
+
+
 def extract(pptx):
     z = zipfile.ZipFile(pptx)
     parts = sorted([n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)],
                    key=lambda s: int(re.search(r"\d+", posixpath.basename(s)).group()))
-    return [parse_slide(z, p) for p in parts]
+    out = [parse_slide(z, p) for p in parts]
+    for sl, sec in zip(out, sections(z, len(out))):
+        sl["section"] = sec
+    return out
 
 
 # ──────────────────────────────────────────────────────────────────────────
