@@ -80,10 +80,14 @@ def parse_slide(z, slide_part):
     root = ET.fromstring(z.read(slide_part))
     lay = layout_name(z, slide_part)
     shapes = []  # (name, ph_type, ph_idx, lines, size)
+    ypos = {}    # 도형 이름 -> 세로 위치. 카드가 몇 줄로 깔렸는지 알아내는 데 쓴다
     for sp in root.iter(P + "sp"):
         nv = sp.find(f"{P}nvSpPr/{P}cNvPr")
         ph = sp.find(f".//{P}ph")
+        off = sp.find(f".//{A}off")
         name = nv.get("name") or ""
+        if off is not None and name:
+            ypos[name] = int(off.get("y") or 0)
         lines = paras(sp)
         shapes.append((name, ph.get("type") if ph is not None else None,
                        ph.get("idx") if ph is not None else None, lines, first_size(sp)))
@@ -187,7 +191,10 @@ def parse_slide(z, slide_part):
             })
         hs = named.get(f"card-{idxs[0]}-head", {}).get("sz") or 23
         bs = named.get(f"card-{idxs[0]}-body", {}).get("sz") or 17
-        out["blocks"].append({"type": "cards", "items": cards, "headSize": hs, "bodySize": bs})
+        rows_y = sorted({ypos.get(f"card-{i}-head", i) for i in idxs})
+        nrows = max(1, len(rows_y))
+        out["blocks"].append({"type": "cards", "items": cards, "headSize": hs, "bodySize": bs,
+                              "cols": -(-len(cards) // nrows)})
         take(r"card-\d+-[\w-]+")
 
     # 가로 흐름도

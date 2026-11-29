@@ -344,8 +344,9 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .slide.dark .cmp .side.b,.slide.dark .jcol.b{background:rgba(0,0,0,.32);box-shadow:none}
 
 /* 카드 번호를 동그라미로 */
-.card .num{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;
-  border:1.6px solid var(--gold);color:var(--gold);font-size:16px;letter-spacing:0}
+.card .num{min-width:33px;height:33px;padding:0 12px;border-radius:17px;display:inline-grid;
+  place-items:center;justify-self:start;border:1.6px solid var(--gold);color:var(--gold);
+  font-size:16px;letter-spacing:0;white-space:nowrap}
 
 /* 핵심 띠 — 기울기와 강조색 막대 */
 .keyline{background:linear-gradient(104deg,#181D21,#272F36);
@@ -466,7 +467,7 @@ function blockHTML(b, push){
           <ul style="font-size:${pt(s.size)}px">${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         </div>`).join("") + `</div>`;
     case "cards":
-      return `<div class="cards${k}" style="grid-template-columns:repeat(${b.items.length},1fr)">` +
+      return `<div class="cards${k}" style="grid-template-columns:repeat(${b.cols || b.items.length},1fr)">` +
         b.items.map((c, i) => `<div class="card st">
           ${b.icons
             ? `<div class="chead"><span class="ico">${b.icons[i] || ""}</span>${c.tag ? `<span class="num">${esc(c.tag)}</span>` : ""}</div>`
