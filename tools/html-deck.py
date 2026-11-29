@@ -67,9 +67,11 @@ def notes_of(z, slide_part):
             for p in root.iter(A + "p"):
                 line = "".join(t.text or "" for t in p.iter(A + "t"))
                 lines.extend(line.split("\n"))
-            # 슬라이드 번호 자리틀에서 올라온 숫자 한 줄은 버린다
+            # 슬라이드 번호 자리틀에서 올라온 숫자 한 줄은 앞뒤 어디에 있든 버린다
             while lines and re.fullmatch(r"\d*", lines[0].strip()):
                 lines.pop(0)
+            while lines and re.fullmatch(r"\d*", lines[-1].strip()):
+                lines.pop()
             return lines
     return []
 
@@ -263,8 +265,11 @@ def main():
     title = sys.argv[2] if len(sys.argv) > 2 else src.stem
     footer = sys.argv[3] if len(sys.argv) > 3 else ""
     tpl = TEMPLATE.read_text(encoding="utf-8")
+    import hashlib
+    chid = hashlib.sha1(src.stem.encode("utf-8")).hexdigest()[:10]
     page = (tpl.replace("__TITLE__", html.escape(title))
                .replace("__FOOTER__", html.escape(footer))
+               .replace("__CHID__", chid)
                .replace("__SLIDES__", json.dumps(slides, ensure_ascii=False)))
     out = src.with_suffix(".html")
     out.write_text(page, encoding="utf-8")

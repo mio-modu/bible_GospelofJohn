@@ -377,6 +377,12 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .divider .wm{opacity:.18}
 .divider.sec-c .wm{opacity:.2}
 
+
+/* ══ 발표자 전용 주소(#presenter)로 열었을 때 ══ */
+body.pmode{overflow:hidden;height:100vh;display:flex;flex-direction:column;background:#101316}
+body.pmode #wrap{visibility:hidden;pointer-events:none}
+body.pmode #bar,body.pmode #hint,body.pmode #toast{display:none}
+body.pmode #pbox{position:fixed;inset:0;display:flex;flex-direction:column;z-index:60}
 </style>
 </head>
 <body>
@@ -406,6 +412,8 @@ const SLIDES = __SLIDES__;
 const FOOTER = "__FOOTER__";
 const N = SLIDES.length;
 let cur = 0, rev = 0, maxStep = 0, pwin = null, jump = "";
+const PMODE = location.hash === "#presenter";   // 목회자 화면 전용 주소
+let muted = false;
 let build = localStorage.getItem("obc_build") !== "0";
 
 const SEC = s => /13장/.test(s.section || "") ? "sec-b"
@@ -622,7 +630,7 @@ function resize(){
 }
 addEventListener("resize", resize);
 
-function show(i, revealAll){
+function show(i, revealAll, quiet){
   cur = Math.max(0, Math.min(N - 1, i));
   const st = document.getElementById("stage");
   st.innerHTML = slideHTML(cur);
@@ -639,13 +647,14 @@ function show(i, revealAll){
   if (il.style.display === "block") il.textContent = SLIDES[cur].notes.join("\n");
   document.querySelectorAll("#grid .thumb").forEach(t => t.classList.toggle("cur", Number(t.dataset.i) === cur));
   updatePresenter();
+  if (!quiet) bcast();
 }
 function advance(){
-  if (build && rev < maxStep){ rev++; paintSteps(); updatePresenter(); return; }
+  if (build && rev < maxStep){ rev++; paintSteps(); updatePresenter(); bcast(); return; }
   if (cur < N - 1) show(cur + 1);
 }
 function back(){
-  if (build && rev > 0){ rev--; paintSteps(); updatePresenter(); return; }
+  if (build && rev > 0){ rev--; paintSteps(); updatePresenter(); bcast(); return; }
   if (cur > 0) show(cur - 1, true);
 }
 let toastT = null;
@@ -712,6 +721,12 @@ function openPresenter(){
   st.textContent = document.getElementById("css").textContent + PCSS;
   d.head.appendChild(st);
   d.body.innerHTML = PSHELL;
+  wirePresenter(d);
+  pwin.addEventListener("beforeunload", () => { pwin = null; });
+  updatePresenter(); pwin.focus();
+}
+
+function wirePresenter(d){
   const q = id => d.getElementById(id);
   q("pprev").onclick = back;
   q("pnext").onclick = advance;
@@ -726,14 +741,19 @@ function openPresenter(){
   };
   q("preset").onclick = () => { clearInterval(tTick); tTick = null; tAcc = 0; tStart = null;
     q("ptime").textContent = "00:00"; q("pstart").textContent = "시작"; };
-  d.addEventListener("keydown", keyHandler);
-  pwin.addEventListener("beforeunload", () => { pwin = null; });
-  applySz(); updatePresenter(); pwin.focus();
+  if (d !== document) d.addEventListener("keydown", keyHandler);
+  applySz();
 }
 
+function presenterDoc(){
+  if (PMODE) return document;
+  if (pwin && !pwin.closed) return pwin.document;
+  return null;
+}
 function updatePresenter(){
-  if (!pwin || pwin.closed) return;
-  const d = pwin.document, q = id => d.getElementById(id);
+  const d = presenterDoc();
+  if (!d) return;
+  const q = id => d.getElementById(id);
   if (!q("pno")) return;
   q("pno").textContent = (cur + 1) + " / " + N;
   q("pstp").textContent = (build && maxStep) ? `단계 ${rev + 1} / ${maxStep + 1}` : "";
@@ -790,7 +810,7 @@ function keyHandler(e){
   }
   else if (k === "b" || k === "B"){
     build = !build; localStorage.setItem("obc_build", build ? "1" : "0");
-    rev = build ? 0 : maxStep; paintSteps(); updatePresenter();
+    rev = build ? 0 : maxStep; paintSteps(); updatePresenter(); bcast();
     toast(build ? "단계별 등장 켬" : "단계별 등장 끔 — 한 번에 다 보입니다");
   }
   else if (k === "p" || k === "P") openPresenter();
@@ -806,6 +826,7 @@ function keyHandler(e){
 }
 addEventListener("keydown", keyHandler);
 addEventListener("click", e => {
+  if (PMODE) return;
   if (e.target.closest(".thumb")) return;
   if (document.getElementById("grid").classList.contains("on")) return;
   if (document.getElementById("help").classList.contains("on")) return;
@@ -813,6 +834,32 @@ addEventListener("click", e => {
 });
 addEventListener("contextmenu", e => { e.preventDefault(); back(); });
 addEventListener("beforeunload", () => { if (pwin && !pwin.closed) pwin.close(); });
+
+/* 같은 브라우저의 다른 탭·창과 자리를 맞춘다 */
+const CH = ("BroadcastChannel" in window) ? new BroadcastChannel("obc-deck-__CHID__") : null;
+function bcast(){ if (CH && !muted) CH.postMessage({ cur, rev, build }); }
+if (CH) CH.onmessage = e => {
+  const m = e.data || {};
+  muted = true;
+  if (typeof m.build === "boolean") build = m.build;
+  if (m.cur !== cur) show(m.cur, false, true);
+  rev = Math.min(m.rev ?? 0, maxStep);
+  paintSteps(); updatePresenter();
+  muted = false;
+};
+
+if (PMODE){
+  document.body.classList.add("pmode");
+  const st = document.createElement("style");
+  st.textContent = PCSS;
+  document.head.appendChild(st);
+  const box = document.createElement("div");
+  box.id = "pbox";
+  box.innerHTML = PSHELL;
+  document.body.appendChild(box);
+  wirePresenter(document);
+  document.title = "발표자 보기 · __TITLE__";
+}
 
 resize();
 show(0);
