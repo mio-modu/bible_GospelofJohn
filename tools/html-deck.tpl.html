@@ -286,12 +286,13 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 <body>
 <div id="wrap"><div id="stage"></div></div>
 <div id="bar"></div>
-<div id="hint">→ 한 단계씩 · F 전체화면 · P 발표자 보기 · O 한눈에 · B 단계 끄기 · H 도움말</div>
+<div id="hint">→ 한 단계씩 · ↓ 다음 장으로 바로 · F 전체화면 · P 발표자 보기 · O 한눈에 · H 도움말</div>
 <div id="toast"></div>
 <div id="help"><div><h2>단축키</h2><table>
 <tr><td>→ · Space · 클릭</td><td>다음 단계, 끝나면 다음 슬라이드</td></tr>
 <tr><td>← · 오른쪽 클릭</td><td>이전 단계 / 이전 슬라이드</td></tr>
-<tr><td>Shift + →</td><td>단계 건너뛰고 다음 슬라이드</td></tr>
+<tr><td>↓ · Shift + →</td><td>단계 건너뛰고 다음 슬라이드</td></tr>
+<tr><td>↑ · Shift + ←</td><td>이전 슬라이드 (다 펼친 채로)</td></tr>
 <tr><td>B</td><td>단계별 등장 켜기 / 끄기</td></tr>
 <tr><td>숫자 + Enter</td><td>그 번호로 이동</td></tr>
 <tr><td>Home · End</td><td>처음 · 마지막</td></tr>
@@ -677,6 +678,8 @@ function keyHandler(e){
     e.preventDefault(); e.shiftKey ? show(cur + 1) : advance();
   }
   else if (k === "ArrowLeft" || k === "PageUp"){ e.preventDefault(); e.shiftKey ? show(cur - 1, true) : back(); }
+  else if (k === "ArrowDown"){ e.preventDefault(); show(cur + 1); }
+  else if (k === "ArrowUp"){ e.preventDefault(); show(cur - 1, true); }
   else if (k === "Home") show(0);
   else if (k === "End") show(N - 1, true);
   else if (k === "f" || k === "F"){
