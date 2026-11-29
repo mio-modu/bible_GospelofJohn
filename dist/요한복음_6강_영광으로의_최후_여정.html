@@ -281,6 +281,102 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 #inlinenotes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;
              background:#0C0E10;color:var(--cream);padding:20px 30px;font-size:21px;
              line-height:1.6;white-space:pre-wrap;z-index:35;border-top:2px solid var(--gold)}
+
+/* ══════════ 색과 질감 ══════════════════════════════════
+   구역마다 강조색이 달라진다. 변수를 슬라이드 안에서 덮어쓰면
+   위에서 var(--gold) 로 쓴 자리들이 모두 그 색을 따라간다.
+     여는 장 · 마무리   금      13장 이야기의 등불빛 금
+     다락방 13장        구리    대야와 수건, 그 밤의 색
+     떠나심 14장        쪽빛    새벽과 평안의 색                       */
+.slide{--gold:#A8853F;--gold2:#C9AC6E}
+.slide.sec-b{--gold:#A8673C;--gold2:#D09463}
+.slide.sec-c{--gold:#4E7290;--gold2:#8FB2CB}
+
+/* 바탕에 옅은 빛을 깐다 */
+.slide{background:radial-gradient(1150px 620px at 88% -12%,rgba(168,133,63,.08),transparent 62%),#FAFAF9}
+.slide.sec-b{background:radial-gradient(1150px 620px at 88% -12%,rgba(168,103,60,.08),transparent 62%),#FAFAF9}
+.slide.sec-c{background:radial-gradient(1150px 620px at 88% -12%,rgba(78,114,144,.08),transparent 62%),#FAFAF9}
+.slide.dark{background:radial-gradient(940px 540px at 80% -14%,rgba(201,172,110,.16),transparent 64%),#1A1F23}
+.slide.dark.sec-b{background:radial-gradient(940px 540px at 80% -14%,rgba(208,148,99,.16),transparent 64%),#1A1F23}
+.slide.dark.sec-c{background:radial-gradient(940px 540px at 80% -14%,rgba(143,178,203,.16),transparent 64%),#1A1F23}
+.slide.cover{background:radial-gradient(1020px 700px at 76% 20%,rgba(201,172,110,.18),transparent 58%),
+             linear-gradient(158deg,#161B1F,#222930)}
+.slide.divider{background:radial-gradient(920px 600px at 84% 12%,rgba(201,172,110,.16),transparent 58%),
+               linear-gradient(140deg,#161B1F,#232B31)}
+.slide.divider.sec-b{background:radial-gradient(920px 600px at 84% 12%,rgba(208,148,99,.16),transparent 58%),
+               linear-gradient(140deg,#161B1F,#232B31)}
+.slide.divider.sec-c{background:radial-gradient(920px 600px at 84% 12%,rgba(143,178,203,.16),transparent 58%),
+               linear-gradient(140deg,#161B1F,#232B31)}
+.slide.share{background:radial-gradient(900px 560px at 86% -8%,rgba(208,148,99,.17),transparent 60%),
+             linear-gradient(150deg,#243039,#2C3842)}
+
+/* 표지 머리선 */
+.slide.cover::before{content:"";position:absolute;left:110px;right:110px;top:56px;height:1px;
+  background:linear-gradient(90deg,var(--gold2),rgba(201,172,110,.06))}
+
+/* 구분 장 — 제목 옆 세로 막대와 더 또렷한 번호 */
+.divider h1{position:relative;padding-left:28px}
+.divider h1::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;
+  background:var(--gold2);border-radius:3px}
+.divider .hrule{display:none}
+.divider .sub{margin-top:26px;padding-left:28px}
+.divider .wm{color:var(--gold2);opacity:.15}
+
+/* 발 — 구역 색 점 */
+.foot span:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--gold2);margin-right:10px;vertical-align:middle}
+
+/* 말씀 — 큰 따옴표를 바탕에 */
+.verse{position:relative}
+.verse::after{content:"\201D";position:absolute;right:10px;top:-78px;font-size:290px;line-height:1;
+  font-family:Georgia,"Times New Roman",serif;color:var(--gold);opacity:.09;pointer-events:none;z-index:0}
+.verse>*{position:relative;z-index:1}
+
+/* 면에 깊이를 준다 */
+.cmp .side.a,.card,.flow .step,.ltile,.jcol.a{
+  background:linear-gradient(180deg,#FFFFFF,#EFF1F0);
+  border:1px solid rgba(22,25,28,.05);
+  box-shadow:0 1px 2px rgba(20,24,28,.05),0 10px 26px rgba(20,24,28,.055)}
+.cmp .side.b,.jcol.b{background:linear-gradient(158deg,#1F262C,#161B1F);
+  box-shadow:0 10px 30px rgba(20,24,28,.16)}
+.slide.dark .cmp .side.a,.slide.dark .card,.slide.dark .flow .step,.slide.dark .ltile,.slide.dark .jcol.a{
+  background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.07);box-shadow:none}
+.slide.dark .cmp .side.b,.slide.dark .jcol.b{background:rgba(0,0,0,.32);box-shadow:none}
+
+/* 카드 번호를 동그라미로 */
+.card .num{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;
+  border:1.6px solid var(--gold);color:var(--gold);font-size:16px;letter-spacing:0}
+
+/* 핵심 띠 — 기울기와 강조색 막대 */
+.keyline{background:linear-gradient(104deg,#181D21,#272F36);
+  border-left:4px solid var(--gold2);border-radius:0 15px 15px 0;
+  box-shadow:0 12px 32px rgba(20,24,28,.14)}
+.slide.dark .keyline{background:rgba(255,255,255,.08);box-shadow:none;border-left-width:4px}
+
+/* 계단에도 구역 색을 */
+.esc .estep.s0{background:linear-gradient(180deg,#FFFFFF,#EFF1F0);
+  border:1px solid rgba(22,25,28,.05);box-shadow:0 8px 22px rgba(20,24,28,.05)}
+.esc .estep.s1{background:linear-gradient(180deg,#DADEDF,#C8CDCF);
+  box-shadow:0 10px 26px rgba(20,24,28,.09)}
+.esc .estep.s2{background:linear-gradient(158deg,#1F262C,#161B1F);
+  box-shadow:0 14px 34px rgba(20,24,28,.2)}
+
+/* 길 위의 점에 번지는 빛 */
+.jdot{box-shadow:0 0 0 6px rgba(201,172,110,.16)}
+.sec-b .jdot{box-shadow:0 0 0 6px rgba(208,148,99,.16)}
+.sec-c .jdot{box-shadow:0 0 0 6px rgba(143,178,203,.16)}
+.jline{background:linear-gradient(90deg,var(--gold2),rgba(150,124,66,.25))}
+.jline:last-of-type{background:linear-gradient(90deg,rgba(150,124,66,.25),var(--gold2))}
+
+/* 인용 블록과 남기신 것 타일 */
+.scripture{background:linear-gradient(90deg,rgba(168,133,63,.055),transparent 55%);
+  padding:18px 24px 18px 30px;border-radius:0 12px 12px 0}
+.ltile{border-left-width:4px}
+.card .chead{display:flex;align-items:center;gap:15px}
+.card .chead .ico{display:block;line-height:0}
+.divider .wm{opacity:.18}
+.divider.sec-c .wm{opacity:.2}
+
 </style>
 </head>
 <body>
@@ -312,6 +408,9 @@ const N = SLIDES.length;
 let cur = 0, rev = 0, maxStep = 0, pwin = null, jump = "";
 let build = localStorage.getItem("obc_build") !== "0";
 
+const SEC = s => /13장/.test(s.section || "") ? "sec-b"
+               : /14장/.test(s.section || "") ? "sec-c" : "sec-a";
+const SECHUE = { "sec-a": "#C9AC6E", "sec-b": "#D09463", "sec-c": "#8FB2CB" };
 const pt = v => v * 4 / 3;
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const br = a => a.map(esc).join("<br>");
@@ -361,8 +460,9 @@ function blockHTML(b, push){
     case "cards":
       return `<div class="cards${k}" style="grid-template-columns:repeat(${b.items.length},1fr)">` +
         b.items.map((c, i) => `<div class="card st">
-          ${b.icons ? `<div class="ico">${b.icons[i] || ""}</div>` : ""}
-          ${c.tag ? `<div class="num">${esc(c.tag)}</div>` : ""}
+          ${b.icons
+            ? `<div class="chead"><span class="ico">${b.icons[i] || ""}</span>${c.tag ? `<span class="num">${esc(c.tag)}</span>` : ""}</div>`
+            : (c.tag ? `<div class="num">${esc(c.tag)}</div>` : "")}
           <h3 style="font-size:${pt(b.headSize)}px">${esc(c.head)}</h3>
           <div class="c-body" style="font-size:${pt(b.bodySize)}px">${br(c.body)}</div>
           ${c.foot ? `<div class="c-foot">${esc(c.foot)}</div>` : ""}
@@ -392,9 +492,9 @@ const ICONS = [
 ];
 const CYCSVG = `<svg viewBox="0 0 230 230" aria-hidden="true">
   <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto">
-    <path d="M0 0 L9 4.5 L0 9 Z" fill="#C3A765"/></marker></defs>
-  <path d="M115 44 A71 71 0 0 1 115 186" fill="none" stroke="#C3A765" stroke-width="2.6" marker-end="url(#ah)"/>
-  <path d="M115 186 A71 71 0 0 1 115 44" fill="none" stroke="#C3A765" stroke-width="2.6" marker-end="url(#ah)"/>
+    <path d="M0 0 L9 4.5 L0 9 Z" fill="var(--gold2)"/></marker></defs>
+  <path d="M115 44 A71 71 0 0 1 115 186" fill="none" stroke="var(--gold2)" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M115 186 A71 71 0 0 1 115 44" fill="none" stroke="var(--gold2)" stroke-width="2.6" marker-end="url(#ah)"/>
   <text x="115" y="30" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor"
         font-family="Malgun Gothic, sans-serif">사랑</text>
   <text x="115" y="215" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor"
@@ -470,13 +570,13 @@ function slideHTML(i){
                 <span class="pg">${i + 1} / ${N}</span></div>`;
 
   if (L === "COVER")
-    return `<div class="slide cover">
+    return `<div class="slide cover ${SEC(s)}">
       <div class="eyebrow">${esc(s.kicker)}</div>
       <h1>${esc(s.title)}</h1><div class="hrule"></div>
       <div class="sub">${s.sub.map(x => `<div>${esc(x)}</div>`).join("")}</div></div>`;
 
   if (L === "DIVIDER")
-    return `<div class="slide divider">
+    return `<div class="slide divider ${SEC(s)}">
       <div class="wm">${esc(s.kicker)}</div>
       <h1>${esc(s.title)}</h1><div class="hrule"></div>
       <div class="sub">${br(s.sub)}</div></div>`;
@@ -489,7 +589,7 @@ function slideHTML(i){
     ? ENHANCE[s.title](s)
     : s.blocks.map((b, n) => blockHTML(b, !mid && kIdx > 0 && n === kIdx)).join("");
 
-  return `<div class="slide ${cls}">
+  return `<div class="slide ${cls} ${SEC(s)}">
     <div class="head">
       ${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ""}
       <h1>${esc(s.title)}</h1>
@@ -532,7 +632,9 @@ function show(i, revealAll){
   rev = revealAll ? maxStep : 0;
   paintSteps();
   fit(st);
-  document.getElementById("bar").style.width = ((cur + 1) / N * 100) + "%";
+  const bar = document.getElementById("bar");
+  bar.style.width = ((cur + 1) / N * 100) + "%";
+  bar.style.background = SECHUE[SEC(SLIDES[cur])];
   const il = document.getElementById("inlinenotes");
   if (il.style.display === "block") il.textContent = SLIDES[cur].notes.join("\n");
   document.querySelectorAll("#grid .thumb").forEach(t => t.classList.toggle("cur", Number(t.dataset.i) === cur));
@@ -653,7 +755,7 @@ function buildGrid(){
   SLIDES.forEach((s, i) => {
     if (s.section !== last){
       if (open) html += "</div>";
-      html += `<h3>${esc(s.section || "슬라이드")}</h3><div class="gwrap">`;
+      html += `<h3 style="color:${SECHUE[SEC(s)]};border-bottom-color:${SECHUE[SEC(s)]}33">${esc(s.section || "슬라이드")}</h3><div class="gwrap">`;
       last = s.section; open = true;
     }
     html += `<div class="thumb" data-i="${i}"><div class="mini">${slideHTML(i)}</div><div class="no">${i + 1}</div></div>`;
