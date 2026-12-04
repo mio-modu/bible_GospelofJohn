@@ -170,6 +170,14 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .slide.dark .keyline{background:rgba(255,255,255,.07);color:#fff;
                      border-left:3px solid var(--gold2);border-radius:0 14px 14px 0}
 
+/* ── 작은 소제목 (금색 배지 + 굵은 한 줄) ───────────── */
+.subhead{display:flex;align-items:baseline;gap:14px;font-weight:700;letter-spacing:-.012em;
+         line-height:1.4}
+.subhead .sh-tag{flex:0 0 auto;align-self:center;background:var(--gold);color:#fff;
+         border-radius:999px;padding:5px 16px;font-size:.76em;font-weight:800}
+.slide.dark .subhead{color:#fff}
+.slide.dark .subhead .sh-tag{background:var(--gold2);color:#1A1F23}
+
 /* ── 인용 블록 ─────────────────────────────────────── */
 .scripture{border-left:3px solid var(--gold);padding-left:30px}
 .scripture p{font-size:25px;line-height:1.56;color:#333A3F}
@@ -417,8 +425,21 @@ const PMODE = location.hash === "#presenter";   // 목회자 화면 전용 주�
 let muted = false;
 let build = localStorage.getItem("obc_build") !== "0";
 
-const SEC = s => /13장/.test(s.section || "") ? "sec-b"
-               : /14장/.test(s.section || "") ? "sec-c" : "sec-a";
+// 구역 강조색. 강마다 구역 이름이 다르므로 이름을 박아 두지 않고
+// 나오는 차례대로 색을 돌린다. 여는 장과 마무리는 기본색으로 둔다.
+// 본문 구역이 b, c, a 순으로 받는다 — 6강(13장 b · 14장 c)과 같게 하려는 것이다.
+const SECMAP = (() => {
+  const seen = [], map = {};
+  for (const s of SLIDES) {
+    const n = s.section || "";
+    if (!seen.includes(n)) seen.push(n);
+  }
+  seen.forEach(n => { map[n] = "sec-a"; });
+  seen.filter(n => !/여는|마무리/.test(n))
+      .forEach((n, i) => { map[n] = ["sec-b", "sec-c", "sec-a"][i % 3]; });
+  return map;
+})();
+const SEC = s => SECMAP[s.section || ""] || "sec-a";
 const SECHUE = { "sec-a": "#C9AC6E", "sec-b": "#D09463", "sec-c": "#8FB2CB" };
 const pt = v => v * 4 / 3;
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -484,6 +505,11 @@ function blockHTML(b, push){
     case "scripture":
       return `<div class="scripture${k} st"><p>${esc(b.text)}</p>
         <div class="sc-ref">${esc(b.ref)}</div></div>`;
+    case "subhead":
+      return `<div class="subhead st${k}" style="font-size:${pt(b.size)}px">
+        ${b.tag ? `<span class="sh-tag">${esc(b.tag)}</span>` : ""}
+        <span>${esc(b.text)}</span>
+      </div>`;
     case "keyline":
       return `<div class="keyline st${k}" style="font-size:${pt(b.size)}px">${hlbr(b.lines)}</div>`;
     case "free":

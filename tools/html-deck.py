@@ -135,6 +135,7 @@ def parse_slide(z, slide_part):
              "notes": [named[n]["lines"][0] for n in sorted(
                  [x for x in named if re.fullmatch(r"verse-note-\d+", x)],
                  key=lambda s: int(s.rsplit("-", 1)[1]))]}
+        v["_y"] = ypos.get("verse-ref", ypos.get("verse-text", 0))
         out["blocks"].append(v)
         take(r"verse-(ref|lead|text)")
         take(r"verse-note-\d+")
@@ -143,6 +144,7 @@ def parse_slide(z, slide_part):
     if "stmt-text" in named:
         out["blocks"].append({
             "type": "stmt",
+            "_y": ypos.get("stmt-text", 0),
             "text": named["stmt-text"]["lines"],
             "size": named["stmt-text"]["sz"] or 36,
             "sub": named.get("stmt-sub", {}).get("lines", []),
@@ -151,6 +153,17 @@ def parse_slide(z, slide_part):
         take(r"stmt-(text|sub|ref)")
 
     # 가로줄 목록
+    # 작은 소제목 — 금색 배지 + 굵은 한 줄
+    if "subhead-text" in named:
+        out["blocks"].append({
+            "type": "subhead",
+            "tag": named.get("subhead-badge-text", {}).get("lines", [""])[0] if "subhead-badge-text" in named else "",
+            "text": named["subhead-text"]["lines"][0],
+            "size": named["subhead-text"]["sz"] or 21.5,
+            "_y": ypos.get("subhead-text", 0),
+        })
+        take(r"subhead-(text|badge-text)")
+
     idxs = sorted({int(m.group(1)) for n in named if (m := re.fullmatch(r"rows-(\d+)-\w+", n))})
     if idxs:
         items = []
@@ -162,7 +175,8 @@ def parse_slide(z, slide_part):
             })
         hs = named.get(f"rows-{idxs[0]}-head", {}).get("sz") or 21
         bs = named.get(f"rows-{idxs[0]}-body", {}).get("sz") or 17
-        out["blocks"].append({"type": "rows", "items": items, "headSize": hs, "bodySize": bs})
+        out["blocks"].append({"type": "rows", "items": items, "headSize": hs, "bodySize": bs,
+                              "_y": ypos.get(f"rows-{idxs[0]}-head", 0)})
         take(r"rows-\d+-\w+")
 
     # 좌우 비교
@@ -175,7 +189,8 @@ def parse_slide(z, slide_part):
                 "items": named.get(f"cmp-{i}-items", {}).get("lines", []),
                 "size": named.get(f"cmp-{i}-items", {}).get("sz") or 17,
             })
-        out["blocks"].append({"type": "cmp", "sides": sides})
+        out["blocks"].append({"type": "cmp", "sides": sides,
+                              "_y": ypos.get(f"cmp-{idxs[0]}-head", 0)})
         take(r"cmp-\d+-\w+")
 
     # 카드
@@ -194,7 +209,8 @@ def parse_slide(z, slide_part):
         rows_y = sorted({ypos.get(f"card-{i}-head", i) for i in idxs})
         nrows = max(1, len(rows_y))
         out["blocks"].append({"type": "cards", "items": cards, "headSize": hs, "bodySize": bs,
-                              "cols": -(-len(cards) // nrows)})
+                              "cols": -(-len(cards) // nrows),
+                              "_y": ypos.get(f"card-{idxs[0]}-head", 0)})
         take(r"card-\d+-[\w-]+")
 
     # 가로 흐름도
@@ -206,13 +222,15 @@ def parse_slide(z, slide_part):
                 "head": named.get(f"flow-{i}-head", {}).get("lines", [""])[0] if f"flow-{i}-head" in named else "",
                 "body": named.get(f"flow-{i}-body", {}).get("lines", []),
             })
-        out["blocks"].append({"type": "flow", "items": steps})
+        out["blocks"].append({"type": "flow", "items": steps,
+                              "_y": ypos.get(f"flow-{idxs[0]}-head", 0)})
         take(r"flow-\d+-\w+")
 
     # 성경 인용 블록
     if "scripture-text" in named:
         out["blocks"].append({
             "type": "scripture",
+            "_y": ypos.get("scripture-text", 0),
             "text": " ".join(named["scripture-text"]["lines"]),
             "ref": named.get("scripture-ref", {}).get("lines", [""])[0] if "scripture-ref" in named else "",
         })
@@ -221,13 +239,21 @@ def parse_slide(z, slide_part):
     # 먹색 띠
     if "keyline-text" in named:
         out["blocks"].append({"type": "keyline", "lines": named["keyline-text"]["lines"],
-                              "size": named["keyline-text"]["sz"] or 25})
+                              "size": named["keyline-text"]["sz"] or 25,
+                              "_y": ypos.get("keyline-text", 0)})
         take(r"keyline-text")
 
     # 남은 자유 글줄 (q1, q2, ref, guide, rom8, note, legacy …)
     for n in order:
         out["blocks"].append({"type": "free", "name": n,
-                              "lines": named[n]["lines"], "size": named[n]["sz"] or 20})
+                              "lines": named[n]["lines"], "size": named[n]["sz"] or 20,
+                              "_y": ypos.get(n, 0)})
+
+    # pptx 에서 보이는 차례대로 세운다. 블록 종류별로 모아 담았기 때문에
+    # 정렬하지 않으면 소제목이 띠 뒤로 가는 식으로 자리가 뒤바뀐다.
+    out["blocks"].sort(key=lambda b: b.get("_y", 0))
+    for b in out["blocks"]:
+        b.pop("_y", None)
 
     out["notes"] = notes_of(z, slide_part)
     return out
