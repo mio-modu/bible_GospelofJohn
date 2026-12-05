@@ -240,7 +240,7 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 
 /* 남기신 것 — 타일 */
 .leg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:0}
-.bodyinner>.leg{flex:1 1 auto}
+.bodyinner>.leg{flex:1 1 auto;min-height:min-content}
 .ltile{background:var(--panel);border-radius:14px;padding:17px 20px;
        display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--gold)}
 .slide.dark .ltile{background:rgba(255,255,255,.07);border-left-color:var(--gold2)}
@@ -255,6 +255,47 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .bd.big{width:19px;height:19px;background:var(--gold)}
 .cmp .side.b .bd{background:rgba(195,167,101,.55)}
 .cmp .side.b .bd.big{background:var(--gold2)}
+
+/* ── 그림 곁들인 장 (7강) ──────────────────────────── */
+/* 왼쪽에 그림, 오른쪽에 본문. 그림은 칸 너비에 맞춰 늘어난다. */
+.artrow{display:grid;gap:32px;align-items:center;min-height:0}
+.artrow>.art{display:grid;place-items:center}
+.artrow>.art svg{display:block;width:100%;height:var(--ah,280px)}
+.vinewrap{grid-template-columns:252px 1fr}
+.prunewrap{grid-template-columns:208px 1fr}
+.trinwrap{grid-template-columns:262px 1fr}
+.elenwrap{grid-template-columns:208px 1fr}
+.ringwrap{grid-template-columns:246px 1fr}
+/* 곁들인 칸 안에서는 카드를 한 줄로 세운다 */
+.artrow .cards{grid-template-columns:1fr !important;gap:13px}
+.artrow .card{padding:15px 20px 14px;gap:6px}
+.artrow .c-foot{padding-top:8px;font-size:15px}
+
+/* 폭을 다 쓰는 그림 — 본문 위에 얹는다 */
+.wide{width:100%}
+.wide svg{display:block;width:100%;height:var(--ah,140px)}
+
+/* 가지와 열매 */
+.vn{fill:none;stroke:var(--gold2);stroke-width:3.4;stroke-linecap:round}
+.vn.thick{stroke-width:7}
+.vn.off{stroke:#AEB5BA}
+.vn.dash{stroke-dasharray:5 5}
+.fr{fill:var(--gold)}
+.slide.dark .fr{fill:var(--gold2)}
+.ln{fill:none;stroke:var(--gold2);stroke-width:2.4}
+.ln.hair{stroke:var(--hair);stroke-width:1.6}
+.slide.dark .ln.hair{stroke:rgba(255,255,255,.14)}
+.ln.cut{stroke:#AEB5BA;stroke-width:2.6;stroke-linecap:round}
+.svgtx{font-family:var(--kr);font-weight:800;fill:currentColor}
+.svgtx.dim{fill:var(--faint);font-weight:700}
+.svgtx.gold{fill:var(--gold)}
+.slide.dark .svgtx.gold{fill:var(--gold2)}
+
+/* 칸머리에 붙는 작은 그림 */
+.brn{display:flex;align-items:center;height:26px;margin-bottom:5px}
+.brn svg{height:26px;width:98px}
+.duo{display:flex;align-items:center;height:30px;margin-bottom:5px}
+.duo svg{height:30px;width:66px}
 
 /* ── 둘레 장치 ─────────────────────────────────────── */
 #bar{position:fixed;left:0;top:0;height:2px;background:var(--gold2);width:0;
@@ -353,7 +394,7 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 
 /* 카드 번호를 동그라미로 */
 .card .num{min-width:33px;height:33px;padding:0 12px;border-radius:17px;display:inline-grid;
-  place-items:center;justify-self:start;border:1.6px solid var(--gold);color:var(--gold);
+  place-items:center;justify-self:start;align-self:start;border:1.6px solid var(--gold);color:var(--gold);
   font-size:16px;letter-spacing:0;white-space:nowrap}
 
 /* 핵심 띠 — 기울기와 강조색 막대 */
@@ -535,8 +576,149 @@ const CYCSVG = `<svg viewBox="0 0 230 230" aria-hidden="true">
   <text x="115" y="215" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor"
         font-family="Malgun Gothic, sans-serif">순종</text></svg>`;
 
+const cardRows = c => rowsHTML({
+  items: c.items.map(i => ({ tag: i.tag, head: i.head,
+                             body: [i.body, i.foot].filter(Boolean).join("   ·   ") })),
+  headSize: c.headSize, bodySize: c.bodySize,
+});
 const pick = (s, t) => s.blocks.find(b => b.type === t);
 const rest = (s, b, p) => s.blocks.filter(x => x !== b).map(x => blockHTML(x, p || x.type === "keyline")).join("");
+
+/* ── 7강 그림 부품 ─────────────────────────────────── */
+const AH7 = `<defs><marker id="a7" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0 L9 4.5 L0 9 Z" fill="var(--gold2)"/></marker></defs>`;
+
+/* rows 를 그림 옆에 다시 세울 때 쓴다 (blockHTML 의 rows 와 같은 모양) */
+const rowsHTML = (r, cls) => `<div class="rows ${cls || ""}" style="--tagw:${tagW(r)}px">` +
+  r.items.map(i => `<div class="row st">
+    <div class="r-tag" style="font-size:${(pt(r.headSize) * 0.84).toFixed(1)}px">${esc(i.tag)}</div>
+    <div><div class="r-head" style="font-size:${pt(r.headSize)}px">${esc(i.head)}</div>
+    ${i.body ? `<div class="r-body" style="font-size:${pt(r.bodySize)}px">${esc(i.body)}</div>` : ""}</div>
+  </div>`).join("") + `</div>`;
+
+/* 포도나무 — 농부 · 나무 · 가지 */
+const VINE = `<svg viewBox="0 0 230 276" aria-hidden="true">
+  <circle cx="115" cy="44" r="17" class="fr"/>
+  <text x="115" y="20" text-anchor="middle" font-size="19" class="svgtx gold">농부</text>
+  <path d="M115 62 L115 236" class="vn thick"/>
+  <text x="101" y="104" text-anchor="end" font-size="19" class="svgtx">포도나무</text>
+  <path d="M115 126 C 88 124 70 134 54 152" class="vn"/>
+  <path d="M115 168 C 142 166 162 176 178 194" class="vn"/>
+  <path d="M115 204 C 92 202 76 212 62 230" class="vn"/>
+  <circle cx="54" cy="152" r="8" class="fr"/>
+  <circle cx="178" cy="194" r="8" class="fr"/>
+  <circle cx="62" cy="230" r="8" class="fr"/>
+  <text x="208" y="146" text-anchor="end" font-size="19" class="svgtx">가지</text>
+</svg>`;
+
+/* 같은 가위 — 왼쪽은 제거, 오른쪽은 손질 */
+const PRUNE = `<svg viewBox="0 0 230 250" aria-hidden="true">
+  <path d="M60 208 C 58 168 50 138 48 108" class="vn off" stroke-width="5"/>
+  <path d="M46 92 C 44 74 40 60 36 46" class="vn off dash" stroke-width="5"/>
+  <path d="M34 92 L62 116 M62 92 L34 116" class="ln cut" stroke-width="3.4"/>
+  <text x="54" y="238" text-anchor="middle" font-size="20" class="svgtx dim">제거</text>
+  <path d="M170 208 C 168 168 160 138 158 106" class="vn" stroke-width="5"/>
+  <path d="M160 142 C 174 134 184 126 194 114" class="vn"/>
+  <path d="M164 172 C 150 164 142 156 134 144" class="vn"/>
+  <circle cx="197" cy="110" r="10" class="fr"/>
+  <circle cx="130" cy="140" r="10" class="fr"/>
+  <circle cx="157" cy="96" r="11" class="fr"/>
+  <text x="168" y="238" text-anchor="middle" font-size="20" class="svgtx gold">손질</text>
+</svg>`;
+
+/* 삼위 — 한 분을 보내시는 일에 함께 계신다 */
+const TRIN = `<svg viewBox="0 0 260 236" aria-hidden="true">${AH7}
+  <path d="M126 56 L58 158" class="ln" marker-end="url(#a7)"/>
+  <path d="M136 54 L196 152" class="ln" marker-end="url(#a7)"/>
+  <path d="M74 182 L178 182" class="ln" marker-end="url(#a7)"/>
+  <circle cx="130" cy="42" r="7" class="fr"/>
+  <circle cx="52" cy="172" r="7" class="fr"/>
+  <circle cx="200" cy="172" r="7" class="fr"/>
+  <text x="130" y="26" text-anchor="middle" font-size="19" class="svgtx">아버지</text>
+  <text x="46" y="206" text-anchor="middle" font-size="19" class="svgtx">아들</text>
+  <text x="206" y="206" text-anchor="middle" font-size="19" class="svgtx gold">성령</text>
+</svg>`;
+
+/* 엘렝코 — 빛이 세 곳을 비추어 드러낸다 */
+const ELEN = `<svg viewBox="0 0 206 250" aria-hidden="true">${AH7}
+  <defs><radialGradient id="g7"><stop offset="0" stop-color="var(--gold2)" stop-opacity=".40"/>
+    <stop offset="1" stop-color="var(--gold2)" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="40" cy="125" r="50" fill="url(#g7)"/>
+  <circle cx="40" cy="125" r="15" class="fr"/>
+  <path d="M58 116 L168 56" class="ln" marker-end="url(#a7)"/>
+  <path d="M60 125 L168 125" class="ln" marker-end="url(#a7)"/>
+  <path d="M58 134 L168 194" class="ln" marker-end="url(#a7)"/>
+  <text x="40" y="196" text-anchor="middle" font-size="18" class="svgtx gold">성령</text>
+</svg>`;
+
+/* 기도가 세 겹으로 넓어진다 */
+const RINGS = `<svg viewBox="0 0 240 244" aria-hidden="true">
+  <circle cx="120" cy="132" r="104" class="ln" stroke-opacity=".38"/>
+  <circle cx="120" cy="132" r="70" class="ln" stroke-opacity=".62"/>
+  <circle cx="120" cy="132" r="38" fill="var(--gold)" fill-opacity=".18" class="ln"/>
+  <text x="120" y="140" text-anchor="middle" font-size="20" class="svgtx gold">자신</text>
+  <text x="120" y="86" text-anchor="middle" font-size="19" class="svgtx">제자들</text>
+  <text x="120" y="48" text-anchor="middle" font-size="19" class="svgtx">모든 믿는 자</text>
+</svg>`;
+
+/* 저울 — 기쁨과 미움이 같은 길에 달려 있다 */
+const SCALE = `<svg viewBox="0 0 1120 104" aria-hidden="true">
+  <path d="M230 42 L890 42" class="ln"/>
+  <path d="M560 42 L560 72" class="ln"/>
+  <path d="M532 90 L560 72 L588 90 Z" fill="var(--gold)"/>
+  <path d="M290 42 L290 62 M830 42 L830 62" class="ln hair"/>
+  <path d="M256 62 Q290 90 324 62" class="ln"/>
+  <path d="M796 62 Q830 90 864 62" class="ln"/>
+  <text x="290" y="32" text-anchor="middle" font-size="19" class="svgtx gold">기쁨</text>
+  <text x="830" y="32" text-anchor="middle" font-size="19" class="svgtx dim">미움</text>
+</svg>`;
+
+/* 갈림길 — 세상은 두 갈래로 반응한다 */
+const FORK = `<svg viewBox="0 0 1120 100" aria-hidden="true">${AH7}
+  <circle cx="560" cy="32" r="8" class="fr"/>
+  <text x="560" y="17" text-anchor="middle" font-size="18" class="svgtx">거룩하게 구별된 성도</text>
+  <path d="M552 42 C 470 48 380 62 300 84" class="ln" marker-end="url(#a7)"/>
+  <path d="M568 42 C 650 48 740 62 820 84" class="ln" marker-end="url(#a7)"/>
+</svg>`;
+
+/* 아버지에게서 나와 세상에 왔고 아버지께 가노라 */
+const ARC = `<svg viewBox="0 0 1120 186" aria-hidden="true">${AH7}
+  <path d="M150 50 Q 360 136 548 144" class="ln" marker-end="url(#a7)"/>
+  <path d="M592 144 Q 780 136 980 50" class="ln" marker-end="url(#a7)"/>
+  <circle cx="140" cy="44" r="8" class="fr"/>
+  <circle cx="570" cy="144" r="8" class="fr"/>
+  <circle cx="988" cy="44" r="8" class="fr"/>
+  <text x="140" y="28" text-anchor="middle" font-size="19" class="svgtx">아버지</text>
+  <text x="570" y="178" text-anchor="middle" font-size="19" class="svgtx gold">세상</text>
+  <text x="988" y="28" text-anchor="middle" font-size="19" class="svgtx">아버지</text>
+</svg>`;
+
+/* 해산 — 근심이 기쁨으로 바뀐다 */
+const BIRTH = `<svg viewBox="0 0 1120 138" aria-hidden="true">
+  <path d="M90 116 L90 44 C 250 44 400 74 560 114 L560 116 Z" fill="#6E767E" fill-opacity=".16"/>
+  <path d="M560 116 L560 114 C 740 72 880 46 1030 38 L1030 116 Z" fill="var(--gold)" fill-opacity=".26"/>
+  <path d="M90 44 C 250 44 400 74 560 114" class="ln hair"/>
+  <path d="M560 114 C 740 72 880 46 1030 38" class="ln"/>
+  <path d="M90 116 L1030 116" class="ln hair"/>
+  <path d="M560 28 L560 122" class="ln" stroke-dasharray="6 6"/>
+  <text x="300" y="104" text-anchor="middle" font-size="19" class="svgtx dim">근심</text>
+  <text x="850" y="96" text-anchor="middle" font-size="19" class="svgtx gold">기쁨</text>
+  <text x="560" y="18" text-anchor="middle" font-size="17" class="svgtx gold">아기를 낳으면</text>
+</svg>`;
+
+/* 칸머리 작은 그림 */
+const BRN_ON = `<svg viewBox="0 0 98 26" aria-hidden="true">
+  <path d="M4 21 C 26 9 50 6 76 11" class="vn"/>
+  <circle cx="30" cy="11" r="4.6" class="fr"/><circle cx="52" cy="7.5" r="5" class="fr"/>
+  <circle cx="74" cy="11" r="5" class="fr"/></svg>`;
+const BRN_OFF = `<svg viewBox="0 0 98 26" aria-hidden="true">
+  <path d="M4 21 C 18 13 28 10 38 9" class="vn off"/>
+  <path d="M54 11 C 64 14 74 19 90 23" class="vn off dash"/></svg>`;
+const DUO_OUT = `<svg viewBox="0 0 66 34" aria-hidden="true">
+  <circle cx="15" cy="17" r="11" class="ir"/><path d="M31 17h24M49 11l6 6-6 6" class="ia"/></svg>`;
+const DUO_IN = `<svg viewBox="0 0 66 34" aria-hidden="true">
+  <path d="M2 17h24M20 11l6 6-6 6" class="ia"/><circle cx="51" cy="17" r="11" class="ir"/>
+  <circle cx="51" cy="17" r="4.2" class="if"/></svg>`;
 
 const ENHANCE = {
   // 오늘의 지도 — 두 걸음을 길로 그린다
@@ -596,6 +778,128 @@ const ENHANCE = {
     const c = pick(s, "cards");
     return blockHTML({ ...c, icons: ICONS }, false) + rest(s, c);
   },
+
+  /* ── 제7강 ──────────────────────────────────────── */
+
+  // 명령과 기도 — 두 끝을 길로 잇는다
+  "오늘의 지도 — 명령과 기도"(s){
+    const c = pick(s, "cmp");
+    return `<div class="journey">
+      <div class="jtrack st"><span class="jdot"></span><span class="jline"></span>
+        <span class="jmid">거 하 라</span><span class="jline"></span><span class="jdot"></span></div>
+      <div class="jcols">${c.sides.map((sd, i) => `
+        <div class="jcol st ${i ? "b" : "a"}">
+          <div class="jhead">${esc(sd.head)}</div>
+          <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>`).join("")}</div>
+    </div>` + rest(s, c);
+  },
+
+  // 포도나무를 실제로 그린다
+  "비유의 기본틀"(s){
+    const c = pick(s, "cards");
+    return `<div class="artrow vinewrap"><div class="art st" style="--ah:290px">${VINE}</div>
+      ${cardRows(c)}</div>` + rest(s, c);
+  },
+
+  // 붙은 가지와 떨어진 가지
+  "거하면, 거하지 않으면"(s){
+    const c = pick(s, "cmp"), art = [BRN_ON, BRN_OFF];
+    return `<div class="cmp">${c.sides.map((sd, i) => `
+      <div class="side st ${i ? "b" : "a"}">
+        <div class="brn">${art[i]}</div>
+        <h3>${esc(sd.head)}</h3>
+        <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>` + rest(s, c);
+  },
+
+  // 가위 둘 — 하나는 끊고 하나는 다듬는다
+  "같은 가위, 두 가지 손길"(s){
+    const r = pick(s, "rows");
+    return `<div class="artrow prunewrap"><div class="art st" style="--ah:248px">${PRUNE}</div>
+      ${rowsHTML(r)}</div>` + rest(s, r);
+  },
+
+  // 사랑이 흘러온 길
+  "새 계명은 어디서 왔는가"(s){
+    const f = pick(s, "flow");
+    return `<div class="jtrack st"><span class="jdot"></span><span class="jline"></span>
+        <span class="jmid">아버지 → 아들 → 우리</span><span class="jline"></span><span class="jdot"></span></div>`
+      + blockHTML(f, false) + rest(s, f);
+  },
+
+  // 사랑의 세 열매에 그림을 붙인다
+  "사랑할 때 얻는 세 가지"(s){
+    const c = pick(s, "cards");
+    return blockHTML({ ...c, icons: ICONS }, false) + rest(s, c);
+  },
+
+  // 두 대가를 저울에 올린다
+  "영광에는 두 가지 대가가 붙습니다"(s){
+    const c = pick(s, "cmp");
+    return `<div class="wide st" style="--ah:100px">${SCALE}</div>` + blockHTML(c, false) + rest(s, c);
+  },
+
+  // 세상의 두 갈래
+  "세상은 두 가지로 반응합니다"(s){
+    const c = pick(s, "cmp");
+    return `<div class="wide st" style="--ah:96px">${FORK}</div>` + blockHTML(c, false) + rest(s, c);
+  },
+
+  // 삼위가 함께 보내신다
+  "성령님을 보내시는 세 구절"(s){
+    const r = pick(s, "rows");
+    return `<div class="artrow trinwrap"><div class="art st" style="--ah:228px">${TRIN}</div>
+      ${rowsHTML(r)}</div>` + rest(s, r);
+  },
+
+  // 책망 — 빛이 세 곳을 비춘다
+  "성령님이 책망하신다"(s){
+    const r = pick(s, "rows"), sh = pick(s, "subhead");
+    return (sh ? blockHTML(sh, false) : "")
+      + `<div class="artrow elenwrap"><div class="art st" style="--ah:238px">${ELEN}</div>${rowsHTML(r)}</div>`
+      + s.blocks.filter(x => x !== r && x !== sh)
+                .map(x => blockHTML(x, x.type === "keyline")).join("");
+  },
+
+  // 밖으로 한 번, 안으로 한 번
+  "성령님의 두 가지 사역"(s){
+    const c = pick(s, "cmp"), art = [DUO_OUT, DUO_IN];
+    return `<div class="cmp">${c.sides.map((sd, i) => `
+      <div class="side st ${i ? "b" : "a"}">
+        <div class="duo">${art[i]}</div>
+        <h3>${esc(sd.head)}</h3>
+        <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>` + rest(s, c);
+  },
+
+  // 근심이 기쁨으로 — 넓이로 보여 준다
+  "해산하는 여인"(s){
+    const f = pick(s, "flow");
+    return `<div class="wide st" style="--ah:132px">${BIRTH}</div>` + blockHTML(f, false) + rest(s, f);
+  },
+
+  // 내려오셨다가 올라가시는 길
+  "나와서, 왔고, 가노라"(s){
+    const f = pick(s, "flow");
+    return `<div class="wide st" style="--ah:168px">${ARC}</div>` + blockHTML(f, false) + rest(s, f);
+  },
+
+  // 세 겹 원
+  "기도가 세 겹으로 넓어집니다"(s){
+    const c = pick(s, "cards");
+    return `<div class="artrow ringwrap"><div class="art st" style="--ah:238px">${RINGS}</div>
+      ${cardRows(c)}</div>` + rest(s, c);
+  },
+
+  // 거함이 낳은 일곱 가지를 타일로 — 네 칸 두 줄
+  "거함이 낳은 것"(s){
+    const r = pick(s, "rows");
+    return `<div class="leg" style="grid-template-columns:repeat(4,1fr)">${r.items.map(i => `
+      <div class="ltile st"><div class="lkey">${esc(i.tag)}</div>
+      <div class="lq">${esc(i.head)}</div><div class="lref">${esc(i.body)}</div></div>`).join("")}</div>`
+      + rest(s, r, true);
+  },
 };
 
 /* ── 한 장 ────────────────────────────────────────── */
@@ -640,8 +944,13 @@ function fit(root){
   const body = root.querySelector(".body"), inner = root.querySelector(".bodyinner");
   if (!body || !inner) return;
   inner.style.zoom = 1;
-  const h = inner.scrollHeight, avail = body.clientHeight;
-  if (h > avail + 1) inner.style.zoom = Math.max(0.6, avail / h);
+  // 줄였을 때 안쪽 자리가 넓어져 글이 다시 늘어나는 경우가 있어 몇 번 더 본다
+  for (let i = 0; i < 4; i++) {
+    const need = inner.scrollHeight, avail = body.clientHeight;
+    const cur = parseFloat(inner.style.zoom) || 1;
+    if (need * cur <= avail + 1) break;
+    inner.style.zoom = Math.max(0.6, avail / need);
+  }
 }
 
 /* ── 단계 ─────────────────────────────────────────── */
