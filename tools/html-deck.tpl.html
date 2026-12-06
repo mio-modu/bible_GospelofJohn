@@ -125,6 +125,29 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .r-body{color:var(--soft);line-height:1.46;margin-top:7px}
 .slide.dark .r-body{color:#A8B0B6}
 
+/* ── 표 · 격자 ─────────────────────────────────────── */
+/* pptx 의 진짜 표와, 자리만 맞춰 놓은 글상자 묶음을 같은 모양으로 세운다 */
+.gtab{display:flex;flex-direction:column;min-height:0}
+.gtab .gline{display:grid;grid-template-columns:var(--gt,1fr);gap:18px;align-items:baseline;
+       padding:9px 2px;border-top:1px solid var(--hair);
+       border-image:linear-gradient(90deg,var(--gold) 0,var(--gold) 30px,var(--hair) 30px) 1}
+.slide.dark .gtab .gline{
+       border-image:linear-gradient(90deg,var(--gold2) 0,var(--gold2) 30px,rgba(255,255,255,.1) 30px) 1}
+.gtab .gline:first-child{border-top:none}
+.gtab .gcell{line-height:1.42;white-space:pre-line}
+.gtab .gcell.k{font-weight:700;color:var(--gold);letter-spacing:-.01em}
+.slide.dark .gtab .gcell.k{color:var(--gold2)}
+.gtab .gcell.span{grid-column:1 / -1}
+.gtab.dense .gline{padding:6px 2px}
+.gtab.tab.dense .gline{padding:7px 17px}
+.gtab .ghead{display:grid;grid-template-columns:var(--gt,1fr);gap:18px;margin-bottom:5px;
+       background:linear-gradient(102deg,#262D33,#191E22);border-radius:12px;padding:12px 17px;
+       font-weight:800;letter-spacing:-.01em}
+.gtab .ghead .gcell{color:var(--gold2)}
+.gtab.tab .gline{padding:10px 17px;border-radius:9px}
+.gtab.tab .gline:nth-of-type(even){background:rgba(150,124,66,.05)}
+.slide.dark .gtab.tab .gline:nth-of-type(even){background:rgba(255,255,255,.04)}
+
 /* ── 좌우 비교 ─────────────────────────────────────── */
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px;min-height:0}
 .cmp .side{border-radius:14px;padding:22px 29px;display:flex;flex-direction:column;gap:11px;
@@ -609,6 +632,26 @@ function blockHTML(b, push){
         ${b.tag ? `<span class="sh-tag">${esc(b.tag)}</span>` : ""}
         <span>${esc(b.text)}</span>
       </div>`;
+    case "table": {
+      const rows = b.rows, head = b.head && rows.length > 1 ? rows[0] : null;
+      const body = head ? rows.slice(1) : rows;
+      const tot = (b.cols || []).reduce((a, c) => a + c, 0);
+      const tpl = tot ? b.cols.map(c => (c * 100 / tot).toFixed(2) + "%").join(" ")
+                      : `repeat(${rows[0].length},1fr)`;
+      return `<div class="gtab tab${body.length >= 8 ? " dense" : ""}${k}" style="--gt:${tpl};font-size:${pt(b.size)}px">`
+        + (head ? `<div class="ghead st">${head.map(c => `<div class="gcell">${esc(c)}</div>`).join("")}</div>` : "")
+        + body.map(r => `<div class="gline st">${r.map((c, i) =>
+            `<div class="gcell${i ? "" : " k"}">${esc(c)}</div>`).join("")}</div>`).join("")
+        + `</div>`;
+    }
+    case "grid": {
+      const kk = b.keys || [];
+      return `<div class="gtab${b.rows.length >= 7 ? " dense" : ""}${k}" style="--gt:${b.tpl}">`
+        + b.rows.map(r => `<div class="gline st">${r.map((c, i) =>
+            `<div class="gcell${kk[i] && r.length > 1 ? " k" : ""}${r.length === 1 ? " span" : ""}"
+              style="font-size:${pt(c.size)}px">${br(c.lines)}</div>`).join("")}</div>`).join("")
+        + `</div>`;
+    }
     case "keyline":
       return `<div class="keyline st${k}" style="font-size:${pt(b.size)}px">${hlbr(b.lines)}</div>`;
     case "free":
@@ -1011,7 +1054,7 @@ function fit(root){
   kids.forEach(el => { el.style.flexGrow = "0"; el.style.marginTop = "0"; });
   const need = inner.scrollHeight, avail = body.clientHeight;
   kids.forEach((el, i) => { el.style.flexGrow = keep[i][0]; el.style.marginTop = keep[i][1]; });
-  inner.style.zoom = need > avail + 1 ? Math.max(0.6, avail / need) : 1;
+  inner.style.zoom = need > avail + 1 ? Math.max(0.55, avail / need) : 1;
 }
 
 /* ── 단계 ─────────────────────────────────────────── */

@@ -82,10 +82,13 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .share .bodyinner{justify-content:center;gap:26px}
 
 /* ── 말씀 ──────────────────────────────────────────── */
-.verse{border-left:3px solid var(--gold);padding-left:34px}
+.verse{border-left:3px solid var(--gold);padding-left:34px;position:relative}
+.verse::after{content:"\201D";position:absolute;right:6px;top:-38px;font-size:168px;line-height:1;
+      font-weight:800;color:var(--gold);opacity:.07;pointer-events:none}
 .slide.dark .verse{border-left-color:var(--gold2)}
-.v-ref{font-size:19px;font-weight:700;letter-spacing:.14em;color:var(--gold);margin-bottom:13px}
-.slide.dark .v-ref{color:var(--gold2)}
+.v-ref{display:inline-block;font-size:16px;font-weight:800;letter-spacing:.12em;color:#fff;
+       background:var(--gold);border-radius:999px;padding:5px 16px;margin-bottom:14px}
+.slide.dark .v-ref{background:var(--gold2);color:#1A1F23}
 .v-lead{font-size:23px;color:var(--soft);line-height:1.5;margin-bottom:15px}
 .slide.dark .v-lead{color:#A8B0B6}
 .v-text{font-weight:700;line-height:1.52;letter-spacing:-.012em}
@@ -105,8 +108,13 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 
 /* ── 가로줄 목록 ───────────────────────────────────── */
 .rows{display:flex;flex-direction:column}
-.rows .row{display:grid;grid-template-columns:var(--tagw,150px) 1fr;gap:22px;
-           padding:11px 0;border-top:1px solid var(--hair)}
+.rows .row{display:grid;grid-template-columns:var(--tagw,150px) 1fr;gap:22px;position:relative;
+           padding:11px 0;border-top:1px solid var(--hair);
+           border-image:linear-gradient(90deg,var(--gold) 0,var(--gold) 38px,var(--hair) 38px) 1}
+.rows .row::after{content:"";position:absolute;top:14px;bottom:14px;
+           left:calc(var(--tagw,150px) + 11px);width:1px;background:var(--hair)}
+.slide.dark .rows .row::after{background:rgba(255,255,255,.1)}
+.rows .row:first-child::after{top:5px}
 .slide.dark .rows .row{border-top-color:rgba(255,255,255,.09)}
 .rows .row:first-child{border-top:none;padding-top:2px}
 .rows.tight .row{padding:8px 0}
@@ -117,11 +125,41 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .r-body{color:var(--soft);line-height:1.46;margin-top:7px}
 .slide.dark .r-body{color:#A8B0B6}
 
+/* ── 표 · 격자 ─────────────────────────────────────── */
+/* pptx 의 진짜 표와, 자리만 맞춰 놓은 글상자 묶음을 같은 모양으로 세운다 */
+.gtab{display:flex;flex-direction:column;min-height:0}
+.gtab .gline{display:grid;grid-template-columns:var(--gt,1fr);gap:18px;align-items:baseline;
+       padding:9px 2px;border-top:1px solid var(--hair);
+       border-image:linear-gradient(90deg,var(--gold) 0,var(--gold) 30px,var(--hair) 30px) 1}
+.slide.dark .gtab .gline{
+       border-image:linear-gradient(90deg,var(--gold2) 0,var(--gold2) 30px,rgba(255,255,255,.1) 30px) 1}
+.gtab .gline:first-child{border-top:none}
+.gtab .gcell{line-height:1.42;white-space:pre-line}
+.gtab .gcell.k{font-weight:700;color:var(--gold);letter-spacing:-.01em}
+.slide.dark .gtab .gcell.k{color:var(--gold2)}
+.gtab .gcell.span{grid-column:1 / -1}
+.gtab.dense .gline{padding:6px 2px}
+.gtab.tab.dense .gline{padding:7px 17px}
+.gtab .ghead{display:grid;grid-template-columns:var(--gt,1fr);gap:18px;margin-bottom:5px;
+       background:linear-gradient(102deg,#262D33,#191E22);border-radius:12px;padding:12px 17px;
+       font-weight:800;letter-spacing:-.01em}
+.gtab .ghead .gcell{color:var(--gold2)}
+.gtab.tab .gline{padding:10px 17px;border-radius:9px}
+.gtab.tab .gline:nth-of-type(even){background:rgba(150,124,66,.05)}
+.slide.dark .gtab.tab .gline:nth-of-type(even){background:rgba(255,255,255,.04)}
+
 /* ── 좌우 비교 ─────────────────────────────────────── */
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px;min-height:0}
-.cmp .side{border-radius:14px;padding:25px 29px;display:flex;flex-direction:column;gap:15px}
-.cmp .side.a{background:var(--panel);color:var(--ink)}
-.cmp .side.b{background:var(--dark);color:#fff}
+.cmp .side{border-radius:14px;padding:22px 29px;display:flex;flex-direction:column;gap:11px;
+           position:relative;overflow:hidden}
+.cmp .side.a{background:linear-gradient(158deg,#F7F8F7 0%,#E7EAE9 100%);color:var(--ink)}
+.cmp .side.b{background:linear-gradient(158deg,#2A3137 0%,#171C20 100%);color:#fff}
+.cmp .side::after{content:"";position:absolute;right:-48px;top:-48px;width:138px;height:138px;
+           border-radius:50%;border:1px solid var(--gold);opacity:.18;pointer-events:none}
+.cmp .side.b::after{border-color:var(--gold2);opacity:.3}
+.cmp h3{position:relative;padding-bottom:13px}
+.cmp h3::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:2px;background:var(--gold)}
+.cmp .side.b h3::after{background:var(--gold2)}
 .slide.dark .cmp .side.a{background:rgba(255,255,255,.07);color:#fff}
 .slide.dark .cmp .side.b{background:rgba(0,0,0,.3)}
 .cmp h3{font-size:24px;font-weight:700;line-height:1.32;letter-spacing:-.012em}
@@ -136,10 +174,15 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 
 /* ── 카드 ──────────────────────────────────────────── */
 .cards{display:grid;gap:22px;min-height:0}
-.card{background:var(--panel);border-radius:14px;padding:23px 25px 20px;
+.card{background:linear-gradient(162deg,#F7F8F7 0%,#E8EBEA 100%);border-radius:14px;
+      padding:23px 25px 20px;position:relative;overflow:hidden;
       display:flex;flex-direction:column;gap:11px}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--gold),rgba(150,124,66,0))}
 .slide.dark .card{background:rgba(255,255,255,.07)}
-.card .num{font-size:18px;font-weight:800;letter-spacing:.12em;color:var(--gold)}
+.slide.dark .card::before{background:linear-gradient(90deg,var(--gold2),rgba(195,167,101,0))}
+.card .num{font-size:16px;font-weight:800;letter-spacing:.12em;color:var(--gold);
+      background:rgba(150,124,66,.13);border-radius:999px;padding:4px 13px}
 .slide.dark .card .num{color:var(--gold2)}
 .card h3{font-weight:700;line-height:1.3;letter-spacing:-.012em}
 .c-body{color:var(--soft);line-height:1.52;white-space:pre-line;flex:1}
@@ -155,18 +198,28 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .slide.dark .ir,.slide.dark .ia{stroke:var(--gold2)} .slide.dark .if{fill:var(--gold2)}
 
 /* ── 가로 흐름도 ───────────────────────────────────── */
-.flow{display:flex;align-items:stretch}
-.flow .step{flex:1;background:var(--panel);border-radius:14px;padding:24px 18px;text-align:center;
+.flow{display:flex;align-items:stretch;counter-reset:fstep}
+.flow .step{flex:1;background:linear-gradient(168deg,#F7F8F7,#E8EBEA);border-radius:14px;
+            padding:21px 18px;text-align:center;position:relative;overflow:hidden;
+            counter-increment:fstep;border-top:3px solid var(--gold2);
             display:flex;flex-direction:column;gap:11px}
+.flow .step::before{content:counter(fstep);position:absolute;right:14px;bottom:1px;
+            font-size:60px;font-weight:800;line-height:1;color:rgba(150,124,66,.13)}
+.flow .step>*{position:relative}
 .slide.dark .flow .step{background:rgba(255,255,255,.07)}
+.slide.dark .flow .step::before{color:rgba(195,167,101,.16)}
 .flow h3{font-size:27px;font-weight:700;letter-spacing:-.012em}
 .flow .st-body{font-size:22px;color:var(--soft);line-height:1.44;white-space:pre-line}
 .slide.dark .flow .st-body{color:#AEB5BA}
 .flow .arrow{width:36px;display:grid;place-items:center;color:var(--gold2);font-size:11px}
 
 /* ── 핵심 띠 ───────────────────────────────────────── */
-.keyline{background:var(--dark);color:var(--cream);border-radius:14px;padding:21px 30px;
-         font-weight:700;line-height:1.42;letter-spacing:-.012em}
+.keyline{background:linear-gradient(102deg,#262D33 0%,#191E22 72%);color:var(--cream);
+         border-radius:0 14px 14px 0;border-left:4px solid var(--gold2);padding:21px 30px;
+         font-weight:700;line-height:1.42;letter-spacing:-.012em;position:relative;overflow:hidden}
+.keyline>*{position:relative;z-index:1}
+.keyline::after{content:"";position:absolute;right:-34px;top:-34px;width:118px;height:118px;
+         border-radius:50%;border:1px solid var(--gold2);opacity:.22;pointer-events:none}
 .slide.dark .keyline{background:rgba(255,255,255,.07);color:#fff;
                      border-left:3px solid var(--gold2);border-radius:0 14px 14px 0}
 
@@ -179,7 +232,9 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .slide.dark .subhead .sh-tag{background:var(--gold2);color:#1A1F23}
 
 /* ── 인용 블록 ─────────────────────────────────────── */
-.scripture{border-left:3px solid var(--gold);padding-left:30px}
+.scripture{border-left:3px solid var(--gold);padding-left:30px;position:relative}
+.scripture::after{content:"\201D";position:absolute;right:4px;top:-28px;font-size:124px;line-height:1;
+      font-weight:800;color:var(--gold);opacity:.06;pointer-events:none}
 .scripture p{font-size:25px;line-height:1.56;color:#333A3F}
 .sc-ref{margin-top:13px;font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--gold)}
 
@@ -206,8 +261,8 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .slide.dark .jmid{color:var(--gold2)}
 .jcols{display:grid;grid-template-columns:1fr 1fr;gap:26px;min-height:0}
 .jcol{border-radius:14px;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
-.jcol.a{background:var(--panel)}
-.jcol.b{background:var(--dark);color:#fff}
+.jcol.a{background:linear-gradient(160deg,#F7F8F7,#E7EAE9)}
+.jcol.b{background:linear-gradient(160deg,#2A3137,#171C20);color:#fff}
 .jcol .jhead{font-size:24px;font-weight:700;letter-spacing:-.012em}
 .jcol.b .jhead{color:var(--gold2)}
 .jcol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -240,8 +295,8 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 
 /* 남기신 것 — 타일 */
 .leg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:0}
-.bodyinner>.leg{flex:1 1 auto}
-.ltile{background:var(--panel);border-radius:14px;padding:17px 20px;
+.bodyinner>.leg{flex:1 0 auto;min-height:0}
+.ltile{background:linear-gradient(160deg,#F7F8F7,#E7EAE9);border-radius:14px;padding:17px 20px;
        display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--gold)}
 .slide.dark .ltile{background:rgba(255,255,255,.07);border-left-color:var(--gold2)}
 .lkey{font-size:25px;font-weight:800;color:var(--gold);letter-spacing:-.01em}
@@ -255,6 +310,73 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 .bd.big{width:19px;height:19px;background:var(--gold)}
 .cmp .side.b .bd{background:rgba(195,167,101,.55)}
 .cmp .side.b .bd.big{background:var(--gold2)}
+
+/* ── 그림 곁들인 장 (7강) ──────────────────────────── */
+/* 왼쪽에 그림, 오른쪽에 본문. 그림은 칸 너비에 맞춰 늘어난다. */
+.artrow{display:grid;gap:26px;align-items:center;min-height:0}
+/* 그림 칸은 남은 자리를 다 쓰고, 그림은 그 높이에 맞춰 늘어난다 */
+.bodyinner>.artrow{flex:1 0 auto}
+.artrow>.art{display:flex;align-items:center;justify-content:center;
+       align-self:stretch;min-height:0;overflow:hidden}
+.artrow>.art svg{display:block;width:100%;height:100%;max-height:var(--ah,360px)}
+.vinewrap{grid-template-columns:300px 1fr}
+.prunewrap{grid-template-columns:288px 1fr}
+.trinwrap{grid-template-columns:330px 1fr}
+.elenwrap{grid-template-columns:288px 1fr}
+.ringwrap{grid-template-columns:304px 1fr}
+/* 곁들인 칸 안에서는 카드를 한 줄로 세운다 */
+.artrow .cards{grid-template-columns:1fr !important;gap:13px}
+.artrow .card{padding:15px 20px 14px;gap:6px}
+.artrow .c-foot{padding-top:8px;font-size:15px}
+
+/* 폭을 다 쓰는 그림 — 본문 위에 얹는다 */
+.wide{width:100%}
+.wide svg{display:block;width:100%;height:var(--ah,140px)}
+
+/* 가지와 열매 */
+.vn{fill:none;stroke:var(--gold2);stroke-width:3.4;stroke-linecap:round}
+.vn.thick{stroke-width:7}
+.vn.off{stroke:#AEB5BA}
+.vn.dash{stroke-dasharray:5 5}
+.fr{fill:var(--gold)}
+.slide.dark .fr{fill:var(--gold2)}
+.ln{fill:none;stroke:var(--gold2);stroke-width:2.4}
+.ln.hair{stroke:var(--hair);stroke-width:1.6}
+.slide.dark .ln.hair{stroke:rgba(255,255,255,.14)}
+.ln.cut{stroke:#AEB5BA;stroke-width:2.6;stroke-linecap:round}
+.svgtx{font-family:var(--kr);font-weight:800;fill:currentColor}
+.svgtx.dim{fill:var(--faint);font-weight:700}
+.svgtx.gold{fill:var(--gold)}
+.slide.dark .svgtx.gold{fill:var(--gold2)}
+
+/* 칸머리에 붙는 작은 그림 */
+.brn{display:flex;align-items:center;height:26px;margin-bottom:5px}
+.brn svg{height:26px;width:98px}
+.duo{display:flex;align-items:center;height:30px;margin-bottom:5px}
+.duo svg{height:30px;width:66px}
+
+/* ══ 움직임 ═══════════════════════════════════════════ */
+/* 장이 그려질 때 선이 뻗어 나가고, 열매와 글자가 뒤따라 켜진다.
+   단계가 붙은 채로 만들어지는 경우가 있어 transition 이 아니라 animation 을 쓴다. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+  @keyframes pop{from{opacity:0}to{opacity:1}}
+  @keyframes sweep{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+  @keyframes jpulse{0%,100%{box-shadow:0 0 0 5px rgba(195,167,101,.17)}
+                    50%{box-shadow:0 0 0 11px rgba(195,167,101,.05)}}
+  .st.on .vn:not(.dash),.st.on .ln{stroke-dasharray:1600;
+       animation:draw 1.25s cubic-bezier(.25,.8,.35,1) both}
+  .st.on .svgtx,.st.on .fr,.st.on .glow,.st.on .vn.dash{animation:pop .6s .58s both}
+  .keyline::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+       background:linear-gradient(104deg,transparent 28%,rgba(195,167,101,.20) 46%,transparent 64%);
+       transform:translateX(-130%)}
+  .keyline.on::before{animation:sweep 1.7s .3s cubic-bezier(.3,.7,.3,1) both}
+  .st.on .jdot{animation:jpulse 2.8s ease-in-out 1.1s infinite}
+}
+/* 한눈에 보기 · 미리보기에서는 처음부터 다 보인다 */
+.mini .vn,.mini .ln,.mini .svgtx,.mini .fr,.mini .glow,
+.thumb .vn,.thumb .ln,.thumb .svgtx,.thumb .fr,.thumb .glow{animation:none!important;
+       stroke-dasharray:none!important;opacity:1!important}
 
 /* ── 둘레 장치 ─────────────────────────────────────── */
 #bar{position:fixed;left:0;top:0;height:2px;background:var(--gold2);width:0;
@@ -353,7 +475,7 @@ body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoot
 
 /* 카드 번호를 동그라미로 */
 .card .num{min-width:33px;height:33px;padding:0 12px;border-radius:17px;display:inline-grid;
-  place-items:center;justify-self:start;border:1.6px solid var(--gold);color:var(--gold);
+  place-items:center;justify-self:start;align-self:start;border:1.6px solid var(--gold);color:var(--gold);
   font-size:16px;letter-spacing:0;white-space:nowrap}
 
 /* 핵심 띠 — 기울기와 강조색 막대 */
@@ -510,6 +632,26 @@ function blockHTML(b, push){
         ${b.tag ? `<span class="sh-tag">${esc(b.tag)}</span>` : ""}
         <span>${esc(b.text)}</span>
       </div>`;
+    case "table": {
+      const rows = b.rows, head = b.head && rows.length > 1 ? rows[0] : null;
+      const body = head ? rows.slice(1) : rows;
+      const tot = (b.cols || []).reduce((a, c) => a + c, 0);
+      const tpl = tot ? b.cols.map(c => (c * 100 / tot).toFixed(2) + "%").join(" ")
+                      : `repeat(${rows[0].length},1fr)`;
+      return `<div class="gtab tab${body.length >= 8 ? " dense" : ""}${k}" style="--gt:${tpl};font-size:${pt(b.size)}px">`
+        + (head ? `<div class="ghead st">${head.map(c => `<div class="gcell">${esc(c)}</div>`).join("")}</div>` : "")
+        + body.map(r => `<div class="gline st">${r.map((c, i) =>
+            `<div class="gcell${i ? "" : " k"}">${esc(c)}</div>`).join("")}</div>`).join("")
+        + `</div>`;
+    }
+    case "grid": {
+      const kk = b.keys || [];
+      return `<div class="gtab${b.rows.length >= 7 ? " dense" : ""}${k}" style="--gt:${b.tpl}">`
+        + b.rows.map(r => `<div class="gline st">${r.map((c, i) =>
+            `<div class="gcell${kk[i] && r.length > 1 ? " k" : ""}${r.length === 1 ? " span" : ""}"
+              style="font-size:${pt(c.size)}px">${br(c.lines)}</div>`).join("")}</div>`).join("")
+        + `</div>`;
+    }
     case "keyline":
       return `<div class="keyline st${k}" style="font-size:${pt(b.size)}px">${hlbr(b.lines)}</div>`;
     case "free":
@@ -535,8 +677,151 @@ const CYCSVG = `<svg viewBox="0 0 230 230" aria-hidden="true">
   <text x="115" y="215" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor"
         font-family="Malgun Gothic, sans-serif">순종</text></svg>`;
 
+const cardRows = c => rowsHTML({
+  items: c.items.map(i => ({ tag: i.tag, head: i.head,
+                             body: [i.body, i.foot].filter(Boolean).join("   ·   ") })),
+  headSize: c.headSize, bodySize: c.bodySize,
+});
 const pick = (s, t) => s.blocks.find(b => b.type === t);
 const rest = (s, b, p) => s.blocks.filter(x => x !== b).map(x => blockHTML(x, p || x.type === "keyline")).join("");
+
+/* ── 7강 그림 부품 ─────────────────────────────────── */
+const AH7 = `<defs><marker id="a7" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0 L9 4.5 L0 9 Z" fill="var(--gold2)"/></marker></defs>`;
+
+/* rows 를 그림 옆에 다시 세울 때 쓴다 (blockHTML 의 rows 와 같은 모양) */
+const rowsHTML = (r, cls) => `<div class="rows ${cls || ""}" style="--tagw:${tagW(r)}px">` +
+  r.items.map(i => `<div class="row st">
+    <div class="r-tag" style="font-size:${(pt(r.headSize) * 0.84).toFixed(1)}px">${esc(i.tag)}</div>
+    <div><div class="r-head" style="font-size:${pt(r.headSize)}px">${esc(i.head)}</div>
+    ${i.body ? `<div class="r-body" style="font-size:${pt(r.bodySize)}px">${esc(i.body)}</div>` : ""}</div>
+  </div>`).join("") + `</div>`;
+
+/* 포도나무 — 농부 · 나무 · 가지 */
+const VINE = `<svg viewBox="0 0 230 276" aria-hidden="true">
+  <circle cx="115" cy="44" r="19" class="fr"/>
+  <text x="115" y="18" text-anchor="middle" font-size="22" class="svgtx gold">농부</text>
+  <path d="M115 62 L115 238" class="vn thick"/>
+  <text x="99" y="104" text-anchor="end" font-size="22" class="svgtx">포도나무</text>
+  <path d="M115 126 C 88 124 70 134 52 152" class="vn"/>
+  <path d="M115 168 C 142 166 162 176 180 194" class="vn"/>
+  <path d="M115 204 C 92 202 76 212 60 230" class="vn"/>
+  <circle cx="52" cy="152" r="10" class="fr"/>
+  <circle cx="180" cy="194" r="10" class="fr"/>
+  <circle cx="60" cy="230" r="10" class="fr"/>
+  <text x="224" y="150" text-anchor="end" font-size="22" class="svgtx">가지</text>
+</svg>`;
+
+/* 같은 가위 — 왼쪽은 제거, 오른쪽은 손질 */
+const PRUNE = `<svg viewBox="0 0 230 250" aria-hidden="true">
+  <path d="M60 208 C 58 168 50 138 48 108" class="vn off" stroke-width="5.5"/>
+  <path d="M46 92 C 44 74 40 60 36 46" class="vn off dash" stroke-width="5.5"/>
+  <path d="M32 90 L64 118 M64 90 L32 118" class="ln cut" stroke-width="3.8"/>
+  <text x="48" y="240" text-anchor="middle" font-size="23" class="svgtx dim">제거</text>
+  <path d="M172 208 C 170 166 160 136 158 100" class="vn" stroke-width="5.5"/>
+  <path d="M160 142 C 176 132 188 122 198 108" class="vn"/>
+  <path d="M164 174 C 148 164 140 154 132 140" class="vn"/>
+  <circle cx="202" cy="104" r="11" class="fr"/>
+  <circle cx="128" cy="136" r="11" class="fr"/>
+  <circle cx="157" cy="88" r="12" class="fr"/>
+  <text x="172" y="240" text-anchor="middle" font-size="23" class="svgtx gold">손질</text>
+</svg>`;
+
+/* 삼위 — 한 분을 보내시는 일에 함께 계신다 */
+const TRIN = `<svg viewBox="0 0 268 236" aria-hidden="true">${AH7}
+  <path d="M128 58 L58 156" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <path d="M140 56 L204 150" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <path d="M76 184 L190 184" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <circle cx="134" cy="42" r="9" class="fr"/>
+  <circle cx="50" cy="174" r="9" class="fr"/>
+  <circle cx="212" cy="174" r="9" class="fr"/>
+  <text x="134" y="24" text-anchor="middle" font-size="23" class="svgtx">아버지</text>
+  <text x="44" y="210" text-anchor="middle" font-size="23" class="svgtx">아들</text>
+  <text x="218" y="210" text-anchor="middle" font-size="23" class="svgtx gold">성령</text>
+</svg>`;
+
+/* 엘렝코 — 빛이 세 곳을 비추어 드러낸다 */
+const ELEN = `<svg viewBox="0 0 212 250" aria-hidden="true">${AH7}
+  <defs><radialGradient id="g7"><stop offset="0" stop-color="var(--gold2)" stop-opacity=".40"/>
+    <stop offset="1" stop-color="var(--gold2)" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="42" cy="122" r="56" fill="url(#g7)" class="glow"/>
+  <circle cx="42" cy="122" r="18" class="fr"/>
+  <path d="M62 111 L172 48" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <path d="M64 122 L172 122" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <path d="M62 133 L172 196" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <text x="42" y="204" text-anchor="middle" font-size="22" class="svgtx gold">성령</text>
+</svg>`;
+
+/* 기도가 세 겹으로 넓어진다 */
+const RINGS = `<svg viewBox="0 0 248 266" aria-hidden="true">
+  <circle cx="124" cy="146" r="112" class="ln" stroke-opacity=".34"/>
+  <circle cx="124" cy="146" r="76" class="ln" stroke-opacity=".6"/>
+  <circle cx="124" cy="146" r="42" fill="var(--gold)" fill-opacity=".18" class="ln"/>
+  <text x="124" y="155" text-anchor="middle" font-size="24" class="svgtx gold">자신</text>
+  <text x="124" y="97" text-anchor="middle" font-size="22" class="svgtx">제자들</text>
+  <text x="124" y="22" text-anchor="middle" font-size="21" class="svgtx">모든 믿는 자</text>
+</svg>`;
+
+/* 저울 — 기쁨과 미움이 같은 길에 달려 있다 */
+const SCALE = `<svg viewBox="0 0 1120 116" aria-hidden="true">
+  <path d="M230 52 L890 52" class="ln" stroke-width="3.6"/>
+  <path d="M560 52 L560 86" class="ln" stroke-width="3.6"/>
+  <path d="M524 106 L560 84 L596 106 Z" fill="var(--gold)" class="fr"/>
+  <path d="M290 52 L290 74 M830 52 L830 74" class="ln hair" stroke-width="2.2"/>
+  <path d="M250 74 Q290 108 330 74" class="ln" stroke-width="3.2"/>
+  <path d="M790 74 Q830 108 870 74" class="ln" stroke-width="3.2"/>
+  <circle cx="290" cy="52" r="7" class="fr"/><circle cx="830" cy="52" r="7" class="fr"/>
+  <text x="290" y="34" text-anchor="middle" font-size="24" class="svgtx gold">기쁨</text>
+  <text x="830" y="34" text-anchor="middle" font-size="24" class="svgtx dim">미움</text>
+</svg>`;
+
+/* 갈림길 — 세상은 두 갈래로 반응한다 */
+const FORK = `<svg viewBox="0 0 1120 112" aria-hidden="true">${AH7}
+  <circle cx="560" cy="38" r="11" class="fr"/>
+  <text x="560" y="20" text-anchor="middle" font-size="23" class="svgtx">거룩하게 구별된 성도</text>
+  <path d="M548 48 C 466 56 376 72 292 98" class="ln" stroke-width="3.4" marker-end="url(#a7)"/>
+  <path d="M572 48 C 654 56 744 72 828 98" class="ln" stroke-width="3.4" marker-end="url(#a7)"/>
+</svg>`;
+
+/* 아버지에게서 나와 세상에 왔고 아버지께 가노라 */
+const ARC = `<svg viewBox="0 0 1120 188" aria-hidden="true">${AH7}
+  <path d="M152 56 Q 360 140 540 150" class="ln" stroke-width="3.4" marker-end="url(#a7)"/>
+  <path d="M600 150 Q 782 140 966 66" class="ln" stroke-width="3.4" marker-end="url(#a7)"/>
+  <circle cx="140" cy="48" r="11" class="fr"/>
+  <circle cx="570" cy="150" r="11" class="fr"/>
+  <circle cx="988" cy="48" r="11" class="fr"/>
+  <text x="140" y="26" text-anchor="middle" font-size="23" class="svgtx">아버지</text>
+  <text x="570" y="182" text-anchor="middle" font-size="23" class="svgtx gold">세상</text>
+  <text x="988" y="26" text-anchor="middle" font-size="23" class="svgtx">아버지</text>
+</svg>`;
+
+/* 해산 — 근심이 기쁨으로 바뀐다 */
+const BIRTH = `<svg viewBox="0 0 1120 160" aria-hidden="true">
+  <path d="M90 136 L90 50 C 250 50 400 84 560 132 L560 136 Z" fill="#6E767E" fill-opacity=".16" class="glow"/>
+  <path d="M560 136 L560 132 C 740 82 880 50 1030 40 L1030 136 Z" fill="var(--gold)" fill-opacity=".26" class="glow"/>
+  <path d="M90 50 C 250 50 400 84 560 132" class="ln hair" stroke-width="2.4"/>
+  <path d="M560 132 C 740 82 880 50 1030 40" class="ln" stroke-width="3.4"/>
+  <path d="M90 136 L1030 136" class="ln hair" stroke-width="2.2"/>
+  <path d="M560 30 L560 144" class="ln hair" stroke-dasharray="7 7"/>
+  <circle cx="560" cy="132" r="9" class="fr"/>
+  <text x="300" y="120" text-anchor="middle" font-size="23" class="svgtx dim">근심</text>
+  <text x="860" y="110" text-anchor="middle" font-size="23" class="svgtx gold">기쁨</text>
+  <text x="560" y="20" text-anchor="middle" font-size="20" class="svgtx gold">아기를 낳으면</text>
+</svg>`;
+
+/* 칸머리 작은 그림 */
+const BRN_ON = `<svg viewBox="0 0 98 26" aria-hidden="true">
+  <path d="M4 21 C 26 9 50 6 76 11" class="vn"/>
+  <circle cx="30" cy="11" r="4.6" class="fr"/><circle cx="52" cy="7.5" r="5" class="fr"/>
+  <circle cx="74" cy="11" r="5" class="fr"/></svg>`;
+const BRN_OFF = `<svg viewBox="0 0 98 26" aria-hidden="true">
+  <path d="M4 21 C 18 13 28 10 38 9" class="vn off"/>
+  <path d="M54 11 C 64 14 74 19 90 23" class="vn off dash"/></svg>`;
+const DUO_OUT = `<svg viewBox="0 0 66 34" aria-hidden="true">
+  <circle cx="15" cy="17" r="11" class="ir"/><path d="M31 17h24M49 11l6 6-6 6" class="ia"/></svg>`;
+const DUO_IN = `<svg viewBox="0 0 66 34" aria-hidden="true">
+  <path d="M2 17h24M20 11l6 6-6 6" class="ia"/><circle cx="51" cy="17" r="11" class="ir"/>
+  <circle cx="51" cy="17" r="4.2" class="if"/></svg>`;
 
 const ENHANCE = {
   // 오늘의 지도 — 두 걸음을 길로 그린다
@@ -596,6 +881,128 @@ const ENHANCE = {
     const c = pick(s, "cards");
     return blockHTML({ ...c, icons: ICONS }, false) + rest(s, c);
   },
+
+  /* ── 제7강 ──────────────────────────────────────── */
+
+  // 명령과 기도 — 두 끝을 길로 잇는다
+  "오늘의 지도 — 명령과 기도"(s){
+    const c = pick(s, "cmp");
+    return `<div class="journey">
+      <div class="jtrack st"><span class="jdot"></span><span class="jline"></span>
+        <span class="jmid">거 하 라</span><span class="jline"></span><span class="jdot"></span></div>
+      <div class="jcols">${c.sides.map((sd, i) => `
+        <div class="jcol st ${i ? "b" : "a"}">
+          <div class="jhead">${esc(sd.head)}</div>
+          <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>`).join("")}</div>
+    </div>` + rest(s, c);
+  },
+
+  // 포도나무를 실제로 그린다
+  "비유의 기본틀"(s){
+    const c = pick(s, "cards");
+    return `<div class="artrow vinewrap"><div class="art st" style="--ah:430px">${VINE}</div>
+      ${cardRows(c)}</div>` + rest(s, c);
+  },
+
+  // 붙은 가지와 떨어진 가지
+  "거하면, 거하지 않으면"(s){
+    const c = pick(s, "cmp"), art = [BRN_ON, BRN_OFF];
+    return `<div class="cmp">${c.sides.map((sd, i) => `
+      <div class="side st ${i ? "b" : "a"}">
+        <div class="brn">${art[i]}</div>
+        <h3>${esc(sd.head)}</h3>
+        <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>` + rest(s, c);
+  },
+
+  // 가위 둘 — 하나는 끊고 하나는 다듬는다
+  "같은 가위, 두 가지 손길"(s){
+    const r = pick(s, "rows");
+    return `<div class="artrow prunewrap"><div class="art st" style="--ah:400px">${PRUNE}</div>
+      ${rowsHTML(r)}</div>` + rest(s, r);
+  },
+
+  // 사랑이 흘러온 길
+  "새 계명은 어디서 왔는가"(s){
+    const f = pick(s, "flow");
+    return `<div class="jtrack st"><span class="jdot"></span><span class="jline"></span>
+        <span class="jmid">아버지 → 아들 → 우리</span><span class="jline"></span><span class="jdot"></span></div>`
+      + blockHTML(f, false) + rest(s, f);
+  },
+
+  // 사랑의 세 열매에 그림을 붙인다
+  "사랑할 때 얻는 세 가지"(s){
+    const c = pick(s, "cards");
+    return blockHTML({ ...c, icons: ICONS }, false) + rest(s, c);
+  },
+
+  // 두 대가를 저울에 올린다
+  "영광에는 두 가지 대가가 붙습니다"(s){
+    const c = pick(s, "cmp");
+    return `<div class="wide st" style="--ah:116px">${SCALE}</div>` + blockHTML(c, false) + rest(s, c);
+  },
+
+  // 세상의 두 갈래
+  "세상은 두 가지로 반응합니다"(s){
+    const c = pick(s, "cmp");
+    return `<div class="wide st" style="--ah:112px">${FORK}</div>` + blockHTML(c, false) + rest(s, c);
+  },
+
+  // 삼위가 함께 보내신다
+  "성령님을 보내시는 세 구절"(s){
+    const r = pick(s, "rows");
+    return `<div class="artrow trinwrap"><div class="art st" style="--ah:360px">${TRIN}</div>
+      ${rowsHTML(r)}</div>` + rest(s, r);
+  },
+
+  // 책망 — 빛이 세 곳을 비춘다
+  "성령님이 책망하신다"(s){
+    const r = pick(s, "rows"), sh = pick(s, "subhead");
+    return (sh ? blockHTML(sh, false) : "")
+      + `<div class="artrow elenwrap"><div class="art st" style="--ah:400px">${ELEN}</div>${rowsHTML(r)}</div>`
+      + s.blocks.filter(x => x !== r && x !== sh)
+                .map(x => blockHTML(x, x.type === "keyline")).join("");
+  },
+
+  // 밖으로 한 번, 안으로 한 번
+  "성령님의 두 가지 사역"(s){
+    const c = pick(s, "cmp"), art = [DUO_OUT, DUO_IN];
+    return `<div class="cmp">${c.sides.map((sd, i) => `
+      <div class="side st ${i ? "b" : "a"}">
+        <div class="duo">${art[i]}</div>
+        <h3>${esc(sd.head)}</h3>
+        <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>` + rest(s, c);
+  },
+
+  // 근심이 기쁨으로 — 넓이로 보여 준다
+  "해산하는 여인"(s){
+    const f = pick(s, "flow");
+    return `<div class="wide st" style="--ah:160px">${BIRTH}</div>` + blockHTML(f, false) + rest(s, f);
+  },
+
+  // 내려오셨다가 올라가시는 길
+  "나와서, 왔고, 가노라"(s){
+    const f = pick(s, "flow");
+    return `<div class="wide st" style="--ah:188px">${ARC}</div>` + blockHTML(f, false) + rest(s, f);
+  },
+
+  // 세 겹 원
+  "기도가 세 겹으로 넓어집니다"(s){
+    const c = pick(s, "cards");
+    return `<div class="artrow ringwrap"><div class="art st" style="--ah:380px">${RINGS}</div>
+      ${cardRows(c)}</div>` + rest(s, c);
+  },
+
+  // 거함이 낳은 일곱 가지를 타일로 — 네 칸 두 줄
+  "거함이 낳은 것"(s){
+    const r = pick(s, "rows");
+    return `<div class="leg" style="grid-template-columns:repeat(4,1fr)">${r.items.map(i => `
+      <div class="ltile st"><div class="lkey">${esc(i.tag)}</div>
+      <div class="lq">${esc(i.head)}</div><div class="lref">${esc(i.body)}</div></div>`).join("")}</div>`
+      + rest(s, r, true);
+  },
 };
 
 /* ── 한 장 ────────────────────────────────────────── */
@@ -640,8 +1047,14 @@ function fit(root){
   const body = root.querySelector(".body"), inner = root.querySelector(".bodyinner");
   if (!body || !inner) return;
   inner.style.zoom = 1;
-  const h = inner.scrollHeight, avail = body.clientHeight;
-  if (h > avail + 1) inner.style.zoom = Math.max(0.6, avail / h);
+  // 늘어나는 칸(flex-grow)과 아래로 미는 여백(margin-top:auto)은 늘 남은 자리를
+  // 가득 메워서 참 높이를 가린다. 재는 동안만 둘을 끄고 글이 차지하는 높이를 본다
+  const kids = [...inner.children];
+  const keep = kids.map(el => [el.style.flexGrow, el.style.marginTop]);
+  kids.forEach(el => { el.style.flexGrow = "0"; el.style.marginTop = "0"; });
+  const need = inner.scrollHeight, avail = body.clientHeight;
+  kids.forEach((el, i) => { el.style.flexGrow = keep[i][0]; el.style.marginTop = keep[i][1]; });
+  inner.style.zoom = need > avail + 1 ? Math.max(0.55, avail / need) : 1;
 }
 
 /* ── 단계 ─────────────────────────────────────────── */

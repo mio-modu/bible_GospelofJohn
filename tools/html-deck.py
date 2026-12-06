@@ -76,18 +76,91 @@ def notes_of(z, slide_part):
     return []
 
 
+def tables(root):
+    """pptx 의 진짜 표(a:tbl)를 블록으로. 지금까지는 통째로 빠져 있었다."""
+    out = []
+    for gf in root.iter(P + "graphicFrame"):
+        tbl = gf.find(f".//{A}tbl")
+        if tbl is None:
+            continue
+        off = gf.find(f".//{A}off")
+        cols = [int(gc.get("w") or 0) for gc in tbl.iter(A + "gridCol")]
+        rows = []
+        for tr in tbl.iter(A + "tr"):
+            cells = []
+            for tc in tr.findall(A + "tc"):
+                txt = []
+                for q in tc.iter(A + "p"):
+                    line = "".join(t.text or "" for t in q.iter(A + "t"))
+                    txt.extend(line.split("\n"))
+                cells.append("\n".join(l for l in txt if l.strip()))
+            if cells:
+                rows.append(cells)
+        if not rows:
+            continue
+        sz = None
+        for rpr in tbl.iter(A + "rPr"):
+            if rpr.get("sz"):
+                sz = int(rpr.get("sz")) / 100.0
+                break
+        out.append({"type": "table", "cols": cols, "rows": rows, "head": True,
+                    "size": sz or 17, "_y": int(off.get("y") or 0) if off is not None else 0})
+    return out
+
+
+def free_grid(items):
+    """어느 부품에도 속하지 않고 남은 글상자들. 가로로 나란히 놓인 것이 있으면
+    자리(x, y)를 읽어 격자로 되살린다. 한 줄에 하나씩이면 예전처럼 둔다."""
+    items = sorted(items, key=lambda c: (c["y"], c["x"]))
+    lines, cur = [], []
+    for c in items:
+        if cur and c["y"] - cur[0]["y"] > 140000:   # 0.15인치
+            lines.append(cur); cur = []
+        cur.append(c)
+    if cur:
+        lines.append(cur)
+    if max((len(l) for l in lines), default=0) < 2:
+        return None
+    ncol = max(len(l) for l in lines)
+    full = [l for l in lines if len(l) == ncol] or lines
+    # 열 너비는 그 열에 들어온 것 중 가장 넓은 것으로. 한 열이 지나치게
+    # 좁으면 글이 한 글자씩 끊기므로 최소 폭을 준다
+    cw = [max(l[j]["w"] for l in full if len(l) > j) for j in range(ncol)]
+    tot = sum(cw) or 1
+    pct = [max(9.0, c * 100 / tot) for c in cw]
+    k = 100 / sum(pct)
+    tpl = " ".join(f"{round(x * k, 2)}%" for x in pct)
+    # 이름칸으로 읽을 열 — 첫 칸, 그리고 첫 칸과 너비가 같으면서 짧은 말만 든 열
+    keys = []
+    for j in range(ncol):
+        if j == 0:
+            keys.append(True); continue
+        cells = [l[j]["lines"] for l in lines if len(l) > j]
+        keys.append(bool(abs(cw[j] - cw[0]) <= cw[0] * 0.08
+                         and all(len(" ".join(x)) <= 9 for x in cells if x)))
+    return {"type": "grid", "tpl": tpl, "cols": ncol, "keys": keys,
+            "rows": [[{"lines": c["lines"], "size": c["sz"] or 18} for c in l] for l in lines],
+            "_y": items[0]["y"]}
+
+
 def parse_slide(z, slide_part):
     root = ET.fromstring(z.read(slide_part))
     lay = layout_name(z, slide_part)
     shapes = []  # (name, ph_type, ph_idx, lines, size)
     ypos = {}    # 도형 이름 -> 세로 위치. 카드가 몇 줄로 깔렸는지 알아내는 데 쓴다
+    xpos = {}    # 가로 위치와 너비 — 남은 글상자를 격자로 세울 때 쓴다
+    wid = {}
     for sp in root.iter(P + "sp"):
         nv = sp.find(f"{P}nvSpPr/{P}cNvPr")
         ph = sp.find(f".//{P}ph")
         off = sp.find(f".//{A}off")
+        ext = sp.find(f".//{A}ext")
         name = nv.get("name") or ""
         if off is not None and name:
             ypos[name] = int(off.get("y") or 0)
+            xpos[name] = int(off.get("x") or 0)
+        if ext is not None and name:
+            wid[name] = int(ext.get("cx") or 0)
         lines = paras(sp)
         shapes.append((name, ph.get("type") if ph is not None else None,
                        ph.get("idx") if ph is not None else None, lines, first_size(sp)))
@@ -244,10 +317,17 @@ def parse_slide(z, slide_part):
         take(r"keyline-text")
 
     # 남은 자유 글줄 (q1, q2, ref, guide, rom8, note, legacy …)
-    for n in order:
-        out["blocks"].append({"type": "free", "name": n,
-                              "lines": named[n]["lines"], "size": named[n]["sz"] or 20,
-                              "_y": ypos.get(n, 0)})
+    grid = free_grid([{"x": xpos.get(n, 0), "y": ypos.get(n, 0), "w": wid.get(n, 0),
+                       "lines": named[n]["lines"], "sz": named[n]["sz"]} for n in order])
+    if grid:
+        out["blocks"].append(grid)
+    else:
+        for n in order:
+            out["blocks"].append({"type": "free", "name": n,
+                                  "lines": named[n]["lines"], "size": named[n]["sz"] or 20,
+                                  "_y": ypos.get(n, 0)})
+
+    out["blocks"].extend(tables(root))
 
     # pptx 에서 보이는 차례대로 세운다. 블록 종류별로 모아 담았기 때문에
     # 정렬하지 않으면 소제목이 띠 뒤로 가는 식으로 자리가 뒤바뀐다.

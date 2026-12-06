@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>요한복음 제4강 · 영광이신 예수님</title>
+<style id="css">
+:root{
+  --paper:#FAFAF9; --ink:#16191C; --soft:#5E666C; --faint:#9AA1A7; --hair:#E4E7E8;
+  --panel:#F1F2F1; --dark:#1B2024; --share:#28333B;
+  --gold:#967C42; --gold2:#C3A765; --cream:#E9E4D8;
+  --kr:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Nanum Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0D0F11;font-family:var(--kr);overflow:hidden;-webkit-font-smoothing:antialiased;
+     text-rendering:optimizeLegibility;word-break:keep-all}
+
+/* ── 무대 ──────────────────────────────────────────── */
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1280px;height:720px;transform-origin:center center;position:relative;
+       box-shadow:0 22px 70px rgba(0,0,0,.6)}
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#stage>.slide{animation:slidein .34s cubic-bezier(.2,.7,.3,1) both}
+
+.slide{width:1280px;height:720px;display:flex;flex-direction:column;position:relative;
+       padding:44px 80px 54px;background:var(--paper);color:var(--ink);overflow:hidden}
+.slide.dark{background:var(--dark);color:#fff}
+.slide.share{background:var(--share);color:#fff}
+
+/* 단계별 등장 */
+.st{opacity:0;transform:translateY(12px);
+    transition:opacity .38s cubic-bezier(.2,.7,.3,1),transform .38s cubic-bezier(.2,.7,.3,1)}
+.st.on{opacity:1;transform:none}
+.mini .st,.thumb .st{opacity:1!important;transform:none!important;transition:none!important}
+
+/* 머리 */
+.eyebrow{font-size:17px;font-weight:700;letter-spacing:.17em;color:var(--gold);margin-bottom:9px}
+.slide.dark .eyebrow,.slide.share .eyebrow{color:var(--gold2)}
+.head h1{font-size:46px;font-weight:800;line-height:1.16;letter-spacing:-.02em}
+.slide.dark .head h1,.slide.share .head h1{color:#fff}
+.hrule{width:46px;height:3px;background:var(--gold);margin-top:14px;border-radius:2px}
+.slide.dark .hrule,.slide.share .hrule{background:var(--gold2)}
+
+/* 몸 */
+.body{flex:1 1 auto;min-height:0;overflow:hidden;margin-top:22px;display:flex}
+.bodyinner{width:100%;height:100%;display:flex;flex-direction:column;gap:18px}
+.bodyinner>*{flex:0 0 auto}
+.body.mid .bodyinner{justify-content:center}
+.push{margin-top:auto}
+
+/* 발 */
+.foot{position:absolute;left:80px;right:80px;bottom:18px;display:flex;justify-content:space-between;
+      align-items:center;padding-top:10px;border-top:1px solid var(--hair);
+      font-size:13px;letter-spacing:.05em;color:var(--faint)}
+.slide.dark .foot,.slide.share .foot{border-top-color:rgba(255,255,255,.09);color:#6E767E}
+.foot .pg{font-variant-numeric:tabular-nums}
+
+/* 핵심 낱말 */
+.hl{font-style:normal;color:var(--gold);font-weight:inherit}
+.slide.dark .hl,.slide.share .hl{color:var(--gold2)}
+.keyline .hl{color:var(--gold2)}
+
+/* ── 표지 ──────────────────────────────────────────── */
+.slide.cover{background:var(--dark);justify-content:center;padding:0 110px}
+.cover .eyebrow{font-size:19px;letter-spacing:.36em;margin-bottom:28px}
+.cover h1{font-size:76px;font-weight:800;color:#fff;line-height:1.12;letter-spacing:-.025em}
+.cover .hrule{width:64px;margin:30px 0 32px;background:var(--gold2)}
+.cover .sub{font-size:23px;color:var(--cream);line-height:1.72}
+.cover .sub div:first-child{font-weight:700;font-size:27px;color:#fff;margin-bottom:6px}
+
+/* ── 구분 ──────────────────────────────────────────── */
+.slide.divider{background:var(--dark);justify-content:center;padding:0 110px}
+.divider .wm{position:absolute;right:76px;top:40px;font-size:212px;font-weight:800;line-height:1;
+             color:rgba(195,167,101,.13);letter-spacing:-.04em;pointer-events:none}
+.divider h1{font-size:62px;font-weight:800;color:#fff;letter-spacing:-.025em}
+.divider .hrule{width:58px;margin:26px 0 28px;background:var(--gold2)}
+.divider .sub{font-size:22px;color:var(--cream);line-height:1.6;max-width:900px}
+
+/* ── 나눔 ──────────────────────────────────────────── */
+.share .head h1{font-size:54px}
+.share .bodyinner{justify-content:center;gap:26px}
+
+/* ── 말씀 ──────────────────────────────────────────── */
+.verse{border-left:3px solid var(--gold);padding-left:34px;position:relative}
+.verse::after{content:"\201D";position:absolute;right:6px;top:-38px;font-size:168px;line-height:1;
+      font-weight:800;color:var(--gold);opacity:.07;pointer-events:none}
+.slide.dark .verse{border-left-color:var(--gold2)}
+.v-ref{display:inline-block;font-size:16px;font-weight:800;letter-spacing:.12em;color:#fff;
+       background:var(--gold);border-radius:999px;padding:5px 16px;margin-bottom:14px}
+.slide.dark .v-ref{background:var(--gold2);color:#1A1F23}
+.v-lead{font-size:23px;color:var(--soft);line-height:1.5;margin-bottom:15px}
+.slide.dark .v-lead{color:#A8B0B6}
+.v-text{font-weight:700;line-height:1.52;letter-spacing:-.012em}
+.v-notes{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:9px}
+.v-notes li{font-size:22px;color:var(--soft);line-height:1.46;padding-left:19px;position:relative}
+.slide.dark .v-notes li{color:#A8B0B6}
+.v-notes li::before{content:"";position:absolute;left:0;top:.58em;width:6px;height:6px;
+                    border-radius:50%;background:var(--gold2)}
+
+/* ── 큰 한 문장 ────────────────────────────────────── */
+.stmt{display:flex;flex-direction:column;gap:22px}
+.s-text{font-weight:800;line-height:1.34;letter-spacing:-.022em}
+.s-sub{color:var(--soft);line-height:1.56}
+.slide.dark .s-sub{color:#AEB5BA}
+.s-ref{font-weight:700;letter-spacing:.05em;color:var(--gold)}
+.slide.dark .s-ref{color:var(--gold2)}
+
+/* ── 가로줄 목록 ───────────────────────────────────── */
+.rows{display:flex;flex-direction:column}
+.rows .row{display:grid;grid-template-columns:var(--tagw,150px) 1fr;gap:22px;position:relative;
+           padding:11px 0;border-top:1px solid var(--hair);
+           border-image:linear-gradient(90deg,var(--gold) 0,var(--gold) 38px,var(--hair) 38px) 1}
+.rows .row::after{content:"";position:absolute;top:14px;bottom:14px;
+           left:calc(var(--tagw,150px) + 11px);width:1px;background:var(--hair)}
+.slide.dark .rows .row::after{background:rgba(255,255,255,.1)}
+.rows .row:first-child::after{top:5px}
+.slide.dark .rows .row{border-top-color:rgba(255,255,255,.09)}
+.rows .row:first-child{border-top:none;padding-top:2px}
+.rows.tight .row{padding:8px 0}
+.rows.tight .r-body{margin-top:5px}
+.r-tag{font-weight:700;color:var(--gold);letter-spacing:.02em;padding-top:.18em}
+.slide.dark .r-tag{color:var(--gold2)}
+.r-head{font-weight:700;line-height:1.34;letter-spacing:-.012em}
+.r-body{color:var(--soft);line-height:1.46;margin-top:7px}
+.slide.dark .r-body{color:#A8B0B6}
+
+/* ── 표 · 격자 ─────────────────────────────────────── */
+/* pptx 의 진짜 표와, 자리만 맞춰 놓은 글상자 묶음을 같은 모양으로 세운다 */
+.gtab{display:flex;flex-direction:column;min-height:0}
+.gtab .gline{display:grid;grid-template-columns:var(--gt,1fr);gap:18px;align-items:baseline;
+       padding:9px 2px;border-top:1px solid var(--hair);
+       border-image:linear-gradient(90deg,var(--gold) 0,var(--gold) 30px,var(--hair) 30px) 1}
+.slide.dark .gtab .gline{
+       border-image:linear-gradient(90deg,var(--gold2) 0,var(--gold2) 30px,rgba(255,255,255,.1) 30px) 1}
+.gtab .gline:first-child{border-top:none}
+.gtab .gcell{line-height:1.42;white-space:pre-line}
+.gtab .gcell.k{font-weight:700;color:var(--gold);letter-spacing:-.01em}
+.slide.dark .gtab .gcell.k{color:var(--gold2)}
+.gtab .gcell.span{grid-column:1 / -1}
+.gtab.dense .gline{padding:6px 2px}
+.gtab.tab.dense .gline{padding:7px 17px}
+.gtab .ghead{display:grid;grid-template-columns:var(--gt,1fr);gap:18px;margin-bottom:5px;
+       background:linear-gradient(102deg,#262D33,#191E22);border-radius:12px;padding:12px 17px;
+       font-weight:800;letter-spacing:-.01em}
+.gtab .ghead .gcell{color:var(--gold2)}
+.gtab.tab .gline{padding:10px 17px;border-radius:9px}
+.gtab.tab .gline:nth-of-type(even){background:rgba(150,124,66,.05)}
+.slide.dark .gtab.tab .gline:nth-of-type(even){background:rgba(255,255,255,.04)}
+
+/* ── 좌우 비교 ─────────────────────────────────────── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px;min-height:0}
+.cmp .side{border-radius:14px;padding:22px 29px;display:flex;flex-direction:column;gap:11px;
+           position:relative;overflow:hidden}
+.cmp .side.a{background:linear-gradient(158deg,#F7F8F7 0%,#E7EAE9 100%);color:var(--ink)}
+.cmp .side.b{background:linear-gradient(158deg,#2A3137 0%,#171C20 100%);color:#fff}
+.cmp .side::after{content:"";position:absolute;right:-48px;top:-48px;width:138px;height:138px;
+           border-radius:50%;border:1px solid var(--gold);opacity:.18;pointer-events:none}
+.cmp .side.b::after{border-color:var(--gold2);opacity:.3}
+.cmp h3{position:relative;padding-bottom:13px}
+.cmp h3::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:2px;background:var(--gold)}
+.cmp .side.b h3::after{background:var(--gold2)}
+.slide.dark .cmp .side.a{background:rgba(255,255,255,.07);color:#fff}
+.slide.dark .cmp .side.b{background:rgba(0,0,0,.3)}
+.cmp h3{font-size:24px;font-weight:700;line-height:1.32;letter-spacing:-.012em}
+.cmp .side.b h3{color:var(--gold2)}
+.cmp ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.cmp li{line-height:1.44;padding-left:19px;position:relative}
+.cmp .side.a li{color:#333A3F}
+.cmp .side.b li{color:#DCE1E4}
+.slide.dark .cmp .side.a li{color:#DCE1E4}
+.cmp li::before{content:"";position:absolute;left:1px;top:.6em;width:6px;height:6px;
+                border-radius:50%;background:var(--gold2)}
+
+/* ── 카드 ──────────────────────────────────────────── */
+.cards{display:grid;gap:22px;min-height:0}
+.card{background:linear-gradient(162deg,#F7F8F7 0%,#E8EBEA 100%);border-radius:14px;
+      padding:23px 25px 20px;position:relative;overflow:hidden;
+      display:flex;flex-direction:column;gap:11px}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--gold),rgba(150,124,66,0))}
+.slide.dark .card{background:rgba(255,255,255,.07)}
+.slide.dark .card::before{background:linear-gradient(90deg,var(--gold2),rgba(195,167,101,0))}
+.card .num{font-size:16px;font-weight:800;letter-spacing:.12em;color:var(--gold);
+      background:rgba(150,124,66,.13);border-radius:999px;padding:4px 13px}
+.slide.dark .card .num{color:var(--gold2)}
+.card h3{font-weight:700;line-height:1.3;letter-spacing:-.012em}
+.c-body{color:var(--soft);line-height:1.52;white-space:pre-line;flex:1}
+.slide.dark .c-body{color:#AEB5BA}
+.c-foot{border-top:1px solid #DFE1E0;padding-top:11px;font-weight:700;color:var(--gold);
+        font-size:17px;line-height:1.4}
+.slide.dark .c-foot{border-top-color:rgba(255,255,255,.12);color:var(--gold2)}
+.card .ico{height:34px;margin-bottom:-2px}
+.card .ico svg{height:34px}
+.ir{fill:none;stroke:var(--gold);stroke-width:2.2}
+.if{fill:var(--gold)}
+.ia{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.slide.dark .ir,.slide.dark .ia{stroke:var(--gold2)} .slide.dark .if{fill:var(--gold2)}
+
+/* ── 가로 흐름도 ───────────────────────────────────── */
+.flow{display:flex;align-items:stretch;counter-reset:fstep}
+.flow .step{flex:1;background:linear-gradient(168deg,#F7F8F7,#E8EBEA);border-radius:14px;
+            padding:21px 18px;text-align:center;position:relative;overflow:hidden;
+            counter-increment:fstep;border-top:3px solid var(--gold2);
+            display:flex;flex-direction:column;gap:11px}
+.flow .step::before{content:counter(fstep);position:absolute;right:14px;bottom:1px;
+            font-size:60px;font-weight:800;line-height:1;color:rgba(150,124,66,.13)}
+.flow .step>*{position:relative}
+.slide.dark .flow .step{background:rgba(255,255,255,.07)}
+.slide.dark .flow .step::before{color:rgba(195,167,101,.16)}
+.flow h3{font-size:27px;font-weight:700;letter-spacing:-.012em}
+.flow .st-body{font-size:22px;color:var(--soft);line-height:1.44;white-space:pre-line}
+.slide.dark .flow .st-body{color:#AEB5BA}
+.flow .arrow{width:36px;display:grid;place-items:center;color:var(--gold2);font-size:11px}
+
+/* ── 핵심 띠 ───────────────────────────────────────── */
+.keyline{background:linear-gradient(102deg,#262D33 0%,#191E22 72%);color:var(--cream);
+         border-radius:0 14px 14px 0;border-left:4px solid var(--gold2);padding:21px 30px;
+         font-weight:700;line-height:1.42;letter-spacing:-.012em;position:relative;overflow:hidden}
+.keyline>*{position:relative;z-index:1}
+.keyline::after{content:"";position:absolute;right:-34px;top:-34px;width:118px;height:118px;
+         border-radius:50%;border:1px solid var(--gold2);opacity:.22;pointer-events:none}
+.slide.dark .keyline{background:rgba(255,255,255,.07);color:#fff;
+                     border-left:3px solid var(--gold2);border-radius:0 14px 14px 0}
+
+/* ── 작은 소제목 (금색 배지 + 굵은 한 줄) ───────────── */
+.subhead{display:flex;align-items:baseline;gap:14px;font-weight:700;letter-spacing:-.012em;
+         line-height:1.4}
+.subhead .sh-tag{flex:0 0 auto;align-self:center;background:var(--gold);color:#fff;
+         border-radius:999px;padding:5px 16px;font-size:.76em;font-weight:800}
+.slide.dark .subhead{color:#fff}
+.slide.dark .subhead .sh-tag{background:var(--gold2);color:#1A1F23}
+
+/* ── 인용 블록 ─────────────────────────────────────── */
+.scripture{border-left:3px solid var(--gold);padding-left:30px;position:relative}
+.scripture::after{content:"\201D";position:absolute;right:4px;top:-28px;font-size:124px;line-height:1;
+      font-weight:800;color:var(--gold);opacity:.06;pointer-events:none}
+.scripture p{font-size:25px;line-height:1.56;color:#333A3F}
+.sc-ref{margin-top:13px;font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--gold)}
+
+/* ── 자유 글줄 ─────────────────────────────────────── */
+.free{line-height:1.5;color:var(--soft)}
+.slide.dark .free{color:#A8B0B6}
+.free-q1{font-size:46px!important;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-.022em}
+.free-q2{font-size:27px!important;color:var(--cream);position:relative;padding-top:34px}
+.free-q2::before{content:"";position:absolute;top:0;left:0;width:120px;height:2px;background:var(--gold2)}
+.free-ref{font-size:17px!important;color:#8E979E}
+.free-guide{font-weight:700;color:var(--gold2);letter-spacing:.04em;margin-top:4px}
+.free-legacy{font-weight:700;color:var(--gold);letter-spacing:-.01em;font-size:27px!important}
+
+/* ══ 다이어그램 ═══════════════════════════════════════ */
+
+/* 두 번의 일어남 */
+.journey{display:flex;flex-direction:column;gap:18px;min-height:0}
+.jtrack{display:flex;align-items:center;gap:14px;padding:0 6px}
+.jdot{width:13px;height:13px;border-radius:50%;background:var(--gold2);flex:0 0 auto;
+      box-shadow:0 0 0 5px rgba(195,167,101,.17)}
+.jline{flex:1;height:2px;background:linear-gradient(90deg,var(--gold2),rgba(150,124,66,.28))}
+.jline:last-of-type{background:linear-gradient(90deg,rgba(150,124,66,.28),var(--gold2))}
+.jmid{font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--gold);white-space:nowrap}
+.slide.dark .jmid{color:var(--gold2)}
+.jcols{display:grid;grid-template-columns:1fr 1fr;gap:26px;min-height:0}
+.jcol{border-radius:14px;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.jcol.a{background:linear-gradient(160deg,#F7F8F7,#E7EAE9)}
+.jcol.b{background:linear-gradient(160deg,#2A3137,#171C20);color:#fff}
+.jcol .jhead{font-size:24px;font-weight:700;letter-spacing:-.012em}
+.jcol.b .jhead{color:var(--gold2)}
+.jcol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.jcol li{line-height:1.44;padding-left:19px;position:relative}
+.jcol.a li{color:#333A3F} .jcol.b li{color:#DCE1E4}
+.jcol li::before{content:"";position:absolute;left:1px;top:.6em;width:6px;height:6px;
+                 border-radius:50%;background:var(--gold2)}
+
+/* 죄의 세 걸음 — 계단 */
+.esc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.esc .estep{border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.esc .estep.s0{background:#EFF0EF;margin-top:0}
+.esc .estep.s1{background:#C9CDCF;margin-top:34px}
+.esc .estep.s2{background:var(--dark);color:#fff;margin-top:68px}
+.slide.dark .esc .estep.s0{background:rgba(255,255,255,.13);color:#fff}
+.slide.dark .esc .estep.s1{background:rgba(255,255,255,.07);color:#fff}
+.slide.dark .esc .estep.s2{background:rgba(0,0,0,.42);color:#fff}
+.esc .enum{font-size:15px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+.esc .estep.s2 .enum{color:var(--gold2)}
+.esc h3{font-size:24px;font-weight:700;letter-spacing:-.012em}
+.esc .ebody{font-size:20px;line-height:1.46;color:#4A5257}
+.esc .estep.s2 .ebody{color:#C8CFD4}
+.slide.dark .esc .ebody{color:#C8CFD4}
+
+/* 사랑과 순종 — 순환 */
+.cyc{display:grid;grid-template-columns:252px 1fr;gap:36px;align-items:center;min-height:0}
+.cycart{display:grid;place-items:center}
+.cycart svg{width:230px;height:230px;color:currentColor}
+.cycrows .row{border-top-color:var(--hair)}
+
+/* 남기신 것 — 타일 */
+.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:0}
+.bodyinner>.leg{flex:1 0 auto;min-height:0}
+.ltile{background:linear-gradient(160deg,#F7F8F7,#E7EAE9);border-radius:14px;padding:17px 20px;
+       display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--gold)}
+.slide.dark .ltile{background:rgba(255,255,255,.07);border-left-color:var(--gold2)}
+.lkey{font-size:25px;font-weight:800;color:var(--gold);letter-spacing:-.01em}
+.slide.dark .lkey{color:var(--gold2)}
+.lq{font-size:18.5px;line-height:1.42;font-weight:700;flex:1}
+.lref{font-size:15px;letter-spacing:.08em;color:var(--faint)}
+
+/* 목욕과 발 씻음 — 점 */
+.bath{display:flex;align-items:center;gap:9px;height:18px;margin-bottom:2px}
+.bd{width:9px;height:9px;border-radius:50%;background:rgba(150,124,66,.45)}
+.bd.big{width:19px;height:19px;background:var(--gold)}
+.cmp .side.b .bd{background:rgba(195,167,101,.55)}
+.cmp .side.b .bd.big{background:var(--gold2)}
+
+/* ── 그림 곁들인 장 (7강) ──────────────────────────── */
+/* 왼쪽에 그림, 오른쪽에 본문. 그림은 칸 너비에 맞춰 늘어난다. */
+.artrow{display:grid;gap:26px;align-items:center;min-height:0}
+/* 그림 칸은 남은 자리를 다 쓰고, 그림은 그 높이에 맞춰 늘어난다 */
+.bodyinner>.artrow{flex:1 0 auto}
+.artrow>.art{display:flex;align-items:center;justify-content:center;
+       align-self:stretch;min-height:0;overflow:hidden}
+.artrow>.art svg{display:block;width:100%;height:100%;max-height:var(--ah,360px)}
+.vinewrap{grid-template-columns:300px 1fr}
+.prunewrap{grid-template-columns:288px 1fr}
+.trinwrap{grid-template-columns:330px 1fr}
+.elenwrap{grid-template-columns:288px 1fr}
+.ringwrap{grid-template-columns:304px 1fr}
+/* 곁들인 칸 안에서는 카드를 한 줄로 세운다 */
+.artrow .cards{grid-template-columns:1fr !important;gap:13px}
+.artrow .card{padding:15px 20px 14px;gap:6px}
+.artrow .c-foot{padding-top:8px;font-size:15px}
+
+/* 폭을 다 쓰는 그림 — 본문 위에 얹는다 */
+.wide{width:100%}
+.wide svg{display:block;width:100%;height:var(--ah,140px)}
+
+/* 가지와 열매 */
+.vn{fill:none;stroke:var(--gold2);stroke-width:3.4;stroke-linecap:round}
+.vn.thick{stroke-width:7}
+.vn.off{stroke:#AEB5BA}
+.vn.dash{stroke-dasharray:5 5}
+.fr{fill:var(--gold)}
+.slide.dark .fr{fill:var(--gold2)}
+.ln{fill:none;stroke:var(--gold2);stroke-width:2.4}
+.ln.hair{stroke:var(--hair);stroke-width:1.6}
+.slide.dark .ln.hair{stroke:rgba(255,255,255,.14)}
+.ln.cut{stroke:#AEB5BA;stroke-width:2.6;stroke-linecap:round}
+.svgtx{font-family:var(--kr);font-weight:800;fill:currentColor}
+.svgtx.dim{fill:var(--faint);font-weight:700}
+.svgtx.gold{fill:var(--gold)}
+.slide.dark .svgtx.gold{fill:var(--gold2)}
+
+/* 칸머리에 붙는 작은 그림 */
+.brn{display:flex;align-items:center;height:26px;margin-bottom:5px}
+.brn svg{height:26px;width:98px}
+.duo{display:flex;align-items:center;height:30px;margin-bottom:5px}
+.duo svg{height:30px;width:66px}
+
+/* ══ 움직임 ═══════════════════════════════════════════ */
+/* 장이 그려질 때 선이 뻗어 나가고, 열매와 글자가 뒤따라 켜진다.
+   단계가 붙은 채로 만들어지는 경우가 있어 transition 이 아니라 animation 을 쓴다. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+  @keyframes pop{from{opacity:0}to{opacity:1}}
+  @keyframes sweep{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+  @keyframes jpulse{0%,100%{box-shadow:0 0 0 5px rgba(195,167,101,.17)}
+                    50%{box-shadow:0 0 0 11px rgba(195,167,101,.05)}}
+  .st.on .vn:not(.dash),.st.on .ln{stroke-dasharray:1600;
+       animation:draw 1.25s cubic-bezier(.25,.8,.35,1) both}
+  .st.on .svgtx,.st.on .fr,.st.on .glow,.st.on .vn.dash{animation:pop .6s .58s both}
+  .keyline::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+       background:linear-gradient(104deg,transparent 28%,rgba(195,167,101,.20) 46%,transparent 64%);
+       transform:translateX(-130%)}
+  .keyline.on::before{animation:sweep 1.7s .3s cubic-bezier(.3,.7,.3,1) both}
+  .st.on .jdot{animation:jpulse 2.8s ease-in-out 1.1s infinite}
+}
+/* 한눈에 보기 · 미리보기에서는 처음부터 다 보인다 */
+.mini .vn,.mini .ln,.mini .svgtx,.mini .fr,.mini .glow,
+.thumb .vn,.thumb .ln,.thumb .svgtx,.thumb .fr,.thumb .glow{animation:none!important;
+       stroke-dasharray:none!important;opacity:1!important}
+
+/* ── 둘레 장치 ─────────────────────────────────────── */
+#bar{position:fixed;left:0;top:0;height:2px;background:var(--gold2);width:0;
+     transition:width .2s ease;z-index:30}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:30;color:#7D858B;
+      font-size:12.5px;letter-spacing:.03em;background:rgba(0,0,0,.5);padding:7px 14px;
+      border-radius:20px;transition:opacity .5s}
+#hint.hide{opacity:0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;z-index:31;color:#E9E4D8;
+       font-size:14px;background:rgba(20,24,27,.92);border:1px solid #333B42;padding:9px 18px;
+       border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+#help{position:fixed;inset:0;background:rgba(10,12,14,.95);z-index:50;display:none;
+      place-items:center;color:var(--cream)}
+#help.on{display:grid}
+#help h2{font-size:25px;margin-bottom:16px;color:#fff;text-align:center;letter-spacing:-.01em}
+#help table{font-size:18px;border-spacing:20px 9px}
+#help td:first-child{color:var(--gold2);font-weight:700;text-align:right;white-space:nowrap}
+#grid{position:fixed;inset:0;background:#101316;z-index:40;display:none;overflow:auto;padding:30px 34px 54px}
+#grid.on{display:block}
+#grid h3{color:var(--gold2);font-size:14px;letter-spacing:.16em;font-weight:700;
+         margin:28px 0 14px;padding-bottom:10px;border-bottom:1px solid #242A2E}
+#grid h3:first-child{margin-top:0}
+.gwrap{display:grid;grid-template-columns:repeat(auto-fill,222px);gap:15px;justify-content:start}
+.thumb{position:relative;cursor:pointer;border-radius:7px;overflow:hidden;background:#000;
+       height:125px;outline:1px solid #22282C;transition:outline-color .15s}
+.thumb:hover{outline-color:#4A545B}
+.thumb.cur{outline:2px solid var(--gold2)}
+.thumb .mini{position:absolute;top:0;left:0;transform:scale(.1734);transform-origin:top left}
+.thumb .no{position:absolute;right:6px;bottom:5px;background:rgba(0,0,0,.65);color:#CFD4D8;
+           font-size:11px;padding:1px 7px;border-radius:9px;z-index:2}
+#inlinenotes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;
+             background:#0C0E10;color:var(--cream);padding:20px 30px;font-size:21px;
+             line-height:1.6;white-space:pre-wrap;z-index:35;border-top:2px solid var(--gold)}
+
+/* ══════════ 색과 질감 ══════════════════════════════════
+   구역마다 강조색이 달라진다. 변수를 슬라이드 안에서 덮어쓰면
+   위에서 var(--gold) 로 쓴 자리들이 모두 그 색을 따라간다.
+     여는 장 · 마무리   금      13장 이야기의 등불빛 금
+     다락방 13장        구리    대야와 수건, 그 밤의 색
+     떠나심 14장        쪽빛    새벽과 평안의 색                       */
+.slide{--gold:#A8853F;--gold2:#C9AC6E}
+.slide.sec-b{--gold:#A8673C;--gold2:#D09463}
+.slide.sec-c{--gold:#4E7290;--gold2:#8FB2CB}
+
+/* 바탕에 옅은 빛을 깐다 */
+.slide{background:radial-gradient(1150px 620px at 88% -12%,rgba(168,133,63,.08),transparent 62%),#FAFAF9}
+.slide.sec-b{background:radial-gradient(1150px 620px at 88% -12%,rgba(168,103,60,.08),transparent 62%),#FAFAF9}
+.slide.sec-c{background:radial-gradient(1150px 620px at 88% -12%,rgba(78,114,144,.08),transparent 62%),#FAFAF9}
+.slide.dark{background:radial-gradient(940px 540px at 80% -14%,rgba(201,172,110,.16),transparent 64%),#1A1F23}
+.slide.dark.sec-b{background:radial-gradient(940px 540px at 80% -14%,rgba(208,148,99,.16),transparent 64%),#1A1F23}
+.slide.dark.sec-c{background:radial-gradient(940px 540px at 80% -14%,rgba(143,178,203,.16),transparent 64%),#1A1F23}
+.slide.cover{background:radial-gradient(1020px 700px at 76% 20%,rgba(201,172,110,.18),transparent 58%),
+             linear-gradient(158deg,#161B1F,#222930)}
+.slide.divider{background:radial-gradient(920px 600px at 84% 12%,rgba(201,172,110,.16),transparent 58%),
+               linear-gradient(140deg,#161B1F,#232B31)}
+.slide.divider.sec-b{background:radial-gradient(920px 600px at 84% 12%,rgba(208,148,99,.16),transparent 58%),
+               linear-gradient(140deg,#161B1F,#232B31)}
+.slide.divider.sec-c{background:radial-gradient(920px 600px at 84% 12%,rgba(143,178,203,.16),transparent 58%),
+               linear-gradient(140deg,#161B1F,#232B31)}
+.slide.share{background:radial-gradient(900px 560px at 86% -8%,rgba(208,148,99,.17),transparent 60%),
+             linear-gradient(150deg,#243039,#2C3842)}
+
+/* 표지 머리선 */
+.slide.cover::before{content:"";position:absolute;left:110px;right:110px;top:56px;height:1px;
+  background:linear-gradient(90deg,var(--gold2),rgba(201,172,110,.06))}
+
+/* 구분 장 — 제목 옆 세로 막대와 더 또렷한 번호 */
+.divider h1{position:relative;padding-left:28px}
+.divider h1::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;
+  background:var(--gold2);border-radius:3px}
+.divider .hrule{display:none}
+.divider .sub{margin-top:26px;padding-left:28px}
+.divider .wm{color:var(--gold2);opacity:.15}
+
+/* 발 — 구역 색 점 */
+.foot span:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--gold2);margin-right:10px;vertical-align:middle}
+
+/* 말씀 — 큰 따옴표를 바탕에 */
+.verse{position:relative}
+.verse::after{content:"\201D";position:absolute;right:10px;top:-78px;font-size:290px;line-height:1;
+  font-family:Georgia,"Times New Roman",serif;color:var(--gold);opacity:.09;pointer-events:none;z-index:0}
+.verse>*{position:relative;z-index:1}
+
+/* 면에 깊이를 준다 */
+.cmp .side.a,.card,.flow .step,.ltile,.jcol.a{
+  background:linear-gradient(180deg,#FFFFFF,#EFF1F0);
+  border:1px solid rgba(22,25,28,.05);
+  box-shadow:0 1px 2px rgba(20,24,28,.05),0 10px 26px rgba(20,24,28,.055)}
+.cmp .side.b,.jcol.b{background:linear-gradient(158deg,#1F262C,#161B1F);
+  box-shadow:0 10px 30px rgba(20,24,28,.16)}
+.slide.dark .cmp .side.a,.slide.dark .card,.slide.dark .flow .step,.slide.dark .ltile,.slide.dark .jcol.a{
+  background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.07);box-shadow:none}
+.slide.dark .cmp .side.b,.slide.dark .jcol.b{background:rgba(0,0,0,.32);box-shadow:none}
+
+/* 카드 번호를 동그라미로 */
+.card .num{min-width:33px;height:33px;padding:0 12px;border-radius:17px;display:inline-grid;
+  place-items:center;justify-self:start;align-self:start;border:1.6px solid var(--gold);color:var(--gold);
+  font-size:16px;letter-spacing:0;white-space:nowrap}
+
+/* 핵심 띠 — 기울기와 강조색 막대 */
+.keyline{background:linear-gradient(104deg,#181D21,#272F36);
+  border-left:4px solid var(--gold2);border-radius:0 15px 15px 0;
+  box-shadow:0 12px 32px rgba(20,24,28,.14)}
+.slide.dark .keyline{background:rgba(255,255,255,.08);box-shadow:none;border-left-width:4px}
+
+/* 계단에도 구역 색을 */
+.esc .estep.s0{background:linear-gradient(180deg,#FFFFFF,#EFF1F0);
+  border:1px solid rgba(22,25,28,.05);box-shadow:0 8px 22px rgba(20,24,28,.05)}
+.esc .estep.s1{background:linear-gradient(180deg,#DADEDF,#C8CDCF);
+  box-shadow:0 10px 26px rgba(20,24,28,.09)}
+.esc .estep.s2{background:linear-gradient(158deg,#1F262C,#161B1F);
+  box-shadow:0 14px 34px rgba(20,24,28,.2)}
+
+/* 길 위의 점에 번지는 빛 */
+.jdot{box-shadow:0 0 0 6px rgba(201,172,110,.16)}
+.sec-b .jdot{box-shadow:0 0 0 6px rgba(208,148,99,.16)}
+.sec-c .jdot{box-shadow:0 0 0 6px rgba(143,178,203,.16)}
+.jline{background:linear-gradient(90deg,var(--gold2),rgba(150,124,66,.25))}
+.jline:last-of-type{background:linear-gradient(90deg,rgba(150,124,66,.25),var(--gold2))}
+
+/* 인용 블록과 남기신 것 타일 */
+.scripture{background:linear-gradient(90deg,rgba(168,133,63,.055),transparent 55%);
+  padding:18px 24px 18px 30px;border-radius:0 12px 12px 0}
+.ltile{border-left-width:4px}
+.card .chead{display:flex;align-items:center;gap:15px}
+.card .chead .ico{display:block;line-height:0}
+.divider .wm{opacity:.18}
+.divider.sec-c .wm{opacity:.2}
+
+
+/* ══ 발표자 전용 주소(#presenter)로 열었을 때 ══ */
+body.pmode{overflow:hidden;height:100vh;display:flex;flex-direction:column;background:#101316}
+body.pmode #wrap{visibility:hidden;pointer-events:none}
+body.pmode #bar,body.pmode #hint,body.pmode #toast{display:none}
+body.pmode #pbox{position:fixed;inset:0;display:flex;flex-direction:column;z-index:60}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<div id="bar"></div>
+<div id="hint">→ 한 단계씩 · ↓ 다음 장으로 바로 · F 전체화면 · P 발표자 보기 · O 한눈에 · H 도움말</div>
+<div id="toast"></div>
+<div id="help"><div><h2>단축키</h2><table>
+<tr><td>→ · Space · 클릭</td><td>다음 단계, 끝나면 다음 슬라이드</td></tr>
+<tr><td>← · 오른쪽 클릭</td><td>이전 단계 / 이전 슬라이드</td></tr>
+<tr><td>↓ · Shift + →</td><td>단계 건너뛰고 다음 슬라이드</td></tr>
+<tr><td>↑ · Shift + ←</td><td>이전 슬라이드 (다 펼친 채로)</td></tr>
+<tr><td>B</td><td>단계별 등장 켜기 / 끄기</td></tr>
+<tr><td>숫자 + Enter</td><td>그 번호로 이동</td></tr>
+<tr><td>Home · End</td><td>처음 · 마지막</td></tr>
+<tr><td>F</td><td>전체 화면 (TV 로 보낼 창)</td></tr>
+<tr><td>P</td><td>발표자 보기 창 열기 / 닫기</td></tr>
+<tr><td>O</td><td>한눈에 보기</td></tr>
+<tr><td>N</td><td>이 창에도 노트 보기</td></tr>
+<tr><td>Esc</td><td>닫기</td></tr>
+</table></div></div>
+<div id="grid"></div>
+<div id="inlinenotes"></div>
+
+<script>
+const SLIDES = [{"layout": "COVER", "title": "영광이신 예수님", "kicker": "O B C   요한복음  ·  제 4 강", "sub": ["요한복음 7 ~ 10장", "BEE Korea 교재 제4과", "박성은 목사"], "ptag": "", "blocks": [], "notes": ["제4과 '영광이신 예수님'입니다. 요한복음 7~10장, 네 장을 한 번에 봅니다.", "", "3과가 '영광을 드러내시다'였다면 4과는 '영광이신 예수님'입니다. 드러내시는 분에서, 그분 자신이 영광이시라는 데로 옮겨갑니다.", "", "오늘 예수님이 자신을 네 가지로 부르십니다 — 생수, 빛, 자유케 하는 분, 선한 목자.", "그리고 그 선언마다 유대인들의 반발이 커집니다. 8장 끝에서는 돌을 들고, 10장 끝에서도 돌을 듭니다. 십자가가 가까워지고 있습니다."], "section": "여는 장"}, {"layout": "CONTENT_DARK", "title": "지난 주", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "stmt", "text": ["떡을 구하면 떠나고", "말씀을 구하면 남습니다"], "size": 36.0, "sub": ["38년 된 병자 · 생명과 심판 · 오병이어 · 나는 생명의 떡이다"], "ref": "요한복음 4:43~6:71"}, {"type": "keyline", "lines": ["“주여 영생의 말씀이 주께 있사오니”"], "size": 27.0}], "notes": ["복습은 짧게. 3과의 마지막 장면만 떠올리게 하십시오.", "", "오병이어를 먹은 오천 명이 다음 날 쫓아왔지만, '내 살을 먹으라'는 말씀 앞에서 많은 제자가 떠났습니다(6:66).", "'너희도 가려느냐' 물으시자 베드로가 답했습니다 — '주여 영생의 말씀이 주께 있사오니.'", "", "오늘 7장은 그 사건에서 약 여섯 달 뒤입니다. 그 사이에 무슨 일이 있었을까요. 요한은 한 줄도 쓰지 않았습니다. 첫 장면에서 그 이야기부터 하겠습니다."], "section": "여는 장"}, {"layout": "CONTENT_DARK", "title": "암송구절", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 8:31~32", "lead": "", "text": ["“너희가 내 말에 거하면", "참으로 내 제자가 되고", "진리를 알지니", "진리가 너희를 자유롭게 하리라”"], "size": 29.0, "notes": []}], "notes": ["이번 주 암송 구절입니다. 시작할 때 한 번, 8장 들어갈 때 한 번, 마칠 때 한 번 읽으십시오.", "", "세 단계가 그대로 들어 있습니다 — 거하면 / 제자가 되고 / 진리를 알고 / 자유케 된다.", "오늘 Point 8에서 이 구절을 자세히 다룹니다. 여기서는 소리 내어 한 번 읽기만 하십시오."], "section": "여는 장"}, {"layout": "CONTENT", "title": "오늘, 예수님이 자신을 이렇게 부르십니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "rows", "items": [{"tag": "1", "head": "생수이신 예수님", "body": "초막절 · 하나님의 것으로 가르치심 · 생수의 강    7장"}, {"tag": "2", "head": "용서하시는 예수님", "body": "간음하다 잡힌 여인    8:1~11"}, {"tag": "3", "head": "빛이신 예수님", "body": "나는 세상의 빛이다 · 나는 위에서 났다    8:12~30"}, {"tag": "4", "head": "참 자녀가 되게 하시는 예수님", "body": "진리가 너희를 자유롭게 하리라    8:31~59"}, {"tag": "5", "head": "보게 하시는 예수님", "body": "날 때부터 맹인 된 사람    9장"}, {"tag": "6", "head": "선한 목자이신 예수님", "body": "목자 · 문 · 선한 목자 · 나와 아버지는 하나이니라    10장"}], "headSize": 21.0, "bodySize": 15.0}], "notes": ["오늘의 지도입니다. 여섯 걸음이지만 묶으면 넷입니다 — 생수, 빛, 자유, 목자.", "", "분량이 많습니다. 7장과 8장에서 시간을 다 쓰지 않도록 조심하십시오. 9장(맹인)과 10장(선한 목자)이 오늘의 절정입니다.", "", "흐름을 하나로 꿰십시오. 1강 '예수님은 누구신가' → 2강 '영광이 어떻게 드러나는가' → 3강 '그 영광 앞에서 나는 어떻게 반응하는가' → 오늘 4강 '그분 자신이 영광이시다.'", "", "그리고 오늘의 큰 대조 하나를 미리 깔아 두십시오 — 자기 영광을 구하는 사람과 하나님의 영광을 구하는 분."], "section": "여는 장"}, {"layout": "DIVIDER", "title": "생수이신 예수님", "kicker": "01", "sub": ["초막절  ·  하나님의 것으로 가르치심  ·  생수의 강   ·   요한복음 7장"], "ptag": "", "blocks": [], "notes": [], "section": "생수이신 예수님"}, {"layout": "CONTENT", "title": "오병이어와 7장 사이, 여섯 달", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "rows", "items": [{"tag": "공백", "head": "요한은 그 여섯 달을 한 줄도 쓰지 않았습니다", "body": ""}, {"tag": "이유", "head": "연대기가 목적이 아니기 때문입니다", "body": "예수님이 하나님의 아들이심을 증언하고 믿게 하는 것 — 그것 하나입니다 (20:31)"}, {"tag": "그동안", "head": "유대인들의 적개심은 그만큼 자랐습니다", "body": "“유대인들이 죽이려 함이러라”  (7:1)"}], "headSize": 26.0, "bodySize": 17}, {"type": "keyline", "lines": ["요한복음은 전기(傳記)가 아니라 증언입니다"], "size": 27.0}], "notes": ["7장은 6장에서 약 여섯 달이 지난 시점입니다. 유월절(6:4)에서 초막절(7:2)까지입니다.", "", "그 여섯 달 동안 예수님이 아무 일도 안 하셨을 리 없습니다. 공관복음을 보면 갈릴리 사역이 한창일 때입니다. 그런데 요한은 한 줄도 쓰지 않습니다.", "", "이것이 요한의 관점입니다. 역사를 빠짐없이 기록하는 게 목적이 아닙니다. 20:31이 그 목적을 밝힙니다 — '오직 이것을 기록함은 너희로 예수께서 하나님의 아들 그리스도이심을 믿게 하려 함이요.'", "", "그리고 그 공백 동안 분명히 자란 것이 하나 있습니다. 적개심입니다. 7:1 '유대인들이 죽이려 함이러라.' 5장 안식일 치유 때 시작된 살해 모의가 이제 기정사실이 되었습니다.", "", "오늘 7~10장은 그 긴장 위에서 읽어야 합니다. 8장 끝에 돌을 들고, 10장 끝에도 돌을 듭니다."], "section": "생수이신 예수님"}, {"layout": "CONTENT_DARK", "title": "형제들의 권유", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 7:3~5", "lead": "그 형제들이 예수께 이르되", "text": ["“스스로 나타나기를 구하면서 묻혀서 일하는 사람이 없나니", "이 일을 행하려 하거든 자신을 세상에 나타내소서”"], "size": 25.0, "notes": ["이는 그 형제들까지도 예수를 믿지 아니함이러라  (5절)"]}, {"type": "keyline", "lines": ["이적은 믿되, 메시야 되심은 믿지 못했습니다"], "size": 28.0}], "notes": ["형제들의 말은 겉보기엔 응원입니다. '크게 하세요, 숨어서 뭘 하세요.'", "", "그런데 5절이 그 말의 정체를 밝힙니다. '그 형제들까지도 예수를 믿지 아니함이러라.'", "", "정확히 말하면 반쯤 믿었습니다. 능력과 기적과 이사는 인정했습니다. 그러나 그분이 하나님의 아들, 구원자, 만물의 주관자이심은 몰랐습니다.", "", "이 둘은 전혀 다른 믿음입니다.", "  · 이적을 행하실 것이라는 믿음 — 능력에 대한 기대", "  · 그 이적의 근원이 하나님의 아들이심을 인정하는 믿음 — 인격에 대한 신뢰", "", "6장에서 떡을 먹고 쫓아온 사람들과 같은 잘못입니다. 육적인 것에 집중한 겁니다. 그 사람들이 남이 아니라 형제들이라는 게 아픕니다.", "", "Q   예수님의 형제조차 잘 알지 못했습니다. 예수님을 아는 것과 잘 알지 못하는 것의 차이가 신앙생활에서 어떻게 나타납니까?"], "section": "생수이신 예수님"}, {"layout": "CONTENT", "title": "“이 사람은 배우지 아니하였거늘”", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 7:14~15"], "size": 17.0}, {"type": "rows", "items": [{"tag": "14절", "head": "명절 중간에 성전에 올라가 가르치십니다", "body": "“아직 올라가지 아니하노라” 하신 뒤였습니다"}, {"tag": "15절", "head": "“배우지 아니하였거늘 어떻게 글을 아느냐”", "body": "정규 랍비 교육을 받지 않으셨습니다"}, {"tag": "속마음", "head": "학벌이 거절의 구실이 되었습니다", "body": "교만 · 편견 · 학벌주의가 진리를 가로막습니다"}], "headSize": 25.0, "bodySize": 19.0}, {"type": "keyline", "lines": ["그러나 그 가르침에는 권세가 있었습니다  (막 1:22)"], "size": 26.0}], "notes": ["14절 — 명절 중간에 성전에 올라가 가르치십니다. 지난주에 보신 그 '때'의 문제입니다. 동생들이 정한 때가 아니라 아버지가 정하신 때에 가십니다.", "", "15절의 반응이 흥미롭습니다. '이 사람은 배우지 아니하였거늘 어떻게 글을 아느냐.'", "당시 랍비가 되려면 유명한 랍비 문하에서 정식으로 배워야 했습니다. 예수님은 그 과정을 밟지 않으셨습니다.", "", "그들은 그것을 거절의 구실로 삼았습니다. 교만과 편견, 말하자면 학벌주의가 진리가 들어오는 길을 막은 겁니다.", "", "그런데 막 1:22은 이렇게 증언합니다 — '뭇 사람이 그의 교훈에 놀라니 이는 그가 가르치시는 것이 권위 있는 자와 같고 서기관들과 같지 아니함일러라.'", "", "자격증이 권세를 만들지 않습니다."], "section": "생수이신 예수님"}, {"layout": "CONTENT_DARK", "title": "가르침의 근원", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 7:16~18", "lead": "", "text": ["“내 교훈은 내 것이 아니요 나를 보내신 이의 것이니라", "사람이 하나님의 뜻을 행하려 하면", "이 교훈이 하나님께로부터 왔는지 알리라”"], "size": 24.0, "notes": ["스스로 말하는 자는 자기 영광만 구하되", "보내신 이의 영광을 구하는 자는 참되니 그 속에 불의가 없느니라  (18절)"]}], "notes": ["세 절을 한 호흡으로 읽으십시오. 논리가 한 줄로 이어집니다.", "", "16절 — 가르침의 근원은 하나님이십니다. 내 것이 아닙니다.", "17절 — 하나님의 뜻을 행하려 할 때 그 가르침이 하나님께로부터 온 것인 줄 알게 됩니다.", "18절 — 뜻을 행한다는 것은 결국 하나님의 영광을 구한다는 말입니다.", "", "17절이 특히 중요합니다. 순서가 뒤집혀 있습니다. 보통 우리는 '알아야 행한다'고 생각합니다. 예수님은 '행하려 해야 안다'고 하십니다. 순종이 인식의 조건입니다.", "", "그러니 유대인들이 못 알아본 이유가 분명해집니다. 그들은 자기 영광을 구하고 있었기 때문에 하나님의 뜻을 행하려는 마음이 없었고, 그래서 참 메시야의 가르침을 알아볼 수 없었던 겁니다. 학벌은 핑계였을 뿐입니다."], "section": "생수이신 예수님"}, {"layout": "CONTENT_DARK", "title": "자기 영광이냐, 하나님의 영광이냐", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "stmt", "text": ["얻고자 하면 반감되고", "비우면 충만해집니다"], "size": 36.0, "sub": ["예배도 그렇습니다"], "ref": ""}, {"type": "keyline", "lines": ["하나님만 필요하다는 심정으로 바라볼 때", "채워지는 체험을 하게 됩니다"], "size": 26.0}], "notes": ["여기서 적용으로 내려오십시오. 목사님 경험을 나누시면 좋습니다.", "", "하나님의 영광을 구하는 삶을 살 때 자기중심이 아니라 하나님 중심의 삶을 살 수 있습니다. 그리고 하나님의 뜻도 교만이 아니라 겸손과 비워짐으로 알고 받아들이고 순종하게 됩니다. 그것이 진정한 예배자, 하나님의 자녀로서의 삶입니다.", "", "예배 이야기를 꺼내시면 모두가 공감합니다.", "  예배도 은혜가 안 될 때가 있습니다. 형식적으로 드릴 때가 있습니다.", "  그런데 이상하게 은혜받으려고 하면 은혜를 잃습니다.", "  얻고자 하면 반감되고, 다 비우고 '아무것도 필요 없고 하나님만 필요합니다' 하는 심정으로 하나님만 바라봤을 때 충만히 채워지는 체험을 합니다.", "", "Q   자기 영광을 구하다가 하나님의 뜻을 제대로 파악하지 못한 경험이 있습니까?"], "section": "생수이신 예수님"}, {"layout": "CONTENT", "title": "할례는 되고, 치유는 안 됩니까", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 7:19~24"], "size": 17.0}, {"type": "cmp", "sides": [{"head": "유대인들의 모순", "items": ["모세의 율법을 구원의 조건으로 지킵니다", "그런데 안식일에도 할례는 집행합니다", "율법을 지키려고 안식일을 범하는 셈입니다"], "size": 17.0}, {"head": "예수님의 반문", "items": ["할례가 되면 전신을 건전하게 한 일은 왜 안 됩니까", "“너희 중에 율법을 지키는 자가 없도다” (19절)", "나를 죽이려 하면서 율법을 지킨다 하겠느냐"], "size": 17.0}]}, {"type": "keyline", "lines": ["율법의 근본정신은 사랑입니다", "하나님 사랑 · 이웃 사랑"], "size": 27.0}], "notes": ["예수님의 논증이 아주 설득력 있습니다. 상대의 관습을 그대로 가져다 쓰십니다.", "", "유대인들은 안식일에도 할례를 집행했습니다. 생후 8일째 되는 날이 안식일이면 할례 율법이 안식일 율법보다 앞선다고 본 겁니다. 말하자면 율법끼리 충돌할 때 더 근본적인 것을 택한 겁니다.", "", "그러면 예수님의 반문이 성립합니다. 몸의 한 부분을 다루는 할례가 되는데, 사람의 전신을 건전하게 한 일은 왜 안 됩니까(23절).", "", "그리고 19절이 날카롭습니다. '너희 중에 율법을 지키는 자가 없도다. 너희가 어찌하여 나를 죽이려 하느냐.' 살인을 모의하면서 율법 수호자를 자처하고 있었던 겁니다. 충격, 당황, 도전을 받습니다(20절 '당신은 귀신이 들렸도다').", "", "율법사가 '가장 큰 계명이 무엇입니까' 물었을 때 예수님의 답이 하나님 사랑과 이웃 사랑이었습니다. 율법의 기본 정신은 사랑입니다."], "section": "생수이신 예수님"}, {"layout": "CONTENT", "title": "율법주의의 끝", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "cards", "items": [{"tag": "1", "head": "정신이 아니라 조항", "body": ["근본에 집중하지 못하고", "지키기에만 급급합니다"], "foot": ""}, {"tag": "2", "head": "겉만 파악함", "body": ["간만 보고 겉만 압니다", "말씀도 하나님도 이해하지 못합니다"], "foot": ""}, {"tag": "3", "head": "정죄, 그리고 살인", "body": ["극단의 사랑을 보여 줄 분을", "보지 못하고 죽이려 합니다"], "foot": ""}], "headSize": 24.0, "bodySize": 18.0, "cols": 3}, {"type": "keyline", "lines": ["“외모로 판단하지 말고 공의롭게 판단하라”", "— 하나님은 중심을 보시고 공의와 사랑으로 판단하십니다"], "size": 25.0}], "notes": ["율법주의가 어떻게 끝나는지를 이 본문이 보여 줍니다.", "", "그들은 근본 정신에 집중하지 못하고 조항을 지키기에만 급급했습니다. 이것이 율법주의입니다. 그 테두리에 갇힌 사람은 말씀도 하나님도 깊이 이해하지 못합니다. 간만 보고 겉만 파악합니다.", "", "그래서 진짜 사랑의 정신을 말하고 실천하고 극단의 사랑을 보여 줄 예수님을 알아보지 못하고 도리어 죽이려 합니다. 그것이 율법주의의 폐단입니다.", "", "뿌리를 짚어 주십시오. 그들이 율법을 지킨 것은 결국 자기 영광을 구한 일이었습니다. 반대로 예수님은 하나님의 영광을 구하셨기에 사랑을 근거로 일하셨습니다.", "", "24절 '외모로 판단하지 말고 공의롭게 판단하라.' 삼상 16:7 '사람은 외모를 보거니와 나 여호와는 중심을 보느니라'와 함께 읽으십시오.", "", "Q1  외모로 판단하다가 잘못 판단한 경험이 있습니까? 공의로 바르게 판단한 경험은?", "Q2  내 속에, 우리 모임 속에 있는 율법주의는 무엇입니까? 어떤 악영향이 있고, 어떻게 바꿀까요?"], "section": "생수이신 예수님"}, {"layout": "CONTENT", "title": "가르침 앞에서 갈라집니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 7:25~31"], "size": 17.0}, {"type": "rows", "items": [{"tag": "거부 ①", "head": "출신을 안다고 생각했습니다", "body": "“우리는 이 사람이 어디서 왔는지 아노라” — 그리스도는 어디서 오는지 아무도 모른다는데  (27절)"}, {"tag": "거부 ②", "head": "자기들의 율법 지식에 맞지 않았습니다", "body": "말라기 — 갑자기 오신다 (시간의 뜻인데 공간으로 읽음)  ·  미가 — 베들레헴 (맞게 나셨는데 갈릴리로 오해)"}, {"tag": "믿음", "head": "“무리 중의 많은 사람이 예수를 믿고”", "body": "표적과 말씀을 보고 믿었습니다  (31절)"}], "headSize": 24.0, "bodySize": 17.0}, {"type": "keyline", "lines": ["그들이 몰랐던 것은 어디서 왔고 어디로 가는가였습니다"], "size": 26.0}], "notes": ["거부의 이유가 둘입니다.", "", "첫째, 출신입니다. '우리는 이 사람이 어디서 왔는지 아노라.' 나사렛 목수의 아들이라는 걸 안다는 겁니다.", "", "둘째, 자기들의 율법 지식(전통)에 맞지 않았습니다.", "  · 말라기 3:1 — 메시야가 '홀연히' 임하신다. 이것은 시간의 뜻인데 그들은 출처를 알 수 없다는 공간의 뜻으로 읽었습니다.", "  · 미가 5:2 — 베들레헴에서 나신다. 예수님은 정확히 베들레헴에서 나셨습니다. 그런데 갈릴리에서 자라셨기에 갈릴리 출신으로 단정했습니다(41~42절).", "", "아는 것이 오히려 막았습니다. 조금만 알아보면 될 것을 알아보지 않았습니다.", "", "28~29절에서 예수님이 정면으로 답하십니다 — '내가 스스로 온 것이 아니니라. 나를 보내신 이는 참되시니… 나는 그에게서 났고 그가 나를 보내셨음이라.'", "", "30절도 꼭 짚으십시오 — '잡고자 하나 손을 대는 자가 없으니 이는 그의 때가 아직 이르지 아니하였음이러라.' 지난주 그 '때'가 여기도 있습니다.", "", "Q   당신이나 주변 사람들은 구원을 어떻게 받는다고, 예수님을 어떤 분이라고 여깁니까? 참 복음입니까?"], "section": "생수이신 예수님"}, {"layout": "CONTENT", "title": "엇갈린 반응 속에서 두 가지를 더하십니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "cards", "items": [{"tag": "1", "head": "나는 하나님께로부터 와서", "body": ["“내가 그에게서 났고", "그가 나를 보내셨음이라”  28~29절", "“조금 더 있다가", "나를 보내신 이에게로", "돌아가겠노라”  33절"], "foot": ""}, {"tag": "2", "head": "그 배에서", "body": ["“누구든지 목마르거든", "내게로 와서 마시라”  37절", "이는 그를 믿는 자들이", "받을 성령을 가리켜", "말씀하신 것이라  39절"], "foot": ""}], "headSize": 25.0, "bodySize": 17.0, "cols": 2}], "notes": ["7장 후반의 두 메시지입니다.", "", "① From God, to God — 나는 하나님께로부터 왔고 하나님께로 간다.", "   이것이 예수님의 자기 이해의 핵심이고, 8:14에서 다시 나옵니다.", "", "② 생수의 강 — 다음 장에서 자세히 보겠습니다.", "", "39절의 괄호가 중요합니다. '예수께서 아직 영광을 받지 않으셨으므로 성령이 아직 그들에게 계시지 아니하시더라.' 성령 강림은 십자가와 부활과 승천 이후의 일입니다. 지금 예수님은 아직 오지 않은 것을 약속하고 계십니다.", "", "4장 사마리아 여인에게 하신 '생수' 말씀과 연결하십시오. 거기서는 '영원히 목마르지 아니하리라'였고, 여기서는 '흘러나오리라'입니다. 받는 것에서 흘려보내는 것으로 나아갑니다."], "section": "생수이신 예수님"}, {"layout": "CONTENT_DARK", "title": "명절 끝날 곧 큰 날에", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 7:37~39", "lead": "예수께서 서서 외쳐 이르시되", "text": ["“누구든지 목마르거든 내게로 와서 마시라", "나를 믿는 자는 성경에 이름과 같이", "그 배에서 생수의 강이 흘러나오리라”"], "size": 25.0, "notes": ["이는 그를 믿는 자들이 받을 성령을 가리켜 말씀하신 것이라"]}], "notes": ["오늘 7장의 절정입니다. 천천히 읽으십시오.", "", "배경을 꼭 설명해 주셔야 합니다.", "초막절에는 제사장이 실로암 못에서 금 항아리에 물을 길어 와 성전 제단에 붓는 의식이 7일 동안 매일 있었습니다. 백성은 회개하며 성령에 사로잡히기를 구하며 춤을 추었습니다. 광야에서 반석에서 물을 내신 일과, 메시야 시대의 생수를 기억하는 의식입니다.", "", "그 절정의 순간, 명절 끝날 곧 큰 날에 예수님이 서서 외치십니다. '누구든지 목마르거든 내게로 와서 마시라.'", "", "물을 부으며 구하던 바로 그것이 나다라고 선언하신 겁니다. 그 자리에 있던 사람들에게 이보다 더 적확한 비유는 없었습니다.", "", "'서서 외쳐'도 짚으십시오. 랍비는 앉아서 가르칩니다. 서서 외치셨다는 것은 선포입니다.", "", "Q   영적 갈증을 느낄 때는 언제입니까? 그때 어떻게 하십니까? 주님은 어떻게 해 주십니까?"], "section": "생수이신 예수님"}, {"layout": "CONTENT", "title": "반응은 더 갈라집니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 7:40~52"], "size": 17.0}, {"type": "rows", "items": [{"tag": "40절", "head": "“이 사람이 참으로 그 선지자라”", "body": ""}, {"tag": "41절", "head": "“어떤 사람은 그리스도라 하며”", "body": "“어떤 이들은 그리스도가 어찌 갈릴리에서 나오겠느냐”"}, {"tag": "44절", "head": "“그를 잡고자 하나 손을 대는 자가 없었더라”", "body": ""}, {"tag": "46절", "head": "“그 사람이 말하는 것처럼 말한 사람은 이 때까지 없었나이다”", "body": "잡으러 간 아랫사람들의 보고입니다"}], "headSize": 24.0, "bodySize": 17}, {"type": "keyline", "lines": ["믿겠습니까 — 아니면 여전히 목마른 삶이겠습니까"], "size": 28.0}], "notes": ["7장이 갈라짐으로 끝납니다. 43절 '예수로 말미암아 무리 중에서 쟁론이 되니.'", "", "46절이 재밌습니다. 잡으러 간 성전 경비병들이 빈손으로 돌아와서 하는 말 — '그 사람이 말하는 것처럼 말한 사람은 이 때까지 없었나이다.' 체포하러 갔다가 말씀에 붙잡혔습니다.", "", "48~49절에서 바리새인들의 민낯이 드러납니다. '당국자들이나 바리새인 중에 그를 믿는 자가 있느냐. 율법을 알지 못하는 이 무리는 저주를 받은 자로다.' 권위와 학식으로 누릅니다.", "", "그런데 50절에 니고데모가 나옵니다. '우리 율법은 사람의 말을 듣고 그 행한 것을 알기 전에 심판하느냐.' 2과에서 밤에 찾아왔던 그 사람입니다. 조금씩 자라고 있습니다. 그리고 19:39에서 장례를 치릅니다.", "", "여기서 회중에게 직접 물으십시오.", "'여러분은 믿으시겠습니까? 아니면 여전히 의심과 불신과 두려움 속에서 목마른 삶을 살아가시겠습니까?'"], "section": "생수이신 예수님"}, {"layout": "DIVIDER", "title": "용서하시는 예수님", "kicker": "02", "sub": ["음행중에 잡혀온 여자   ·   요한복음 8:1~11"], "ptag": "", "blocks": [], "notes": [], "section": "용서하시는 예수님"}, {"layout": "CONTENT", "title": "빠져나갈 수 없는 덫", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "cmp", "sides": [{"head": "“돌로 치라” 하시면", "items": ["사형 집행권은 로마에 있습니다", "로마법을 어기는 것입니다", "그동안 말씀하신 사랑과도 모순됩니다"], "size": 20.0}, {"head": "“치지 말라” 하시면", "items": ["모세의 율법을 어기는 것입니다", "율법을 무시하는 자가 됩니다", "고발할 조건이 생깁니다"], "size": 20.0}]}, {"type": "keyline", "lines": ["“고발할 조건을 얻고자 하여 예수를 시험함이러라”  (6절)"], "size": 26.0}], "notes": ["먼저 본문 자체에 대해 한마디 해 주시는 게 좋습니다.", "", "7:53~8:11은 가장 오래된 사본들에 없습니다. 후대에 삽입된 것으로 봅니다. 다만 역사적 사실이 아니라는 뜻은 아닙니다. 후대의 편집자가 성령의 감동하심으로, 요한이 기록하지 않은 이 본문을 넣었을 것입니다. 초대교회가 소중히 간직해 온 실제 사건으로 봅니다.", "", "상황을 보십시오. 서기관과 바리새인들이 여인을 끌고 옵니다. 여인에게는 관심이 없습니다. 예수님을 고발할 조건이 목적입니다(6절).", "", "완벽한 덫입니다.", "  · 돌로 치라 하시면 — 사형 집행권은 로마에 있으니 로마법 위반이고, 그동안 말씀하신 사랑과도 모순됩니다.", "  · 치지 말라 하시면 — 모세의 율법을 어기는 것이 됩니다.", "", "그리고 하나 더 짚어 주십시오. 간음은 혼자 할 수 없습니다. '현장에서 잡혔다'면서 남자는 어디 있습니까. 율법은 둘 다 치라고 했습니다(레 20:10). 처음부터 공정한 재판이 아니었습니다."], "section": "용서하시는 예수님"}, {"layout": "CONTENT_DARK", "title": "기가 막힌 한마디", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 8:7~9", "lead": "", "text": ["“너희 중에 죄 없는 자가 먼저 돌로 치라”"], "size": 26.0, "notes": ["그들이 이 말씀을 듣고 양심에 가책을 느껴", "어른으로 시작하여 젊은이까지 하나씩 하나씩 나가고", "오직 예수와 그 가운데 섰는 여자만 남았더라"]}], "notes": ["덫을 피하지 않으십니다. 덫을 뒤집으십니다.", "", "'죄 없는 자가 먼저 돌로 치라.' 율법을 부정하지도, 여인을 변호하지도 않으십니다. 다만 집행자의 자격을 물으십니다.", "", "9절의 묘사가 섬세합니다. '어른으로 시작하여 젊은이까지 하나씩 하나씩 나가고.'", "나이 많은 사람이 먼저 나갔습니다. 살아온 세월이 길수록 돌을 들 수 없었던 겁니다. 양심의 가책, 곧 자신도 죄인임을 인정한 것입니다.", "", "그리고 둘만 남습니다. 아우구스티누스의 유명한 말이 있습니다 — '비참한 자와 자비가 남았다.'", "", "그 자리에서 돌을 던질 자격이 있는 유일한 분이 남으셨다는 것도 꼭 말씀해 주십시오."], "section": "용서하시는 예수님"}, {"layout": "CONTENT_DARK", "title": "나도 너를 정죄하지 아니하노니", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 8:10~11", "lead": "“너를 정죄한 자가 없느냐” “주여 없나이다”", "text": ["“나도 너를 정죄하지 아니하노니", "가서 다시는 죄를 범하지 말라”"], "size": 27.0, "notes": []}], "notes": ["두 문장이 함께 있어야 합니다. 어느 하나만 떼면 복음이 무너집니다.", "", "'나도 너를 정죄하지 아니하노니' — 이것만 있으면 값싼 은혜가 됩니다.", "'다시는 죄를 범하지 말라' — 이것만 있으면 또 다른 율법이 됩니다.", "", "순서도 중요합니다. 용서가 먼저고 변화가 나중입니다. '고치면 용서해 주겠다'가 아니라 '용서했으니 이제 가라'입니다.", "", "예수님은 그 여인을 회개로 이끌기 위해 정죄하지 않으셨습니다.", "", "진정한 회개가 무엇입니까. 죄를 고백하고 다시는 그 죄의 자리에 서지 않는 것입니다.", "", "그리고 율법과 복음의 차이를 정리해 주십시오.", "  율법은 죄인임을 드러내고 처벌의 두려움을 알려 줍니다. 용서와 구원은 알려 주지 않습니다.", "  진정한 구원은 오직 예수님으로부터 나옵니다.", "", "5:14에서 38년 병자에게도 같은 말씀을 하셨다는 점(‘다시는 죄를 범하지 말라’)을 지난주와 연결해 주셔도 좋습니다."], "section": "용서하시는 예수님"}, {"layout": "CONTENT", "title": "땅에 무엇을 쓰셨을까", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "rows", "items": [{"tag": "추측 1", "head": "광포에 쌓인 무리를 진정시키기 위해", "body": "시선을 돌리고 시간을 버신 것"}, {"tag": "추측 2", "head": "그 자리에 온 사람들의 이름", "body": "생명책에 기록되지 아니할 이름이라는 설"}, {"tag": "사실", "head": "무엇을 쓰셨는지 성경은 말하지 않습니다", "body": "두 번 몸을 굽히셨다는 것만 기록되어 있습니다  (6절, 8절)"}], "headSize": 25.0, "bodySize": 19.0}, {"type": "keyline", "lines": ["관상기도 — 이 장면 속 한 사람이 되어 보십시오"], "size": 26.0}], "notes": ["6절과 8절, 두 번 몸을 굽혀 손가락으로 땅에 쓰셨습니다. 무엇을 쓰셨는지는 전혀 알 수 없습니다. 모르는 것은 모른다고 하시는 게 좋습니다.", "", "흔한 추측 둘을 소개하는 정도로 가볍게 다루십시오.", "  · 흥분한 무리를 진정시키기 위해 시선을 돌리고 시간을 버셨다는 설", "  · 거기 온 사람들의 이름을 쓰셨다는 설 (생명책에 기록되지 않을 이름)", "", "관상기도로 제안하시면 은혜가 깊습니다.", "  이 장면에 한 인물이 되어 들어가 보라고 하십시오.", "  · 여인 — 끌려 나와 가운데 세워진 사람. 들려온 그 말씀.", "  · 돌을 든 사람 — 어른부터 하나씩 떠나는 그 걸음.", "  · 구경하던 사람 — 아무 말 없이 지켜본 자리.", "  · 예수님 곁 — 몸을 굽히신 그분 옆에 앉아서.", "", "어느 인물로 들어가든 예수님의 사랑과 용서와 은혜와 구원을 경험할 수 있습니다.", "", "Q   우리가 정죄하는 이유는 무엇입니까? 죄를 고백하면 예수님은 어떻게 하실까요?"], "section": "용서하시는 예수님"}, {"layout": "SHARE", "title": "내려놓은 돌", "kicker": "소그룹 나눔 Ⅱ", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "q1", "lines": ["요즘 내가 손에 들고 있는", "돌 하나는 무엇입니까?"], "size": 40.0}, {"type": "free", "name": "q2", "lines": ["이름은 말하지 않습니다. 그 마음만 꺼내 보십시오."], "size": 23.0}, {"type": "free", "name": "ref", "lines": ["요한복음 8:7  ·  너희 중에 죄 없는 자가 먼저 돌로 치라"], "size": 17.0}, {"type": "free", "name": "guide", "lines": ["조장이 먼저  ·  1인 1분 30초  ·  전체 8분"], "size": 17.0}], "notes": ["용서 단락이 끝난 자리, 강의의 절반쯤에서 끊습니다.", "", "진행", "  · '이름은 말하지 않습니다'를 반드시 먼저 말해 주십시오. 그 한마디가 입을 열게 합니다.", "  · 조장이 먼저 30초. 그 길이가 그 조의 기준이 됩니다.", "  · 8분 타이머. 전체 나눔은 1~2명, 1분으로 끊으십시오. 여기서 늘어지면 뒤의 9장·10장이 통째로 밀립니다.", "", "의도", "  '누구를 정죄하십니까'라고 물으면 아무도 손을 들지 않습니다.", "  '손에 든 돌'로 물으면 다릅니다. 누구에게나 하나쯤 있고, 자기만 압니다.", "  그리고 9절처럼 어른부터 먼저 내려놓았다는 점을 기억하게 하십시오. 오래 살수록 자기 죄를 더 아는 법입니다.", "", "마무리 한마디", "  그 자리에서 돌을 던질 자격이 있는 유일한 분이 남으셨습니다. 그런데 그분이 던지지 않으셨습니다.", "  오늘 그 돌을 내려놓고 가시라고 권해 주십시오."], "section": "용서하시는 예수님"}, {"layout": "DIVIDER", "title": "빛이신 예수님", "kicker": "03", "sub": ["나는 세상의 빛이다  ·  나는 위에서 났다   ·   요한복음 8:12~30"], "ptag": "", "blocks": [], "notes": [], "section": "빛이신 예수님"}, {"layout": "CONTENT_DARK", "title": "나는 세상의 빛이니", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 8:12", "lead": "", "text": ["“나는 세상의 빛이니", "나를 따르는 자는 어둠에 다니지 아니하고", "생명의 빛을 얻으리라”"], "size": 28.0, "notes": []}], "notes": ["일곱 자기선언 중 두 번째입니다. 3과의 '나는 생명의 떡이다' 다음입니다.", "", "배경을 덧붙이시면 좋습니다. 초막절에는 성전 여인의 뜰에 거대한 등대 네 개를 밝혀 예루살렘 전체가 환했습니다. 광야의 불기둥을 기념하는 의식입니다. 그 불이 꺼진 직후에 '나는 세상의 빛이니' 하신 겁니다.", "", "앞 장의 생수와 똑같은 구조입니다. 명절의 상징을 자기에게 적용하십니다.", "", "세 마디를 하나씩 풀어 주십시오 — 다음 장에서 정리합니다."], "section": "빛이신 예수님"}, {"layout": "CONTENT", "title": "세 마디의 뜻", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 8:12"], "size": 17.0}, {"type": "rows", "items": [{"tag": "따르는 자", "head": "구원을 넘어 제자로서 지속적으로 따르는 것", "body": "한 번의 결심이 아니라 따라가는 삶입니다"}, {"tag": "어둠에 다님", "head": "어둠은 세상입니다", "body": "세상이나 육신을 좇으며 사는 것"}, {"tag": "생명의 빛", "head": "1차로는 구원, 2차로는 구원의 완성까지", "body": "어두운 세상에서 영생으로 인도하시는 분"}], "headSize": 25.0, "bodySize": 19.0}, {"type": "keyline", "lines": ["빛은 어둠을 몰아내고, 길을 보여 줍니다"], "size": 27.0}], "notes": ["'세상의 빛'의 두 기능을 짚으십시오.", "  · 몰아냄 — 어둠이 있는 곳에 빛이 들어오면 어둠은 사라집니다. 싸우지 않습니다.", "  · 인도함 — 빛이 있어야 길이 보입니다. 1:5에서 이미 본 주제입니다.", "", "'나를 따르는 자'의 헬라어는 현재분사입니다. 계속 따르는 사람입니다. 한 번 결심한 사람이 아니라 지금도 따라가고 있는 사람입니다.", "", "'생명의 빛을 얻으리라' — 가지는 것이 아니라 얻는 것, 받는 것입니다. 내가 빛을 내는 게 아니라 빛이신 분을 따라가며 그 빛 안에 있는 겁니다."], "section": "빛이신 예수님"}, {"layout": "CONTENT", "title": "“네 증언은 참되지 아니하도다”", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 8:13~20"], "size": 17.0}, {"type": "rows", "items": [{"tag": "그들", "head": "증인이 둘은 있어야 한다 — 네 말은 무효다", "body": "율법 조항을 들어 막아섭니다  (신 19:15)"}, {"tag": "예수님", "head": "“내가 나를 위하여 증언하여도 내 증언이 참되니”", "body": "“나는 내가 어디서 오며 어디로 가는 것을 알거니와 너희는 알지 못하느니라”"}, {"tag": "증인", "head": "나와 나를 보내신 아버지 — 둘입니다", "body": "하나님 · 세례 요한 · 표적까지 이미 증언했지만 그들은 거부합니다"}], "headSize": 24.0, "bodySize": 18.0}, {"type": "keyline", "lines": ["인정할 이유보다 거부할 이유를 찾고 있었기 때문입니다"], "size": 27.0}], "notes": ["5:31에서 예수님은 '내가 만일 나를 위하여 증언하면 내 증언은 참되지 아니하되'라 하셨습니다. 여기 8:14에서는 '내가 나를 위하여 증언하여도 내 증언이 참되니'라 하십니다. 모순처럼 보이지만 아닙니다.", "", "5장은 인간의 관점에서 다른 증언이 필요함을 인정하신 것이고, 8장은 사실 자체를 말씀하신 것입니다. 당신의 증언이 참되지 않다가 아니라, 사람들의 기준도 아신다는 뜻입니다.", "", "예수님의 증언이 참된 이유 — 본인이 어디서 와서 어디로 가는지 아시기 때문입니다(14절). 하나님께로부터 오는 모든 것은 참이고, 참이신 하나님이 함께하시니 그 말씀도 참이며, 하나님도 그 말씀이 참임을 증언하십니다(18절).", "", "사람의 판단이 참이 아닌 이유는 15절에 있습니다 — '너희는 육체를 따라 판단하나.' 외적으로 판단하기 때문입니다.", "", "결론을 분명히 하십시오. 예수님의 말씀은 사람의 반응과 비판에 관계없이 진리입니다. 그러므로 말씀은 연구 대상이 아니라 순종 대상입니다.", "", "20절도 짚으십시오. 이 말씀을 헌금함 앞에서 하셨습니다. 산헤드린 공의회와 가까운, 가장 위험한 자리입니다. 그런데 '잡는 사람이 없으니 이는 그의 때가 아직 이르지 아니하였음이러라.'", "", "Q   당신은 누구를 판단하고 있습니까? 15절에서 예수님은 '나는 아무도 판단하지 아니하노라' 하셨습니다."], "section": "빛이신 예수님"}, {"layout": "CONTENT", "title": "“너희는 아래에서 났고 나는 위에서 났으며”", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 8:21~28"], "size": 17.0}, {"type": "cards", "items": [{"tag": "1", "head": "죄 가운데서 죽는다는 말", "body": ["믿지 않고 세상에 속해 살다가", "메시야를 알지 못한 채", "죽는다는 뜻입니다"], "foot": ""}, {"tag": "2", "head": "“네가 누구냐”", "body": ["“나는 처음부터", "너희에게 말하여 온 자니라”", "— 3:13과 같은 선언입니다"], "foot": ""}, {"tag": "3", "head": "“인자를 든 후에”", "body": ["3:14의 놋뱀과 함께", "십자가를 가리킵니다"], "foot": ""}], "headSize": 23.0, "bodySize": 18.0, "cols": 3}, {"type": "keyline", "lines": ["예수님은 어디서 오셨고 어디로 가시는지 아셨습니다", "유대인들은 그 말씀을 끝내 깨닫지 못했습니다"], "size": 25.0}], "notes": ["21~28절입니다.", "", "21절 '내가 가리니 너희가 나를 찾다가 너희 죄 가운데서 죽겠고.' 유대인들은 자결하려는가 보다 합니다(22절). 완전히 다른 차원의 말을 육적으로 듣습니다.", "", "'죄 가운데서 죽는다'는 말의 뜻을 분명히 해 주십시오 — 믿지 않고, 세상에 속해 살다가, 메시야를 알지 못한 채 죽는다는 뜻입니다.", "", "25절 '네가 누구냐'는 물음에 '나는 처음부터 너희에게 말하여 온 자니라' 하십니다. 3:13의 '하늘에서 내려온 자', 8:23의 '위에서 났다'와 같은 선언입니다.", "", "28절 '너희가 인자를 든 후에 내가 그인 줄을 알고' — 3:14 놋뱀 말씀과 함께 십자가를 가리킵니다. 들림(ὑψόω)은 들어 올려짐이자 높아짐입니다. 요한은 이 단어를 이중으로 씁니다.", "", "그리고 29절이 오늘의 보석입니다. 다음 장에서 따로 봅니다."], "section": "빛이신 예수님"}, {"layout": "CONTENT_DARK", "title": "나를 혼자 두지 아니하셨느니라", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 8:29", "lead": "", "text": ["“나를 보내신 이가 나와 함께 하시도다", "나는 항상 그가 기뻐하시는 일을 행하므로", "나를 혼자 두지 아니하셨느니라”"], "size": 27.0, "notes": []}], "notes": ["여기서 잠깐 멈추십시오. 오늘 적용의 핵심 중 하나입니다.", "", "예수님의 모든 일은 하나님의 뜻 안에 있었습니다. '나는 항상 그가 기뻐하시는 일을 행하므로.'", "", "그중 가장 기뻐하신 일이 무엇이었을까요. 십자가입니다. 인류와 만물의 구원이 거기서 이루어졌습니다.", "", "그리고 결과를 보십시오 — '나를 혼자 두지 아니하셨느니라.'", "하나님이 기뻐하시는 일을 할 때의 유익은 하나님이 함께하심입니다. 그 이상의 유익이 없습니다.", "", "30절 '이 말씀을 하시매 많은 사람이 믿더라.' 이 믿은 사람들에게 하신 말씀이 바로 다음 단락(8:31~)입니다.", "", "Q   우리 삶 가운데 하나님께서 기뻐하시는 것은 무엇입니까? 그래서 함께하셨고 유익했던 경험이 있습니까?"], "section": "빛이신 예수님"}, {"layout": "DIVIDER", "title": "참 자녀가 되게 하시는 예수님", "kicker": "04", "sub": ["진리가 너희를 자유롭게 하리라   ·   요한복음 8:31~59"], "ptag": "", "blocks": [], "notes": [], "section": "참 자녀가 되게 하시는 예수님"}, {"layout": "CONTENT_DARK", "title": "참 제자", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 8:31~32", "lead": "자기를 믿은 유대인들에게 이르시되", "text": ["“너희가 내 말에 거하면 참으로 내 제자가 되고", "진리를 알지니", "진리가 너희를 자유롭게 하리라”"], "size": 27.0, "notes": []}], "notes": ["30절에서 많은 사람이 믿었습니다. 그 믿은 사람들에게 하신 말씀입니다. 믿음이 끝이 아니라 시작이라는 뜻입니다.", "", "'거하면(μείνητε)' — 머물다, 계속 있다. 15장 포도나무의 '거하라'와 같은 단어입니다. 말씀을 이해하고 순종하며 그 안에 머무는 것입니다.", "", "거했을 때의 유익이 둘입니다 — 진리를 알고, 그 진리 안에서 자유케 됩니다.", "", "순서를 짚으십시오. 자유가 먼저가 아닙니다. 거함 → 제자 됨 → 진리를 앎 → 자유. 오늘날 사람들은 자유를 먼저 가지려 합니다. 성경은 반대 순서를 말합니다."], "section": "참 자녀가 되게 하시는 예수님"}, {"layout": "CONTENT", "title": "신앙은 단계로 자랍니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["질문 32"], "size": 17.0}, {"type": "flow", "items": [{"head": "믿음", "body": ["예수님에 대한", "믿음"]}, {"head": "결심", "body": ["말씀을 알고", "행하기로 결심"]}, {"head": "순종", "body": ["충돌할 때에도", "순종"]}]}, {"type": "keyline", "lines": ["순종하지 못하게 하는 모든 얽매임으로부터", "해방되는 것 — 그것이 자유입니다"], "size": 27.0}], "notes": ["믿음에서 제자의 단계로 나아가는 길을 설명하신 겁니다.", "", "1단계 — 예수님에 대한 믿음. 대상과 그 도에 대한 믿음입니다.", "2단계 — 말씀을 알고 행하도록 결심하는 단계.", "3단계 — 내 생각과 충돌할 때에도 순종하는 단계.", "", "3단계가 핵심입니다. 내 뜻과 말씀이 맞을 때 따르는 건 누구나 합니다. 충돌할 때 따르는 것이 제자입니다.", "", "그리고 거기서 자유가 옵니다. 순종하지 못하게 붙잡고 있던 모든 얽매임에서 풀려나는 것, 그것이 요한복음이 말하는 자유입니다.", "", "Q   나는 각 단계 중 어디에 있습니까? 나는 참 제자입니까? 순종하고 있습니까? 순종하지 못하는 부분은 무엇입니까?"], "section": "참 자녀가 되게 하시는 예수님"}, {"layout": "CONTENT", "title": "“우리가 남의 종이 된 적이 없거늘”", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 8:33~36"], "size": 17.0}, {"type": "rows", "items": [{"tag": "반응", "head": "아브라함의 자손인데 왜 자유가 필요한가", "body": "자신이 (죄의) 종이라는 것을 이해하지 못합니다"}, {"tag": "근거", "head": "혈통과 전통에 대한 자부심", "body": "할례받은 자는 지옥에 가지 않는다고 확신했습니다"}, {"tag": "기준", "head": "종이냐 자유인이냐는 혈통이 아닙니다", "body": "“죄를 범하는 자마다 죄의 종이라”  (34절)"}, {"tag": "원천", "head": "“아들이 너희를 자유롭게 하면 참으로 자유로우리라”", "body": "자유의 원천은 하나님의 아들이십니다  (36절)"}], "headSize": 23.0, "bodySize": 16.0}, {"type": "keyline", "lines": ["우리 기준이 아니라 예수님의 기준으로 봐야 합니다"], "size": 26.0}], "notes": ["33절의 반응이 역사적으로도 재미있습니다. '우리가 아브라함의 자손이라 남의 종이 된 적이 없거늘.' 애굽에서 430년, 바벨론 포로 70년, 지금은 로마의 지배 아래 있으면서 하는 말입니다. 혈통에 대한 자부심이 사실까지 덮었습니다.", "", "그들은 전통을 너무도 중요하게 여겼습니다. 안식일 치유 논쟁이 그랬습니다. 그래서 예수님에 관한 진실을 볼 수 없었습니다.", "", "우리 기준으로 바라봐선 안 됩니다. 예수님의 기준으로 봐야 합니다.", "", "34절 — 종과 자유인의 기준은 혈통이 아니라 죄를 범하는지 여부입니다.", "35~36절 — 죄에서 자유롭게 되는 원천은 하나님의 아들이십니다. 종은 영원히 집에 거하지 못하되 아들은 영원히 거합니다.", "", "정리 — 예수님으로 말미암아 우리가 죄의 종에서 자유케 되고, 죄를 이길 수 있게 되며, 그러기 위해 우리는 말씀에 거해야 합니다(31절).", "", "Q   '죄의 종이 아니다'라는 것이 매일의 죄와의 전투에서 어떤 의미입니까? 말씀으로 죄를 이겼던 경험이 있습니까?"], "section": "참 자녀가 되게 하시는 예수님"}, {"layout": "CONTENT", "title": "소속이 행동을 결정합니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 8:37~47"], "size": 17.0}, {"type": "cmp", "sides": [{"head": "예수님  (42절)", "items": ["근원 — 하나님", "내용 — 사랑", "성격 — 진리"], "size": 20.0}, {"head": "유대인  (44절)", "items": ["근원 — 마귀", "내용 — 살인", "성격 — 거짓"], "size": 20.0}]}, {"type": "keyline", "lines": ["우리의 행동이 곧 우리의 영적 상태를 보여 줍니다"], "size": 27.0}], "notes": ["44절은 성경에서 가장 센 말씀 중 하나입니다. '너희는 너희 아비 마귀에게서 났으니… 그는 처음부터 살인한 자요 진리가 그 속에 없으므로… 거짓말쟁이요 거짓의 아비가 되었음이라.'", "", "대조를 표로 정리해 주십시오.", "  예수님 — 근원 하나님 / 내용 사랑 / 성격 진리", "  유대인 — 근원 마귀 / 내용 살인 / 성격 거짓", "", "원리는 이것입니다. 우리의 소속이 행동과 내용과 성격을 규정합니다. 예수님께 속한다면 하나님이 기뻐하시는 진리의 사랑을 행하고, 마귀에게 속한다면 거짓으로 사람들의 영과 육을 죽이는 일을 하게 됩니다.", "", "여기서 꼭 덧붙여 주십시오.", "  우리는 하나님께 속해 있습니다. 하지만 간헐적으로 세상과 권세 잡은 자에게 마음을 확 내줄 때가 있습니다. 미혹받을 때가 있습니다. 추호라도, 순간이라도, 어떤 틈바구니라도 내어주지 않는 것이 필요합니다.", "", "그리고 말에 대해 경고해 주십시오.", "  정죄의 말, 판단과 심판의 말이 다른 이들의 영혼을 죽이고 있습니다. 무심코 던진 말이 상대방의 마음을 후벼 파고 평생의 족쇄가 되어 그의 삶을 옭아맬 수도 있습니다.", "", "Q   지난 한 주간 내 행동은 어땠습니까? 내 영적 상태는? 개선책은?"], "section": "참 자녀가 되게 하시는 예수님"}, {"layout": "CONTENT", "title": "하나님과 예수님, 네 가지 관계", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 8:48~55"], "size": 17.0}, {"type": "rows", "items": [{"tag": "49절", "head": "예수님은 하나님을 아버지로 공경하십니다", "body": ""}, {"tag": "50절", "head": "하나님은 예수님의 영광을 구하십니다", "body": "“나는 내 영광을 구하지 아니하나 구하고 판단하시는 이가 계시니라”"}, {"tag": "54절", "head": "하나님은 예수님께 영광을 돌리십니다", "body": "“내게 영광을 돌리시는 이는 내 아버지시니”"}, {"tag": "55절", "head": "예수님은 하나님을 아시고 그 말씀을 지키십니다", "body": ""}], "headSize": 24.0, "bodySize": 17}, {"type": "keyline", "lines": ["이 관계가 우리의 영적 생활에도 그대로 적용됩니다"], "size": 27.0}], "notes": ["예수님은 철저히 하나님 중심이셨습니다. 하나님을 정확히 아시고, 공경하시고, 기뻐하시는 일을 하셨습니다. 그리고 하나님은 그분과 함께하셨고 그분께 영광을 돌리셨습니다. 이 영광은 세상의 그 어떤 것과도 비교할 수 없습니다.", "", "이 관계가 우리에게 그대로 적용되어야 합니다. 우리는 하나님을 알고, 공경하고, 그분이 기뻐하시는 뜻대로 행해야 합니다. 그럴 때 하나님은 우리와 늘 함께하시고 우리에게 영광을 돌리십니다.", "", "Q   하나님을 더 잘 아는 길은 무엇입니까? 더 공경하는 길은? 기뻐하시게 하는 길은?"], "section": "참 자녀가 되게 하시는 예수님"}, {"layout": "CONTENT_DARK", "title": "아브라함이 나기 전부터", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 8:58~59", "lead": "", "text": ["“진실로 진실로 너희에게 이르노니", "아브라함이 나기 전부터 내가 있느니라”"], "size": 28.0, "notes": ["그들이 돌을 들어 치려 하거늘 예수께서 숨어 성전에서 나가시니라"]}], "notes": ["8장의 절정이자 가장 분명한 자기 선언입니다.", "", "'아브라함이 나기 전부터 내가 있느니라' — 헬라어로 에고 에이미(ἐγώ εἰμι)입니다. 출애굽기 3:14에서 하나님이 모세에게 밝히신 이름, '나는 스스로 있는 자'와 같은 표현입니다.", "", "'있었느니라'가 아니라 '있느니라'인 것도 보십시오. 과거형이 아니라 현재형입니다. 시간 밖에 계신 분의 말투입니다.", "", "유대인들이 즉시 돌을 듭니다. 오해한 게 아닙니다. 정확히 알아들었습니다. 신성모독으로 여긴 겁니다.", "", "56절도 함께 — '너희 조상 아브라함은 나의 때 볼 것을 즐거워하다가 보고 기뻐하였느니라.'", "", "그런데 돌을 피해 나가십니다. 또 '때'입니다. 아직 아닙니다."], "section": "참 자녀가 되게 하시는 예수님"}, {"layout": "DIVIDER", "title": "보게 하시는 예수님", "kicker": "05", "sub": ["날 때부터 맹인 된 사람   ·   요한복음 9장"], "ptag": "", "blocks": [], "notes": [], "section": "보게 하시는 예수님"}, {"layout": "CONTENT_DARK", "title": "9장에는 두 종류의 맹인이 나옵니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "stmt", "text": ["눈먼 사람은 눈을 뜨고", "본다는 사람은 눈이 멉니다"], "size": 34.0, "sub": ["육적 맹인은 영과 육이 다 열리고,", "영적 맹인은 그 사실 자체를 인정하지 않습니다"], "ref": ""}, {"type": "keyline", "lines": ["교만 · 편견 · 율법주의에 갇힌 채로"], "size": 27.0}], "notes": ["9장 전체의 구조를 먼저 보여 주고 들어가십시오. 이게 지도입니다.", "", "두 종류의 맹인이 나옵니다 — 육적 맹인과 영적 맹인입니다.", "", "진짜 맹인은 눈이 뜨입니다. 육적으로도, 영적으로도. 하지만 영적 맹인은 그 사람의 이야기를 믿지 않습니다. 사실임에도, 팩트임에도 말입니다.", "", "왜 그렇습니까. 자신이 맹인이라는 사실을 인정하고 싶지 않기 때문입니다. 교만과 편견과 율법주의에 갇혀서 말입니다.", "", "그리하여 영적 맹인이 치유되고 회복된 사람을 핍박하는 내용이 나옵니다. 단지 안식일에 고쳤다는 규정과 형식에만 갇혀서요.", "", "그런데 그 사람은 출교의 위험을 무릅쓰고 영적 사실을 인정하고 증언합니다. 오늘 9장은 그 한 사람의 성장기이기도 합니다."], "section": "보게 하시는 예수님"}, {"layout": "CONTENT_DARK", "title": "누구의 죄로 인함이니이까", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 9:2~3", "lead": "제자들이 물어 이르되 — 자기니이까 그의 부모니이까", "text": ["“이 사람이나 그 부모의 죄로 인한 것이 아니라", "그에게서 하나님이 하시는 일을", "나타내고자 하심이라”"], "size": 25.0, "notes": []}], "notes": ["제자들의 질문이 당시의 상식이었습니다. 불행은 죄의 결과라는 생각입니다. 바리새인들도 똑같이 생각했습니다(34절 '네가 온전히 죄 가운데서 나서').", "", "제자들과 바리새인들이 전통에 근거해 잘못된 판단을 내린 겁니다. 우리도 외모로 판단하기에 잘못 판단할 가능성이 많습니다.", "", "그런데 질문 자체가 잘못됐습니다. '누구 때문입니까'는 과거를 묻는 질문이고, 예수님은 목적으로 답하십니다. '하나님이 하시는 일을 나타내고자 하심이라.'", "", "5:14과 비교해 주십시오. 거기서는 '다시는 죄를 범하지 말라' 하셨습니다. 그러면 죄와 고난의 관계는 어떤 결론일까요.", "연관될 수도 있고, 아닐 수도 있습니다. 성급한 일반화의 오류를 범하지 마십시오. 욥의 친구들이 그랬습니다.", "", "5절과도 연결됩니다 — '내가 세상에 있는 동안에는 세상의 빛이로라.' 8:12의 선언을 이제 행동으로 보이십니다. 눈을 뜨게 하여 빛을 보게 하심으로요.", "", "Q   당신이 남을 잘못 판단한 경우는 언제였습니까?"], "section": "보게 하시는 예수님"}, {"layout": "CONTENT", "title": "진흙을 바르고 실로암에 가라", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 9:6~7"], "size": 17.0}, {"type": "rows", "items": [{"tag": "방법", "head": "침을 뱉어 진흙을 이겨 눈에 바르심", "body": "오히려 더 안 보이게 만드신 셈입니다"}, {"tag": "명령", "head": "“실로암 못에 가서 씻으라”", "body": "실로암은 번역하면 ‘보냄을 받았다’는 뜻입니다"}, {"tag": "반응", "head": "“이에 가서 씻고 밝은 눈으로 왔더라”", "body": "묻지 않고 갔습니다 — 순종으로 믿음을 드러냈습니다"}], "headSize": 25.0, "bodySize": 19.0}, {"type": "keyline", "lines": ["보이지 않는 채로 걸어가야 하는 거리가 있습니다"], "size": 26.0}], "notes": ["치유 방식이 특이합니다. 말씀 한마디로도 되실 분이 진흙을 이겨 바르십니다. 오히려 더 안 보이게 만드신 셈입니다.", "", "그리고 실로암까지 가라 하십니다. 성전에서 실로암 못까지는 꽤 됩니다. 눈에 진흙을 바른 채로, 사람들의 시선을 받으며 걸어가야 했습니다.", "", "'실로암'의 뜻을 요한이 굳이 번역해 둡니다 — '보냄을 받았다'. 요한복음에서 '보내심을 받은 이'는 예수님이십니다. 그러니 실로암에서 씻으라는 것은 예수님께 가서 씻으라는 뜻이 됩니다.", "", "그 사람은 묻지 않고 갔습니다. 순종으로 믿음을 드러낸 것입니다. 아직 예수님이 누구신지도 모를 때였습니다(12절 '알지 못하노라').", "", "Q   하나님의 능력을 신뢰하기 어려운 때는 언제입니까? 그때 믿음을 어떻게 드러내십니까?", "   — 상황이 안 좋게 흘러가도 고백하고, 선포하고, 그럼에도 불구하고 애타게 부르짖는 것입니다."], "section": "보게 하시는 예수님"}, {"layout": "CONTENT", "title": "표적을 표적으로 보지 못합니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 9:13~34"], "size": 17.0}, {"type": "cmp", "sides": [{"head": "바리새인", "items": ["의의 기준은 율법 준수입니다", "안식일에 어긋난 행적에만 집중합니다", "부모를 불러 캐묻고, 두 번 불러 추궁합니다", "“우리는 모세의 제자라”  (28절)"], "size": 17.0}, {"head": "고침받은 사람", "items": ["“선지자니이다”  (17절)", "“이 사람이 하나님께로부터 오지 아니하였으면 아무 일도 할 수 없으리이다”  (33절)", "출교의 위험을 무릅쓰고 증언합니다"], "size": 17.0}]}, {"type": "keyline", "lines": ["편견은 잘못된 판단으로 이끌고,", "명백한 사실조차 깨닫지 못하게 만듭니다"], "size": 25.0}], "notes": ["바리새인의 의의 기준은 율법 준수이고, 예수님의 기준은 믿음입니다. 출발이 다르니 결론이 다릅니다.", "", "17절 — 고침받은 사람은 적어도 선지자로 고백합니다. 이유는 자기 눈을 뜨게 하신 표적 때문입니다.", "", "표적의 의미가 무엇입니까. 그 표적을 행하신 이가 하나님께로부터 오신 분임을 깨닫게 하는 것입니다.", "그런데 바리새인들은 표적을 표적으로 인식하지 않습니다. 믿지 않습니다. 표적 속에 담긴 의미를 파악하기보다 안식일 규정에 어긋난 행적에만 집중합니다.", "", "그 편견이 잘못된 판단으로 이끌었고, 명백한 사실을 깨닫지 못하게 했습니다.", "", "22절의 무게도 짚으십시오. 부모가 입을 다문 이유 — '예수를 그리스도로 시인하는 자는 출교하기로 결의하였으므로.' 출교는 공동체로부터의 완전한 배제입니다. 생계와 인간관계가 모두 끊깁니다.", "", "31절도 중요합니다 — '하나님이 죄인의 말을 듣지 아니하시고 경건하여 그의 뜻대로 행하는 자의 말은 들으시는 줄을 우리가 아나이다.' 기도 응답의 조건을 말합니다. 회개와 순종입니다.", "", "Q   일반적인 편견에는 어떤 것이 있습니까? 내가 가진 편견은? 그로 인해 실수한 적은? 어떻게 바꿀까요?"], "section": "보게 하시는 예수님"}, {"layout": "CONTENT_DARK", "title": "한 가지 아는 것은", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 9:25", "lead": "", "text": ["“그가 죄인인지 내가 알지 못하나", "한 가지 아는 것은", "내가 맹인으로 있다가 지금 보는 그것이니이다”"], "size": 28.0, "notes": []}], "notes": ["신학 논쟁에 끌려들어가지 않습니다. 아는 것만 말합니다.", "", "'그가 죄인인지 내가 알지 못하나' — 모르는 건 모른다고 합니다.", "'한 가지 아는 것은' — 아는 건 분명히 말합니다.", "'내가 맹인으로 있다가 지금 보는 그것' — 자기에게 일어난 일입니다.", "", "이것이 간증의 본질입니다. 나는 신학을 다 알지 못합니다. 그러나 내게 일어난 일은 압니다. 그 누구도 그것을 반박할 수 없습니다.", "", "27절의 배짱도 좋습니다 — '내가 이미 일렀어도 듣지 아니하고 어찌하여 다시 듣고자 하나이까 당신들도 그의 제자가 되려 하나이까.' 추궁당하던 사람이 도리어 전도합니다. 그래서 쫓겨납니다(34절).", "", "그의 고백이 자라는 과정을 추적해 주시면 아주 좋습니다.", "  11절 '예수라 하는 그 사람'", "  17절 '선지자니이다'", "  33절 '하나님께로부터 오신 분'", "  38절 '주여 내가 믿나이다' 하고 절하는지라", "핍박받을수록 고백이 또렷해집니다."], "section": "보게 하시는 예수님"}, {"layout": "CONTENT", "title": "쫓겨난 뒤에 찾아오셨습니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 9:35~38"], "size": 17.0}, {"type": "rows", "items": [{"tag": "왜 찾아오셨나", "head": "그에게 믿음을 주시기 위해서입니다", "body": "선지자로만 알던 그가 메시야를 알고 구원에 이르도록"}, {"tag": "왜 그때였나", "head": "말뿐이 아닌 행동과 결단을 보기 원하셨습니다", "body": "핍박받을 때가 아니라 출교당한 뒤에 오십니다"}, {"tag": "결과", "head": "“주여 내가 믿나이다” 하고 절하는지라", "body": "표적에 머물지 않고 믿음으로 나아갑니다"}], "headSize": 25.0, "bodySize": 18.0}, {"type": "keyline", "lines": ["쫓겨난 자리에서 예수님을 만났습니다"], "size": 27.0}], "notes": ["35절 — '예수께서 그들이 그 사람을 쫓아냈다 하는 말을 들으셨더니 그를 만나사.' 찾아가셨습니다.", "", "왜 찾아오셨습니까. 그에게 믿음을 주시기 위해서입니다. 그는 예수님을 선지자로 알고 있었습니다. 더 정확히 알기를 원하셨습니다. 그래서 메시야이심을 알리시고, 믿음을 통한 구원이라는 영광으로 그를 초대하십니다.", "", "표적은 표적 자체에 머물러선 안 되고 구원에 이르는 믿음으로 나아가야 합니다.", "", "그런데 왜 그때였을까요. 바리새인들에게 시달릴 때는 오지 않으시고 출교당하고 나서 오십니다. 말뿐이 아닌 행동과 결단이 따른 모습을 보기 원하셨기 때문입니다.", "", "이 대목은 목회적으로 깊이 다루실 수 있습니다.", "", "Q   하나님의 개입이 너무 늦었다고 여겼던 적이 있습니까? 그 기다림이 어떤 도움이었습니까, 혹은 어떤 아픔이었습니까?", "Q   하나님이 나를 버리셨다거나 침묵하신다고 생각하는 이에게 뭐라고 말하시겠습니까?", "   — 고난과 고통이야말로 주님을 더 알고 경험하는 길이라고 말해 주십시오."], "section": "보게 하시는 예수님"}, {"layout": "CONTENT_DARK", "title": "내가 심판하러 이 세상에 왔으니", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 9:39~41", "lead": "", "text": ["“보지 못하는 자들은 보게 하고", "보는 자들은 맹인이 되게 하려 함이라”"], "size": 25.0, "notes": ["“우리도 맹인인가”", "“너희가 맹인이 되었더라면 죄가 없으려니와 본다고 하니 너희 죄가 그대로 있느니라”"]}], "notes": ["9장 전체의 결론입니다. 두 부류를 분명히 정리해 주십시오.", "", "보지 못하는 자 — 자기 무능과 연약을 인정하고 예수님을 붙들고 신뢰하는 자.", "  → 보게 됩니다. 육적 맹인이 영과 육이 다 정상이 됩니다.", "", "보는 자 — 자기 의로 살아가는 자, 스스로 정상이라 여기는 교만한 자.", "  → 맹인이 됩니다. 육적으로는 멀쩡한데 영적 맹인이 됩니다.", "", "41절이 결정타입니다. '너희가 맹인이 되었더라면 죄가 없으려니와 본다고 하니 너희 죄가 그대로 있느니라.'", "", "맹인임을 인정했더라면 예수님을 찾고 신뢰하고 붙들어서 죄 사함을 받았을 텐데, 본다고 하니, 자신으로 충분하다고 하니 죄 사함을 받지 못하는 것입니다.", "", "진정한 구원은 보지 못하는 자에게 있습니다.", "", "Q   예수님을 통해 보지 못하던 것을 보게 된 것은 무엇입니까? (영적 세계, 구원의 길…)", "Q   아직 잘 보지 못하는 것은 무엇입니까?"], "section": "보게 하시는 예수님"}, {"layout": "DIVIDER", "title": "선한 목자이신 예수님", "kicker": "06", "sub": ["목자 · 문 · 선한 목자  ·  나와 아버지는 하나이니라   ·   요한복음 10장"], "ptag": "", "blocks": [], "notes": [], "section": "선한 목자이신 예수님"}, {"layout": "CONTENT", "title": "세 가지로 말씀하십니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 10:1~18"], "size": 17.0}, {"type": "cards", "items": [{"tag": "1", "head": "양의 목자", "body": ["인도하십니다", "이름을 각각 불러", "인도하여 내십니다"], "foot": "3~5절"}, {"tag": "2", "head": "양의 문", "body": ["구원의 문이십니다", "구원을 얻고", "꼴을 얻습니다"], "foot": "7~10절"}, {"tag": "3", "head": "선한 목자", "body": ["목숨까지 버리십니다", "삯꾼은 달아나지만", "목자는 버립니다"], "foot": "11~18절"}], "headSize": 25.0, "bodySize": 18.0, "cols": 3}], "notes": ["본문에서 양은 믿는 자들, 목자는 예수님을 비유합니다. 당시는 유목이 일상이라 양과 목자는 삶의 일부였습니다. 그 익숙한 관계가 믿는 자와 예수님의 관계와 닮아 있습니다.", "", "비유가 셋입니다 — 양의 목자(인도), 양의 문(구원의 문), 선한 목자(목숨까지 버리심).", "", "가장 궁극적인 것은 셋째입니다. 우리를 구원하시기 위해 목숨까지 버리신다는 것.", "", "당시 팔레스타인 양 우리는 돌담으로 두르고 입구만 터 놓았습니다. 밤에는 목자가 그 입구에 자기 몸을 눕혔습니다. 그래서 '내가 문이니'라는 말씀이 비유가 아니라 사실 묘사이기도 합니다.", "", "6절도 짚으십시오 — '그들은 그가 하신 말씀이 무엇인지 알지 못하니라.' 9장의 바리새인들이 그대로 이어집니다."], "section": "선한 목자이신 예수님"}, {"layout": "CONTENT_DARK", "title": "이름을 각각 불러", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 10:3~4", "lead": "", "text": ["“그가 자기 양의 이름을 각각 불러 인도하여 내느니라", "자기 양을 다 내놓은 후에 앞서 가면", "양들이 그의 음성을 아는 고로 따라오되”"], "size": 26.0, "notes": []}], "notes": ["목자가 자기 양을 알고, 양은 그 음성을 듣고 따라갑니다.", "곧 예수님이 믿는 성도를 아시고, 성도는 그분이 그리스도이심을 알고 좇는다는 뜻입니다.", "", "'이름을 각각 불러'에 머무르십시오. 무리로 몰지 않으십니다. 하나씩 이름을 부르십니다.", "", "'앞서 가면'도 중요합니다. 뒤에서 몰지 않고 앞서 가십니다. 우리가 가는 길은 목자가 먼저 밟으신 길입니다.", "", "그리고 '타인의 음성은 알지 못하는 고로 타인을 따르지 아니하고'(5절). 음성을 아는 것은 지식이 아니라 익숙함입니다. 자주 들어야 압니다.", "", "26절과 연결하십시오 — '너희가 내 양이 아니므로 믿지 아니하는도다.' 예수님의 양이 아니기에, 믿지 않기에 말씀을 깨닫지 못하는 것입니다.", "", "Q   예수님이 여러분의 이름을 알고 부르신다는 사실이 어떤 의미입니까?", "   — 감사하고 안정감이 있습니다. 왜입니까? 영적인 아버지이시기 때문입니다."], "section": "선한 목자이신 예수님"}, {"layout": "CONTENT_DARK", "title": "더 풍성히 얻게 하려는 것이라", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 10:9~10", "lead": "", "text": ["“내가 문이니 누구든지 나로 말미암아 들어가면 구원을 받고", "또는 들어가며 나오며 꼴을 얻으리라”"], "size": 24.0, "notes": ["도둑이 오는 것은 도둑질하고 죽이고 멸망시키려는 것뿐이요", "내가 온 것은 양으로 생명을 얻게 하고 더 풍성히 얻게 하려는 것이라"]}], "notes": ["9절에서 예수님을 따를 때의 유익이 둘입니다.", "  첫째, 구원을 얻습니다.", "  둘째, 꼴(양식)을 얻습니다.", "", "예수님은 구원도 주시고 영적 양식을 지속적으로 공급하십니다. 그러려면 문이신 예수님을 자주 드나들어야 합니다.", "", "'들어가며 나오며'라는 표현이 좋습니다. 한 번 들어가고 끝이 아닙니다. 매일 드나드는 삶입니다.", "", "10절의 대조를 선명하게 하십시오.", "  도둑 — 도둑질하고, 죽이고, 멸망시킵니다. 셋 다 빼앗는 동사입니다.", "  예수님 — 생명을 얻게 하고, 더 풍성히 얻게 하십니다. 주는 동사입니다.", "", "Q   여러분은 어떻게 영적 양식을 얻습니까? (예배 · 체험 · 관계 · 응답)"], "section": "선한 목자이신 예수님"}, {"layout": "CONTENT_DARK", "title": "나는 선한 목자라", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 10:11~18", "lead": "", "text": ["“선한 목자는 양들을 위하여 목숨을 버리거니와”"], "size": 25.0, "notes": ["삯꾼은 이리가 오는 것을 보면 양을 버리고 달아나나니  (12절)", "이를 내게서 빼앗는 자가 있는 것이 아니라 내가 스스로 버리노라  (18절)"]}], "notes": ["선한 목자의 '선한'은 헬라어 칼로스(καλός)입니다. 도덕적으로 착하다기보다 아름답다, 본이 된다는 뜻입니다.", "", "삯꾼과의 대조를 보십시오. 삯꾼은 목자가 아니고 양도 제 양이 아니기에 달아납니다. 소유 관계가 행동을 결정합니다.", "", "예수님은 우리가 생명을 풍성히 얻도록 자신의 생명을 버리시기 위해 오셨습니다. 17절 '내가 내 목숨을 버리는 것은', 18절 '내가 스스로 버리노라.'", "", "18절을 꼭 짚으십시오. 빼앗기신 게 아닙니다. '나는 버릴 권세도 있고 다시 얻을 권세도 있으니.' 십자가는 사고가 아니라 선택이었습니다.", "", "예수님의 목적은 우리를 살리기 위해 자신을 죽이시는 것이었고, 그것은 다 그분의 사랑에서 출발합니다.", "", "16절도 좋습니다 — '또 이 우리에 들지 아니한 다른 양들이 내게 있어.' 우리에 든 양은 유대인 중 믿는 이들이고, 다른 양은 이방인입니다. 우리 이야기입니다.", "", "Q   세 비유 중 어느 것이 가장 와닿습니까?"], "section": "선한 목자이신 예수님"}, {"layout": "CONTENT", "title": "수전절 — 그들이 기다린 그리스도", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 10:22~26"], "size": 17.0}, {"type": "rows", "items": [{"tag": "배경", "head": "수전절, 때는 겨울이라", "body": "더럽혀진 성전을 청결히 하고 수리한 것을 기념하는 명절입니다"}, {"tag": "분위기", "head": "로마에 대한 적개심이 가장 높은 때", "body": "성전은 유대 나라의 정통성을 뜻하기에 나라를 다시 생각하게 됩니다"}, {"tag": "요구", "head": "“그리스도이면 밝히 말씀하소서”", "body": "이스라엘을 정치적으로 회복할 그리스도를 원했습니다"}, {"tag": "답", "head": "“내가 너희에게 말하였으되 믿지 아니하는도다”", "body": "“너희가 내 양이 아니므로 믿지 아니하는도다”  (26절)"}], "headSize": 23.0, "bodySize": 16.0}, {"type": "keyline", "lines": ["자기 생각에 맞는 그리스도를 기다리고 있었습니다"], "size": 27.0}], "notes": ["수전절(하누카)은 B.C. 164년 마카비 형제가 성전을 되찾아 정결하게 한 것을 기념하는 명절입니다. 그러니 이 절기에는 로마에 대한 적개심이 가장 높습니다. 성전은 유대 나라의 정통성을 뜻하고, 나라를 다시 생각하게 되는 계기가 되기 때문입니다.", "", "그 분위기에서 '그리스도이면 밝히 말씀하소서'라고 에워싸고 묻습니다. 그들이 원한 것은 마카비 같은 정치적 그리스도였습니다.", "", "예수님은 이미 말씀하셨고 행하신 일들이 명백한 증거라고 답하십니다(25절). 그런데 그들의 기대에 맞지 않았습니다.", "", "26절이 핵심입니다. '너희가 내 양이 아니므로 믿지 아니하는도다.' 순서가 뒤집혀 있는 것처럼 들립니다. 보통은 '믿지 않으니 양이 아니다'라고 할 텐데, '양이 아니라서 믿지 않는다'고 하십니다. 주권의 신비입니다. 깊이 파고들기보다, 그래서 믿는 것 자체가 은혜라고 정리하십시오.", "", "적용 — 우리도 자기 생각에 맞는 그리스도를 기다리고 있지는 않습니까."], "section": "선한 목자이신 예수님"}, {"layout": "CONTENT_DARK", "title": "아무도 빼앗을 수 없느니라", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "verse", "ref": "요한복음 10:28~30", "lead": "", "text": ["“내가 그들에게 영생을 주노니 영원히 멸망하지 아니할 것이요", "또 그들을 내 손에서 빼앗을 자가 없느니라", "그들을 주신 내 아버지는 만물보다 크시매", "아무도 아버지 손에서 빼앗을 수 없느니라”"], "size": 24.0, "notes": ["나와 아버지는 하나이니라"]}], "notes": ["오늘 10장의 절정이고, 구원의 확신에 관한 가장 강한 본문 중 하나입니다.", "", "영생은 믿을 때 얻고, 영원히 멸망하지 않으며, 하나님에 의해 영원히 보전됩니다.", "", "양의 안전은 양의 능력에 달려 있지 않습니다. 목자의 능력에 달려 있습니다. 때론 넘어지고 불완전할 수 있지만 예수님은 그분의 양 중 아무도 잃지 않으실 것입니다.", "", "두 손을 보십시오 — 예수님의 손과 아버지의 손. 이중으로 붙드십니다. 그리고 그 아버지는 만물보다 크십니다.", "", "그래서 30절 '나와 아버지는 하나이니라'가 나옵니다. 유대인들이 즉시 돌을 듭니다(31절). 33절에서 이유를 분명히 말합니다 — '네가 사람이 되어 자칭 하나님이라 함이로라.' 8:58 때와 똑같습니다. 그들은 오해한 게 아니라 정확히 알아들었습니다.", "", "결론 — 만물보다 크신 분께 속한 우리의 생명을 그 무엇도 빼앗을 수 없습니다."], "section": "선한 목자이신 예수님"}, {"layout": "CONTENT", "title": "요단강 저편에서는 많은 사람이 믿었습니다", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "free", "name": "qtag", "lines": ["요 10:40~42"], "size": 17.0}, {"type": "rows", "items": [{"tag": "①", "head": "표적을 보고 믿는 사람", "body": ""}, {"tag": "②", "head": "누군가의 증언을 듣고 믿는 사람", "body": "“요한은 아무 표적도 행하지 아니하였으나 요한이 이 사람을 가리켜 말한 것은 다 참이라”"}, {"tag": "③", "head": "표적을 보고도 믿지 않는 사람", "body": "“너희가 내 양이 아니므로 믿지 아니하는도다”"}], "headSize": 25.0, "bodySize": 17}, {"type": "keyline", "lines": ["어찌 됐든 믿는 이들을 그분은 ‘내 양’이라 하십니다"], "size": 27.0}], "notes": ["10장이 요단강 저편, 세례 요한이 처음 세례 베풀던 곳에서 끝납니다. 요한복음이 시작된 바로 그 자리입니다. 한 바퀴를 돌아 돌아온 셈입니다.", "", "그곳 사람들은 왜 믿었을까요.", "  · 세례 요한이 이미 사역했던 곳이고,", "  · 표적보다 증언을 믿었고,", "  · 예수님을 직접 만났기 때문입니다.", "", "41절이 아름답습니다 — '요한은 아무 표적도 행하지 아니하였으나 요한이 이 사람을 가리켜 말한 것은 다 참이라.' 표적 하나 없이 산 사람의 증언이, 세월이 지나 열매를 맺습니다.", "", "세 부류로 정리하십시오 — 표적을 보고 믿는 이, 증언을 듣고 믿는 이, 표적을 보고도 믿지 않는 이.", "예수님은 마지막 부류를 '내 양이 아니라' 하셨고, 어찌 됐든 믿는 이들을 양이라 하셨습니다.", "", "결론 — 예수님을 믿는 우리는 그분의 양입니다. 그러기에 우리를 보호하시고 지키실 것을 확신합니다.", "", "Q   예수님은 당신의 목자로 어떻게 인도하고 계십니까?"], "section": "선한 목자이신 예수님"}, {"layout": "CONTENT", "title": "4강 한 장 정리", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "rows", "items": [{"tag": "생수", "head": "명절 끝날 큰 날 — 목마르거든 내게로 와서 마시라", "body": ""}, {"tag": "영광", "head": "자기 영광을 구하면 하나님의 뜻을 알 수 없습니다", "body": ""}, {"tag": "공의", "head": "외모로 판단하지 말고 공의롭게 판단하라", "body": ""}, {"tag": "용서", "head": "나도 너를 정죄하지 아니하노니 — 가서 다시는", "body": ""}, {"tag": "빛", "head": "나는 세상의 빛이니 · 나는 항상 기뻐하시는 일을 행하므로", "body": ""}, {"tag": "자유", "head": "내 말에 거하면 — 진리가 너희를 자유롭게 하리라", "body": ""}, {"tag": "시력", "head": "보지 못하는 자는 보게, 본다 하는 자는 맹인이 되게", "body": ""}, {"tag": "목자", "head": "이름을 각각 불러 · 스스로 버리노라 · 나와 아버지는 하나", "body": ""}], "headSize": 23.0, "bodySize": 17}], "notes": ["4과 전체를 한 장으로 되짚습니다.", "", "네 장(7~10장)이 하나의 질문을 향합니다 — 이분은 누구신가.", "그리고 그 선언이 거듭될수록 사람들이 갈리고, 돌이 올라갑니다.", "", "오늘의 큰 대조 하나를 다시 짚어 주십시오 — 자기 영광을 구하는 사람과 하나님의 영광을 구하신 분.", "7장의 유대인들도, 9장의 바리새인들도, 10장의 삯꾼도 전부 같은 뿌리입니다."], "section": "마무리"}, {"layout": "CONTENT_DARK", "title": "한 문장으로", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "stmt", "text": ["본다고 하는 사람은 눈이 멀고", "목마르다는 사람이 마십니다"], "size": 40.0, "sub": ["자격이 아니라 갈증이 조건입니다"], "ref": ""}], "notes": ["오늘 네 장을 한 문장으로 묶습니다.", "", "7장 — '누구든지 목마르거든 내게로 와서 마시라.' 자격이 아니라 갈증이 조건입니다.", "9장 — '본다고 하니 너희 죄가 그대로 있느니라.' 안다는 것이 가장 큰 장벽이었습니다.", "", "바리새인들은 목마르지 않았습니다. 가진 것이 많았고, 안다고 생각했습니다. 그래서 생수 앞에서 돌을 들었습니다.", "", "맹인은 가진 것이 없었습니다. 아는 것도 없었습니다. '한 가지 아는 것은 내가 맹인으로 있다가 지금 보는 그것이니이다.' 그 한 가지로 충분했습니다.", "", "기도로 마치시되, 오늘 나눔에서 나온 '내려놓은 돌'을 한 번 더 언급해 주십시오."], "section": "마무리"}, {"layout": "CONTENT", "title": "다음 주까지", "kicker": "", "sub": [], "ptag": "", "blocks": [{"type": "cards", "items": [{"tag": "1", "head": "4강 소감문", "body": ["가장 마음에 남은 한 장면"], "foot": "제출 : 다음 주"}, {"tag": "2", "head": "제5과 예습", "body": ["교재 질문 미리 답하기"], "foot": ""}, {"tag": "3", "head": "통독", "body": ["요한복음 7~10장 다시"], "foot": "권장"}, {"tag": "4", "head": "암송", "body": ["요한복음 8:31~32"], "foot": "필수"}], "headSize": 23.0, "bodySize": 18.0, "cols": 4}, {"type": "scripture", "text": "“너희가 내 말에 거하면 참으로 내 제자가 되고 진리를 알지니 진리가 너희를 자유롭게 하리라”", "ref": "요한복음 8:31~32 — 이번 주 암송 구절"}], "notes": ["소감문은 분량보다 한 장면에 집중하게 하십시오.", "", "8:31~32는 반드시 암송하게 하십시오. 오늘 시작할 때 읽었던 구절입니다. 다음 주 시작할 때 함께 외우고 시작하면 좋습니다.", "", "소그룹에 남길 질문 하나 — '이번 주, 나는 목마른 사람입니까, 안다고 하는 사람입니까?'"], "section": "마무리"}, {"layout": "COVER", "title": "영광이신 예수님", "kicker": "제4강을 마칩니다", "sub": ["“내가 그들에게 영생을 주노니 영원히 멸망하지 아니할 것이요", "또 그들을 내 손에서 빼앗을 자가 없느니라”", "요한복음 10:28"], "ptag": "", "blocks": [], "notes": ["10:28을 함께 읽고 기도로 마무리하십시오."], "section": "마무리"}];
+const FOOTER = "요한복음 OBC · 제4강";
+const N = SLIDES.length;
+let cur = 0, rev = 0, maxStep = 0, pwin = null, jump = "";
+const PMODE = location.hash === "#presenter";   // 목회자 화면 전용 주소
+let muted = false;
+let build = localStorage.getItem("obc_build") !== "0";
+
+// 구역 강조색. 강마다 구역 이름이 다르므로 이름을 박아 두지 않고
+// 나오는 차례대로 색을 돌린다. 여는 장과 마무리는 기본색으로 둔다.
+// 본문 구역이 b, c, a 순으로 받는다 — 6강(13장 b · 14장 c)과 같게 하려는 것이다.
+const SECMAP = (() => {
+  const seen = [], map = {};
+  for (const s of SLIDES) {
+    const n = s.section || "";
+    if (!seen.includes(n)) seen.push(n);
+  }
+  seen.forEach(n => { map[n] = "sec-a"; });
+  seen.filter(n => !/여는|마무리/.test(n))
+      .forEach((n, i) => { map[n] = ["sec-b", "sec-c", "sec-a"][i % 3]; });
+  return map;
+})();
+const SEC = s => SECMAP[s.section || ""] || "sec-a";
+const SECHUE = { "sec-a": "#C9AC6E", "sec-b": "#D09463", "sec-c": "#8FB2CB" };
+const pt = v => v * 4 / 3;
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const br = a => a.map(esc).join("<br>");
+const CJK = /[ᄀ-ᇿ㄰-㆏가-힯一-鿿]/;
+const cw = t => [...t].reduce((a, c) => a + (CJK.test(c) ? 1 : 0.55), 0);
+
+/* 핵심 낱말에 금색을 입힌다 */
+const HLWORDS = ["끝까지 사랑하시니라","길이요 진리요 생명","또 다른 보혜사","나와 상관이 없느니라",
+  "본을 보였노라","서로 사랑하라","여기를 떠나자","새 계명","일어나라","밤이러라","보혜사",
+  "끝까지","영광","평안"].sort((a, b) => b.length - a.length);
+const HLRE = new RegExp("(" + HLWORDS.join("|") + ")", "g");
+const hl = s => esc(s).replace(HLRE, '<em class="hl">$1</em>');
+const hlbr = a => a.map(hl).join("<br>");
+
+/* ── 블록 하나 ────────────────────────────────────── */
+function blockHTML(b, push){
+  const k = push ? " push" : "";
+  switch(b.type){
+    case "verse":
+      return `<div class="verse${k}">
+        ${b.ref ? `<div class="v-ref">${esc(b.ref)}</div>` : ""}
+        ${b.lead ? `<div class="v-lead">${esc(b.lead)}</div>` : ""}
+        <div class="v-text" style="font-size:${pt(b.size)}px">${hlbr(b.text)}</div>
+        ${b.notes.length ? `<ul class="v-notes">${b.notes.map(n => `<li class="st">${esc(n)}</li>`).join("")}</ul>` : ""}
+      </div>`;
+    case "stmt":
+      return `<div class="stmt${k}">
+        <div class="s-text" style="font-size:${pt(b.size)}px">${hlbr(b.text)}</div>
+        ${b.sub.length ? `<div class="s-sub st" style="font-size:${pt(b.size * 0.53)}px">${br(b.sub)}</div>` : ""}
+        ${b.ref ? `<div class="s-ref st" style="font-size:${pt(b.size * 0.46)}px">${esc(b.ref)}</div>` : ""}
+      </div>`;
+    case "rows": {
+      const tight = b.items.length >= 5 ? " tight" : "";
+      return `<div class="rows${k}${tight}" style="--tagw:${tagW(b)}px">` + b.items.map(i => `
+        <div class="row st">
+          <div class="r-tag" style="font-size:${(pt(b.headSize) * 0.84).toFixed(1)}px">${esc(i.tag)}</div>
+          <div><div class="r-head" style="font-size:${pt(b.headSize)}px">${esc(i.head)}</div>
+          ${i.body ? `<div class="r-body" style="font-size:${pt(b.bodySize)}px">${esc(i.body)}</div>` : ""}</div>
+        </div>`).join("") + `</div>`;
+    }
+    case "cmp":
+      return `<div class="cmp${k}">` + b.sides.map((s, i) => `
+        <div class="side st ${i ? "b" : "a"}">
+          <h3>${esc(s.head)}</h3>
+          <ul style="font-size:${pt(s.size)}px">${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>`).join("") + `</div>`;
+    case "cards":
+      return `<div class="cards${k}" style="grid-template-columns:repeat(${b.cols || b.items.length},1fr)">` +
+        b.items.map((c, i) => `<div class="card st">
+          ${b.icons
+            ? `<div class="chead"><span class="ico">${b.icons[i] || ""}</span>${c.tag ? `<span class="num">${esc(c.tag)}</span>` : ""}</div>`
+            : (c.tag ? `<div class="num">${esc(c.tag)}</div>` : "")}
+          <h3 style="font-size:${pt(b.headSize)}px">${esc(c.head)}</h3>
+          <div class="c-body" style="font-size:${pt(b.bodySize)}px">${br(c.body)}</div>
+          ${c.foot ? `<div class="c-foot">${esc(c.foot)}</div>` : ""}
+        </div>`).join("") + `</div>`;
+    case "flow":
+      return `<div class="flow${k}">` + b.items.map((s, i) =>
+        (i ? `<div class="arrow st">●</div>` : "") +
+        `<div class="step st"><h3>${esc(s.head)}</h3><div class="st-body">${br(s.body)}</div></div>`
+      ).join("") + `</div>`;
+    case "scripture":
+      return `<div class="scripture${k} st"><p>${esc(b.text)}</p>
+        <div class="sc-ref">${esc(b.ref)}</div></div>`;
+    case "subhead":
+      return `<div class="subhead st${k}" style="font-size:${pt(b.size)}px">
+        ${b.tag ? `<span class="sh-tag">${esc(b.tag)}</span>` : ""}
+        <span>${esc(b.text)}</span>
+      </div>`;
+    case "table": {
+      const rows = b.rows, head = b.head && rows.length > 1 ? rows[0] : null;
+      const body = head ? rows.slice(1) : rows;
+      const tot = (b.cols || []).reduce((a, c) => a + c, 0);
+      const tpl = tot ? b.cols.map(c => (c * 100 / tot).toFixed(2) + "%").join(" ")
+                      : `repeat(${rows[0].length},1fr)`;
+      return `<div class="gtab tab${body.length >= 8 ? " dense" : ""}${k}" style="--gt:${tpl};font-size:${pt(b.size)}px">`
+        + (head ? `<div class="ghead st">${head.map(c => `<div class="gcell">${esc(c)}</div>`).join("")}</div>` : "")
+        + body.map(r => `<div class="gline st">${r.map((c, i) =>
+            `<div class="gcell${i ? "" : " k"}">${esc(c)}</div>`).join("")}</div>`).join("")
+        + `</div>`;
+    }
+    case "grid": {
+      const kk = b.keys || [];
+      return `<div class="gtab${b.rows.length >= 7 ? " dense" : ""}${k}" style="--gt:${b.tpl}">`
+        + b.rows.map(r => `<div class="gline st">${r.map((c, i) =>
+            `<div class="gcell${kk[i] && r.length > 1 ? " k" : ""}${r.length === 1 ? " span" : ""}"
+              style="font-size:${pt(c.size)}px">${br(c.lines)}</div>`).join("")}</div>`).join("")
+        + `</div>`;
+    }
+    case "keyline":
+      return `<div class="keyline st${k}" style="font-size:${pt(b.size)}px">${hlbr(b.lines)}</div>`;
+    case "free":
+      return `<div class="free st free-${esc(b.name)}${k}" style="font-size:${pt(b.size)}px">${br(b.lines)}</div>`;
+  }
+  return "";
+}
+const tagW = b => Math.round(Math.max(...b.items.map(i => cw(i.tag))) * pt(b.headSize) * 0.86 + 20);
+
+/* ── 특정 장을 다이어그램으로 ─────────────────────── */
+const ICONS = [
+  '<svg viewBox="0 0 60 38"><circle cx="30" cy="19" r="14" class="ir"/><circle cx="30" cy="19" r="5" class="if"/></svg>',
+  '<svg viewBox="0 0 60 38"><circle cx="38" cy="19" r="14" class="ir"/><circle cx="38" cy="19" r="5" class="if"/><path d="M2 19h15M13 14l5 5-5 5" class="ia"/></svg>',
+  '<svg viewBox="0 0 60 38"><circle cx="38" cy="19" r="14" class="ir"/><path d="M2 19h15M13 14l5 5-5 5" class="ia"/></svg>'
+];
+const CYCSVG = `<svg viewBox="0 0 230 230" aria-hidden="true">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto">
+    <path d="M0 0 L9 4.5 L0 9 Z" fill="var(--gold2)"/></marker></defs>
+  <path d="M115 44 A71 71 0 0 1 115 186" fill="none" stroke="var(--gold2)" stroke-width="2.6" marker-end="url(#ah)"/>
+  <path d="M115 186 A71 71 0 0 1 115 44" fill="none" stroke="var(--gold2)" stroke-width="2.6" marker-end="url(#ah)"/>
+  <text x="115" y="30" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor"
+        font-family="Malgun Gothic, sans-serif">사랑</text>
+  <text x="115" y="215" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor"
+        font-family="Malgun Gothic, sans-serif">순종</text></svg>`;
+
+const cardRows = c => rowsHTML({
+  items: c.items.map(i => ({ tag: i.tag, head: i.head,
+                             body: [i.body, i.foot].filter(Boolean).join("   ·   ") })),
+  headSize: c.headSize, bodySize: c.bodySize,
+});
+const pick = (s, t) => s.blocks.find(b => b.type === t);
+const rest = (s, b, p) => s.blocks.filter(x => x !== b).map(x => blockHTML(x, p || x.type === "keyline")).join("");
+
+/* ── 7강 그림 부품 ─────────────────────────────────── */
+const AH7 = `<defs><marker id="a7" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0 L9 4.5 L0 9 Z" fill="var(--gold2)"/></marker></defs>`;
+
+/* rows 를 그림 옆에 다시 세울 때 쓴다 (blockHTML 의 rows 와 같은 모양) */
+const rowsHTML = (r, cls) => `<div class="rows ${cls || ""}" style="--tagw:${tagW(r)}px">` +
+  r.items.map(i => `<div class="row st">
+    <div class="r-tag" style="font-size:${(pt(r.headSize) * 0.84).toFixed(1)}px">${esc(i.tag)}</div>
+    <div><div class="r-head" style="font-size:${pt(r.headSize)}px">${esc(i.head)}</div>
+    ${i.body ? `<div class="r-body" style="font-size:${pt(r.bodySize)}px">${esc(i.body)}</div>` : ""}</div>
+  </div>`).join("") + `</div>`;
+
+/* 포도나무 — 농부 · 나무 · 가지 */
+const VINE = `<svg viewBox="0 0 230 276" aria-hidden="true">
+  <circle cx="115" cy="44" r="19" class="fr"/>
+  <text x="115" y="18" text-anchor="middle" font-size="22" class="svgtx gold">농부</text>
+  <path d="M115 62 L115 238" class="vn thick"/>
+  <text x="99" y="104" text-anchor="end" font-size="22" class="svgtx">포도나무</text>
+  <path d="M115 126 C 88 124 70 134 52 152" class="vn"/>
+  <path d="M115 168 C 142 166 162 176 180 194" class="vn"/>
+  <path d="M115 204 C 92 202 76 212 60 230" class="vn"/>
+  <circle cx="52" cy="152" r="10" class="fr"/>
+  <circle cx="180" cy="194" r="10" class="fr"/>
+  <circle cx="60" cy="230" r="10" class="fr"/>
+  <text x="224" y="150" text-anchor="end" font-size="22" class="svgtx">가지</text>
+</svg>`;
+
+/* 같은 가위 — 왼쪽은 제거, 오른쪽은 손질 */
+const PRUNE = `<svg viewBox="0 0 230 250" aria-hidden="true">
+  <path d="M60 208 C 58 168 50 138 48 108" class="vn off" stroke-width="5.5"/>
+  <path d="M46 92 C 44 74 40 60 36 46" class="vn off dash" stroke-width="5.5"/>
+  <path d="M32 90 L64 118 M64 90 L32 118" class="ln cut" stroke-width="3.8"/>
+  <text x="48" y="240" text-anchor="middle" font-size="23" class="svgtx dim">제거</text>
+  <path d="M172 208 C 170 166 160 136 158 100" class="vn" stroke-width="5.5"/>
+  <path d="M160 142 C 176 132 188 122 198 108" class="vn"/>
+  <path d="M164 174 C 148 164 140 154 132 140" class="vn"/>
+  <circle cx="202" cy="104" r="11" class="fr"/>
+  <circle cx="128" cy="136" r="11" class="fr"/>
+  <circle cx="157" cy="88" r="12" class="fr"/>
+  <text x="172" y="240" text-anchor="middle" font-size="23" class="svgtx gold">손질</text>
+</svg>`;
+
+/* 삼위 — 한 분을 보내시는 일에 함께 계신다 */
+const TRIN = `<svg viewBox="0 0 268 236" aria-hidden="true">${AH7}
+  <path d="M128 58 L58 156" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <path d="M140 56 L204 150" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <path d="M76 184 L190 184" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <circle cx="134" cy="42" r="9" class="fr"/>
+  <circle cx="50" cy="174" r="9" class="fr"/>
+  <circle cx="212" cy="174" r="9" class="fr"/>
+  <text x="134" y="24" text-anchor="middle" font-size="23" class="svgtx">아버지</text>
+  <text x="44" y="210" text-anchor="middle" font-size="23" class="svgtx">아들</text>
+  <text x="218" y="210" text-anchor="middle" font-size="23" class="svgtx gold">성령</text>
+</svg>`;
+
+/* 엘렝코 — 빛이 세 곳을 비추어 드러낸다 */
+const ELEN = `<svg viewBox="0 0 212 250" aria-hidden="true">${AH7}
+  <defs><radialGradient id="g7"><stop offset="0" stop-color="var(--gold2)" stop-opacity=".40"/>
+    <stop offset="1" stop-color="var(--gold2)" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="42" cy="122" r="56" fill="url(#g7)" class="glow"/>
+  <circle cx="42" cy="122" r="18" class="fr"/>
+  <path d="M62 111 L172 48" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <path d="M64 122 L172 122" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <path d="M62 133 L172 196" class="ln" stroke-width="3" marker-end="url(#a7)"/>
+  <text x="42" y="204" text-anchor="middle" font-size="22" class="svgtx gold">성령</text>
+</svg>`;
+
+/* 기도가 세 겹으로 넓어진다 */
+const RINGS = `<svg viewBox="0 0 248 266" aria-hidden="true">
+  <circle cx="124" cy="146" r="112" class="ln" stroke-opacity=".34"/>
+  <circle cx="124" cy="146" r="76" class="ln" stroke-opacity=".6"/>
+  <circle cx="124" cy="146" r="42" fill="var(--gold)" fill-opacity=".18" class="ln"/>
+  <text x="124" y="155" text-anchor="middle" font-size="24" class="svgtx gold">자신</text>
+  <text x="124" y="97" text-anchor="middle" font-size="22" class="svgtx">제자들</text>
+  <text x="124" y="22" text-anchor="middle" font-size="21" class="svgtx">모든 믿는 자</text>
+</svg>`;
+
+/* 저울 — 기쁨과 미움이 같은 길에 달려 있다 */
+const SCALE = `<svg viewBox="0 0 1120 116" aria-hidden="true">
+  <path d="M230 52 L890 52" class="ln" stroke-width="3.6"/>
+  <path d="M560 52 L560 86" class="ln" stroke-width="3.6"/>
+  <path d="M524 106 L560 84 L596 106 Z" fill="var(--gold)" class="fr"/>
+  <path d="M290 52 L290 74 M830 52 L830 74" class="ln hair" stroke-width="2.2"/>
+  <path d="M250 74 Q290 108 330 74" class="ln" stroke-width="3.2"/>
+  <path d="M790 74 Q830 108 870 74" class="ln" stroke-width="3.2"/>
+  <circle cx="290" cy="52" r="7" class="fr"/><circle cx="830" cy="52" r="7" class="fr"/>
+  <text x="290" y="34" text-anchor="middle" font-size="24" class="svgtx gold">기쁨</text>
+  <text x="830" y="34" text-anchor="middle" font-size="24" class="svgtx dim">미움</text>
+</svg>`;
+
+/* 갈림길 — 세상은 두 갈래로 반응한다 */
+const FORK = `<svg viewBox="0 0 1120 112" aria-hidden="true">${AH7}
+  <circle cx="560" cy="38" r="11" class="fr"/>
+  <text x="560" y="20" text-anchor="middle" font-size="23" class="svgtx">거룩하게 구별된 성도</text>
+  <path d="M548 48 C 466 56 376 72 292 98" class="ln" stroke-width="3.4" marker-end="url(#a7)"/>
+  <path d="M572 48 C 654 56 744 72 828 98" class="ln" stroke-width="3.4" marker-end="url(#a7)"/>
+</svg>`;
+
+/* 아버지에게서 나와 세상에 왔고 아버지께 가노라 */
+const ARC = `<svg viewBox="0 0 1120 188" aria-hidden="true">${AH7}
+  <path d="M152 56 Q 360 140 540 150" class="ln" stroke-width="3.4" marker-end="url(#a7)"/>
+  <path d="M600 150 Q 782 140 966 66" class="ln" stroke-width="3.4" marker-end="url(#a7)"/>
+  <circle cx="140" cy="48" r="11" class="fr"/>
+  <circle cx="570" cy="150" r="11" class="fr"/>
+  <circle cx="988" cy="48" r="11" class="fr"/>
+  <text x="140" y="26" text-anchor="middle" font-size="23" class="svgtx">아버지</text>
+  <text x="570" y="182" text-anchor="middle" font-size="23" class="svgtx gold">세상</text>
+  <text x="988" y="26" text-anchor="middle" font-size="23" class="svgtx">아버지</text>
+</svg>`;
+
+/* 해산 — 근심이 기쁨으로 바뀐다 */
+const BIRTH = `<svg viewBox="0 0 1120 160" aria-hidden="true">
+  <path d="M90 136 L90 50 C 250 50 400 84 560 132 L560 136 Z" fill="#6E767E" fill-opacity=".16" class="glow"/>
+  <path d="M560 136 L560 132 C 740 82 880 50 1030 40 L1030 136 Z" fill="var(--gold)" fill-opacity=".26" class="glow"/>
+  <path d="M90 50 C 250 50 400 84 560 132" class="ln hair" stroke-width="2.4"/>
+  <path d="M560 132 C 740 82 880 50 1030 40" class="ln" stroke-width="3.4"/>
+  <path d="M90 136 L1030 136" class="ln hair" stroke-width="2.2"/>
+  <path d="M560 30 L560 144" class="ln hair" stroke-dasharray="7 7"/>
+  <circle cx="560" cy="132" r="9" class="fr"/>
+  <text x="300" y="120" text-anchor="middle" font-size="23" class="svgtx dim">근심</text>
+  <text x="860" y="110" text-anchor="middle" font-size="23" class="svgtx gold">기쁨</text>
+  <text x="560" y="20" text-anchor="middle" font-size="20" class="svgtx gold">아기를 낳으면</text>
+</svg>`;
+
+/* 칸머리 작은 그림 */
+const BRN_ON = `<svg viewBox="0 0 98 26" aria-hidden="true">
+  <path d="M4 21 C 26 9 50 6 76 11" class="vn"/>
+  <circle cx="30" cy="11" r="4.6" class="fr"/><circle cx="52" cy="7.5" r="5" class="fr"/>
+  <circle cx="74" cy="11" r="5" class="fr"/></svg>`;
+const BRN_OFF = `<svg viewBox="0 0 98 26" aria-hidden="true">
+  <path d="M4 21 C 18 13 28 10 38 9" class="vn off"/>
+  <path d="M54 11 C 64 14 74 19 90 23" class="vn off dash"/></svg>`;
+const DUO_OUT = `<svg viewBox="0 0 66 34" aria-hidden="true">
+  <circle cx="15" cy="17" r="11" class="ir"/><path d="M31 17h24M49 11l6 6-6 6" class="ia"/></svg>`;
+const DUO_IN = `<svg viewBox="0 0 66 34" aria-hidden="true">
+  <path d="M2 17h24M20 11l6 6-6 6" class="ia"/><circle cx="51" cy="17" r="11" class="ir"/>
+  <circle cx="51" cy="17" r="4.2" class="if"/></svg>`;
+
+const ENHANCE = {
+  // 오늘의 지도 — 두 걸음을 길로 그린다
+  "오늘의 지도 — 두 번의 일어남"(s){
+    const c = pick(s, "cmp");
+    return `<div class="journey">
+      <div class="jtrack st"><span class="jdot"></span><span class="jline"></span>
+        <span class="jmid">일 어 나 심</span><span class="jline"></span><span class="jdot"></span></div>
+      <div class="jcols">${c.sides.map((sd, i) => `
+        <div class="jcol st ${i ? "b" : "a"}">
+          <div class="jhead">${esc(sd.head)}</div>
+          <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>`).join("")}</div>
+    </div>` + rest(s, c);
+  },
+  // 죄가 깊어지는 계단
+  "배반은 그 밤에 시작된 것이 아닙니다"(s){
+    const f = pick(s, "flow");
+    return `<div class="esc">${f.items.map((it, i) => `
+      <div class="estep s${i} st"><div class="enum">${i + 1}단계</div>
+        <h3>${esc(it.head)}</h3><div class="ebody">${br(it.body)}</div></div>`).join("")}</div>`
+      + rest(s, f);
+  },
+  // 사랑과 순종은 한 바퀴를 돈다
+  "한 장 안에서 세 번 반복하십니다"(s){
+    const r = pick(s, "rows");
+    return `<div class="cyc">
+      <div class="cycart st">${CYCSVG}</div>
+      <div class="rows cycrows" style="--tagw:${tagW(r)}px">${r.items.map(i => `
+        <div class="row st"><div class="r-tag" style="font-size:${(pt(r.headSize) * 0.84).toFixed(1)}px">${esc(i.tag)}</div>
+        <div><div class="r-head" style="font-size:${pt(r.headSize)}px">${esc(i.head)}</div>
+        <div class="r-body" style="font-size:${pt(r.bodySize)}px">${esc(i.body)}</div></div></div>`).join("")}
+      </div></div>` + rest(s, r);
+  },
+  // 남기신 여섯 가지를 타일로
+  "떠나시는 분이 남기신 것"(s){
+    const r = pick(s, "rows");
+    return `<div class="leg">${r.items.map(i => `
+      <div class="ltile st"><div class="lkey">${esc(i.tag)}</div>
+      <div class="lq">${esc(i.head)}</div><div class="lref">${esc(i.body)}</div></div>`).join("")}</div>`
+      + rest(s, r, true);
+  },
+  // 한 번과 매일을 점으로
+  "목욕한 자는 발밖에 씻을 필요가 없다"(s){
+    const c = pick(s, "cmp");
+    const dots = ['<span class="bd big"></span>',
+                  Array.from({ length: 9 }, () => '<span class="bd"></span>').join("")];
+    return `<div class="cmp">${c.sides.map((sd, i) => `
+      <div class="side st ${i ? "b" : "a"}">
+        <div class="bath">${dots[i]}</div>
+        <h3>${esc(sd.head)}</h3>
+        <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>` + rest(s, c);
+  },
+  // 세 가지 싸움에 그림을 붙인다
+  "세 가지 경우, 세 가지 싸움"(s){
+    const c = pick(s, "cards");
+    return blockHTML({ ...c, icons: ICONS }, false) + rest(s, c);
+  },
+
+  /* ── 제7강 ──────────────────────────────────────── */
+
+  // 명령과 기도 — 두 끝을 길로 잇는다
+  "오늘의 지도 — 명령과 기도"(s){
+    const c = pick(s, "cmp");
+    return `<div class="journey">
+      <div class="jtrack st"><span class="jdot"></span><span class="jline"></span>
+        <span class="jmid">거 하 라</span><span class="jline"></span><span class="jdot"></span></div>
+      <div class="jcols">${c.sides.map((sd, i) => `
+        <div class="jcol st ${i ? "b" : "a"}">
+          <div class="jhead">${esc(sd.head)}</div>
+          <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>`).join("")}</div>
+    </div>` + rest(s, c);
+  },
+
+  // 포도나무를 실제로 그린다
+  "비유의 기본틀"(s){
+    const c = pick(s, "cards");
+    return `<div class="artrow vinewrap"><div class="art st" style="--ah:430px">${VINE}</div>
+      ${cardRows(c)}</div>` + rest(s, c);
+  },
+
+  // 붙은 가지와 떨어진 가지
+  "거하면, 거하지 않으면"(s){
+    const c = pick(s, "cmp"), art = [BRN_ON, BRN_OFF];
+    return `<div class="cmp">${c.sides.map((sd, i) => `
+      <div class="side st ${i ? "b" : "a"}">
+        <div class="brn">${art[i]}</div>
+        <h3>${esc(sd.head)}</h3>
+        <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>` + rest(s, c);
+  },
+
+  // 가위 둘 — 하나는 끊고 하나는 다듬는다
+  "같은 가위, 두 가지 손길"(s){
+    const r = pick(s, "rows");
+    return `<div class="artrow prunewrap"><div class="art st" style="--ah:400px">${PRUNE}</div>
+      ${rowsHTML(r)}</div>` + rest(s, r);
+  },
+
+  // 사랑이 흘러온 길
+  "새 계명은 어디서 왔는가"(s){
+    const f = pick(s, "flow");
+    return `<div class="jtrack st"><span class="jdot"></span><span class="jline"></span>
+        <span class="jmid">아버지 → 아들 → 우리</span><span class="jline"></span><span class="jdot"></span></div>`
+      + blockHTML(f, false) + rest(s, f);
+  },
+
+  // 사랑의 세 열매에 그림을 붙인다
+  "사랑할 때 얻는 세 가지"(s){
+    const c = pick(s, "cards");
+    return blockHTML({ ...c, icons: ICONS }, false) + rest(s, c);
+  },
+
+  // 두 대가를 저울에 올린다
+  "영광에는 두 가지 대가가 붙습니다"(s){
+    const c = pick(s, "cmp");
+    return `<div class="wide st" style="--ah:116px">${SCALE}</div>` + blockHTML(c, false) + rest(s, c);
+  },
+
+  // 세상의 두 갈래
+  "세상은 두 가지로 반응합니다"(s){
+    const c = pick(s, "cmp");
+    return `<div class="wide st" style="--ah:112px">${FORK}</div>` + blockHTML(c, false) + rest(s, c);
+  },
+
+  // 삼위가 함께 보내신다
+  "성령님을 보내시는 세 구절"(s){
+    const r = pick(s, "rows");
+    return `<div class="artrow trinwrap"><div class="art st" style="--ah:360px">${TRIN}</div>
+      ${rowsHTML(r)}</div>` + rest(s, r);
+  },
+
+  // 책망 — 빛이 세 곳을 비춘다
+  "성령님이 책망하신다"(s){
+    const r = pick(s, "rows"), sh = pick(s, "subhead");
+    return (sh ? blockHTML(sh, false) : "")
+      + `<div class="artrow elenwrap"><div class="art st" style="--ah:400px">${ELEN}</div>${rowsHTML(r)}</div>`
+      + s.blocks.filter(x => x !== r && x !== sh)
+                .map(x => blockHTML(x, x.type === "keyline")).join("");
+  },
+
+  // 밖으로 한 번, 안으로 한 번
+  "성령님의 두 가지 사역"(s){
+    const c = pick(s, "cmp"), art = [DUO_OUT, DUO_IN];
+    return `<div class="cmp">${c.sides.map((sd, i) => `
+      <div class="side st ${i ? "b" : "a"}">
+        <div class="duo">${art[i]}</div>
+        <h3>${esc(sd.head)}</h3>
+        <ul style="font-size:${pt(sd.size)}px">${sd.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>` + rest(s, c);
+  },
+
+  // 근심이 기쁨으로 — 넓이로 보여 준다
+  "해산하는 여인"(s){
+    const f = pick(s, "flow");
+    return `<div class="wide st" style="--ah:160px">${BIRTH}</div>` + blockHTML(f, false) + rest(s, f);
+  },
+
+  // 내려오셨다가 올라가시는 길
+  "나와서, 왔고, 가노라"(s){
+    const f = pick(s, "flow");
+    return `<div class="wide st" style="--ah:188px">${ARC}</div>` + blockHTML(f, false) + rest(s, f);
+  },
+
+  // 세 겹 원
+  "기도가 세 겹으로 넓어집니다"(s){
+    const c = pick(s, "cards");
+    return `<div class="artrow ringwrap"><div class="art st" style="--ah:380px">${RINGS}</div>
+      ${cardRows(c)}</div>` + rest(s, c);
+  },
+
+  // 거함이 낳은 일곱 가지를 타일로 — 네 칸 두 줄
+  "거함이 낳은 것"(s){
+    const r = pick(s, "rows");
+    return `<div class="leg" style="grid-template-columns:repeat(4,1fr)">${r.items.map(i => `
+      <div class="ltile st"><div class="lkey">${esc(i.tag)}</div>
+      <div class="lq">${esc(i.head)}</div><div class="lref">${esc(i.body)}</div></div>`).join("")}</div>`
+      + rest(s, r, true);
+  },
+};
+
+/* ── 한 장 ────────────────────────────────────────── */
+function slideHTML(i){
+  const s = SLIDES[i], L = s.layout;
+  const foot = `<div class="foot"><span>${esc(s.section || FOOTER)}</span>
+                <span class="pg">${i + 1} / ${N}</span></div>`;
+
+  if (L === "COVER")
+    return `<div class="slide cover ${SEC(s)}">
+      <div class="eyebrow">${esc(s.kicker)}</div>
+      <h1>${esc(s.title)}</h1><div class="hrule"></div>
+      <div class="sub">${s.sub.map(x => `<div>${esc(x)}</div>`).join("")}</div></div>`;
+
+  if (L === "DIVIDER")
+    return `<div class="slide divider ${SEC(s)}">
+      <div class="wm">${esc(s.kicker)}</div>
+      <h1>${esc(s.title)}</h1><div class="hrule"></div>
+      <div class="sub">${br(s.sub)}</div></div>`;
+
+  const cls = L === "SHARE" ? "share" : (L === "CONTENT" || L === "TABLE" ? "" : "dark");
+  const eyebrow = s.ptag || (L === "SHARE" ? s.kicker : "");
+  const mid = s.blocks.length > 0 && s.blocks.every(b => b.type === "verse" || b.type === "stmt");
+  const kIdx = s.blocks.findIndex(b => b.type === "keyline");
+  const inner = ENHANCE[s.title]
+    ? ENHANCE[s.title](s)
+    : s.blocks.map((b, n) => blockHTML(b, !mid && kIdx > 0 && n === kIdx)).join("");
+
+  return `<div class="slide ${cls} ${SEC(s)}">
+    <div class="head">
+      ${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ""}
+      <h1>${esc(s.title)}</h1>
+      <div class="hrule"></div>
+    </div>
+    <div class="body${mid ? " mid" : ""}"><div class="bodyinner">${inner}</div></div>
+    ${foot}
+  </div>`;
+}
+
+/* 넘치면 그 장만 살짝 줄인다 */
+function fit(root){
+  const body = root.querySelector(".body"), inner = root.querySelector(".bodyinner");
+  if (!body || !inner) return;
+  inner.style.zoom = 1;
+  // 늘어나는 칸(flex-grow)과 아래로 미는 여백(margin-top:auto)은 늘 남은 자리를
+  // 가득 메워서 참 높이를 가린다. 재는 동안만 둘을 끄고 글이 차지하는 높이를 본다
+  const kids = [...inner.children];
+  const keep = kids.map(el => [el.style.flexGrow, el.style.marginTop]);
+  kids.forEach(el => { el.style.flexGrow = "0"; el.style.marginTop = "0"; });
+  const need = inner.scrollHeight, avail = body.clientHeight;
+  kids.forEach((el, i) => { el.style.flexGrow = keep[i][0]; el.style.marginTop = keep[i][1]; });
+  inner.style.zoom = need > avail + 1 ? Math.max(0.55, avail / need) : 1;
+}
+
+/* ── 단계 ─────────────────────────────────────────── */
+function paintSteps(){
+  const st = document.getElementById("stage");
+  st.querySelectorAll(".st").forEach(e =>
+    e.classList.toggle("on", !build || Number(e.dataset.r) <= rev));
+}
+
+function resize(){
+  document.getElementById("stage").style.transform =
+    `scale(${Math.min(innerWidth / 1280, innerHeight / 720)})`;
+}
+addEventListener("resize", resize);
+
+function show(i, revealAll, quiet){
+  cur = Math.max(0, Math.min(N - 1, i));
+  const st = document.getElementById("stage");
+  st.innerHTML = slideHTML(cur);
+  const els = [...st.querySelectorAll(".st")];
+  els.forEach((e, n) => e.dataset.r = n);
+  maxStep = Math.max(0, els.length - 1);
+  rev = revealAll ? maxStep : 0;
+  paintSteps();
+  fit(st);
+  const bar = document.getElementById("bar");
+  bar.style.width = ((cur + 1) / N * 100) + "%";
+  bar.style.background = SECHUE[SEC(SLIDES[cur])];
+  const il = document.getElementById("inlinenotes");
+  if (il.style.display === "block") il.textContent = SLIDES[cur].notes.join("\n");
+  document.querySelectorAll("#grid .thumb").forEach(t => t.classList.toggle("cur", Number(t.dataset.i) === cur));
+  updatePresenter();
+  if (!quiet) bcast();
+}
+function advance(){
+  if (build && rev < maxStep){ rev++; paintSteps(); updatePresenter(); bcast(); return; }
+  if (cur < N - 1) show(cur + 1);
+}
+function back(){
+  if (build && rev > 0){ rev--; paintSteps(); updatePresenter(); bcast(); return; }
+  if (cur > 0) show(cur - 1, true);
+}
+let toastT = null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1400);
+}
+
+/* ── 발표자 보기 ──────────────────────────────────── */
+const PCSS = `
+body{background:#101316;color:#E9E4D8;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+.pbar{display:flex;align-items:center;gap:20px;padding:13px 22px;background:#0A0C0E;
+      border-bottom:1px solid #202529;flex:0 0 auto}
+.pbar .big{font-size:27px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.pbar .lbl{font-size:12px;letter-spacing:.14em;color:#6E767C;margin-right:-12px}
+.pbar .stp{font-size:13px;letter-spacing:.1em;color:#C3A765;font-weight:700}
+.pbar button{background:#1C2226;color:#D8DDE0;border:1px solid #30383E;border-radius:8px;
+             padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.pbar button:hover{background:#262E34}
+.pbar .sp{flex:1}
+.pmain{flex:1;display:grid;grid-template-columns:404px 1fr;min-height:0}
+.pleft{padding:18px;display:flex;flex-direction:column;gap:9px;border-right:1px solid #202529;overflow:auto}
+.pcap{font-size:11.5px;letter-spacing:.15em;color:#646C72;font-weight:700}
+.pview{width:368px;height:207px;position:relative;overflow:hidden;border-radius:8px;background:#000;
+       outline:1px solid #23292D}
+.pview .mini{position:absolute;top:0;left:0;transform:scale(.2875);transform-origin:top left}
+.pnotes{padding:26px 34px 44px;overflow:auto;white-space:pre-wrap;line-height:1.58;color:#EEEAE0}
+.pnotes:empty::after{content:"이 슬라이드에는 노트가 없습니다";color:#555C62}
+.psec{font-size:12px;letter-spacing:.13em;color:#7A8188;margin-top:10px}
+`;
+const PSHELL = `<div class="pbar">
+    <span class="big" id="pno"></span><span class="stp" id="pstp"></span>
+    <span class="lbl">경과</span><span class="big" id="ptime">00:00</span>
+    <button id="pstart">시작</button><button id="preset">초기화</button>
+    <span class="sp"></span>
+    <span class="lbl">노트</span><button id="pminus">가 −</button><button id="pplus">가 +</button>
+    <button id="pprev">◀ 이전</button><button id="pnext">다음 ▶</button>
+  </div>
+  <div class="pmain">
+    <div class="pleft">
+      <div class="pcap">지금 화면</div>
+      <div class="pview"><div class="mini" id="pcur"></div></div>
+      <div class="pcap" style="margin-top:8px">다음 화면</div>
+      <div class="pview"><div class="mini" id="pnx"></div></div>
+      <div class="psec" id="psec"></div>
+    </div>
+    <div class="pnotes" id="pnotes"></div>
+  </div>`;
+
+let tStart = null, tAcc = 0, tTick = null;
+const fmt = ms => { const s = Math.floor(ms / 1000);
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+
+function openPresenter(){
+  if (pwin && !pwin.closed){ pwin.close(); pwin = null; return; }
+  pwin = window.open("", "obc_presenter", "width=1300,height=860");
+  if (!pwin){ alert("팝업이 막혀 있습니다. 주소창 오른쪽의 팝업 허용을 눌러 주세요."); return; }
+  const d = pwin.document;
+  d.open();
+  d.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>발표자 보기</title></head><body></body></html>');
+  d.close();
+  const st = d.createElement("style");
+  st.textContent = document.getElementById("css").textContent + PCSS;
+  d.head.appendChild(st);
+  d.body.innerHTML = PSHELL;
+  wirePresenter(d);
+  pwin.addEventListener("beforeunload", () => { pwin = null; });
+  updatePresenter(); pwin.focus();
+}
+
+function wirePresenter(d){
+  const q = id => d.getElementById(id);
+  q("pprev").onclick = back;
+  q("pnext").onclick = advance;
+  let sz = Number(localStorage.getItem("obc_notes_px") || 27);
+  const applySz = () => { q("pnotes").style.fontSize = sz + "px"; localStorage.setItem("obc_notes_px", sz); };
+  q("pplus").onclick  = () => { sz = Math.min(72, sz + 2); applySz(); };
+  q("pminus").onclick = () => { sz = Math.max(14, sz - 2); applySz(); };
+  q("pstart").onclick = () => {
+    if (tTick){ clearInterval(tTick); tTick = null; tAcc += Date.now() - tStart; q("pstart").textContent = "시작"; }
+    else { tStart = Date.now(); q("pstart").textContent = "정지";
+      tTick = setInterval(() => { const e = q("ptime"); if (e) e.textContent = fmt(tAcc + Date.now() - tStart); }, 250); }
+  };
+  q("preset").onclick = () => { clearInterval(tTick); tTick = null; tAcc = 0; tStart = null;
+    q("ptime").textContent = "00:00"; q("pstart").textContent = "시작"; };
+  if (d !== document) d.addEventListener("keydown", keyHandler);
+  applySz();
+}
+
+function presenterDoc(){
+  if (PMODE) return document;
+  if (pwin && !pwin.closed) return pwin.document;
+  return null;
+}
+function updatePresenter(){
+  const d = presenterDoc();
+  if (!d) return;
+  const q = id => d.getElementById(id);
+  if (!q("pno")) return;
+  q("pno").textContent = (cur + 1) + " / " + N;
+  q("pstp").textContent = (build && maxStep) ? `단계 ${rev + 1} / ${maxStep + 1}` : "";
+  q("psec").textContent = SLIDES[cur].section || "";
+  q("pcur").innerHTML = slideHTML(cur);
+  q("pnx").innerHTML = cur + 1 < N ? slideHTML(cur + 1)
+    : '<div class="slide" style="display:grid;place-items:center;background:#1B2024">' +
+      '<div style="font-size:36px;color:#6E767C">마지막 슬라이드</div></div>';
+  fit(q("pcur")); fit(q("pnx"));
+  const n = q("pnotes");
+  n.textContent = SLIDES[cur].notes.join("\n");
+  n.scrollTop = 0;
+}
+
+/* ── 한눈에 보기 ──────────────────────────────────── */
+function buildGrid(){
+  const g = document.getElementById("grid");
+  let html = "", last = null, open = false;
+  SLIDES.forEach((s, i) => {
+    if (s.section !== last){
+      if (open) html += "</div>";
+      html += `<h3 style="color:${SECHUE[SEC(s)]};border-bottom-color:${SECHUE[SEC(s)]}33">${esc(s.section || "슬라이드")}</h3><div class="gwrap">`;
+      last = s.section; open = true;
+    }
+    html += `<div class="thumb" data-i="${i}"><div class="mini">${slideHTML(i)}</div><div class="no">${i + 1}</div></div>`;
+  });
+  g.innerHTML = html + (open ? "</div>" : "");
+  g.querySelectorAll(".thumb").forEach(t => {
+    fit(t);
+    t.classList.toggle("cur", Number(t.dataset.i) === cur);
+    t.onclick = () => { g.classList.remove("on"); show(Number(t.dataset.i)); };
+  });
+}
+
+/* ── 키 ───────────────────────────────────────────── */
+function keyHandler(e){
+  document.getElementById("hint").classList.add("hide");
+  const k = e.key;
+  if (k >= "0" && k <= "9"){ jump += k; return; }
+  if (k === "Enter" && jump){ show(Number(jump) - 1); jump = ""; return; }
+  jump = "";
+  const grid = document.getElementById("grid"), help = document.getElementById("help");
+  if (k === "ArrowRight" || k === " " || k === "PageDown"){
+    e.preventDefault(); e.shiftKey ? show(cur + 1) : advance();
+  }
+  else if (k === "ArrowLeft" || k === "PageUp"){ e.preventDefault(); e.shiftKey ? show(cur - 1, true) : back(); }
+  else if (k === "ArrowDown"){ e.preventDefault(); show(cur + 1); }
+  else if (k === "ArrowUp"){ e.preventDefault(); show(cur - 1, true); }
+  else if (k === "Home") show(0);
+  else if (k === "End") show(N - 1, true);
+  else if (k === "f" || k === "F"){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+  else if (k === "b" || k === "B"){
+    build = !build; localStorage.setItem("obc_build", build ? "1" : "0");
+    rev = build ? 0 : maxStep; paintSteps(); updatePresenter(); bcast();
+    toast(build ? "단계별 등장 켬" : "단계별 등장 끔 — 한 번에 다 보입니다");
+  }
+  else if (k === "p" || k === "P") openPresenter();
+  else if (k === "o" || k === "O"){ grid.classList.toggle("on"); if (grid.classList.contains("on")) buildGrid(); }
+  else if (k === "h" || k === "H" || k === "?") help.classList.toggle("on");
+  else if (k === "n" || k === "N"){
+    const il = document.getElementById("inlinenotes");
+    const on = il.style.display !== "block";
+    il.style.display = on ? "block" : "none";
+    if (on) il.textContent = SLIDES[cur].notes.join("\n");
+  }
+  else if (k === "Escape"){ grid.classList.remove("on"); help.classList.remove("on"); }
+}
+addEventListener("keydown", keyHandler);
+addEventListener("click", e => {
+  if (PMODE) return;
+  if (e.target.closest(".thumb")) return;
+  if (document.getElementById("grid").classList.contains("on")) return;
+  if (document.getElementById("help").classList.contains("on")) return;
+  advance();
+});
+addEventListener("contextmenu", e => { e.preventDefault(); back(); });
+addEventListener("beforeunload", () => { if (pwin && !pwin.closed) pwin.close(); });
+
+/* 같은 브라우저의 다른 탭·창과 자리를 맞춘다 */
+const CH = ("BroadcastChannel" in window) ? new BroadcastChannel("obc-deck-9067f40253") : null;
+function bcast(){ if (CH && !muted) CH.postMessage({ cur, rev, build }); }
+if (CH) CH.onmessage = e => {
+  const m = e.data || {};
+  muted = true;
+  if (typeof m.build === "boolean") build = m.build;
+  if (m.cur !== cur) show(m.cur, false, true);
+  rev = Math.min(m.rev ?? 0, maxStep);
+  paintSteps(); updatePresenter();
+  muted = false;
+};
+
+if (PMODE){
+  document.body.classList.add("pmode");
+  const st = document.createElement("style");
+  st.textContent = PCSS;
+  document.head.appendChild(st);
+  const box = document.createElement("div");
+  box.id = "pbox";
+  box.innerHTML = PSHELL;
+  document.body.appendChild(box);
+  wirePresenter(document);
+  document.title = "발표자 보기 · 요한복음 제4강 · 영광이신 예수님";
+}
+
+resize();
+show(0);
+setTimeout(() => document.getElementById("hint").classList.add("hide"), 6500);
+</script>
+</body>
+</html>
